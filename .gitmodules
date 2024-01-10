@@ -1,0 +1,3 @@
+[submodule "themes/citrus-glow"]
+	path = themes/citrus-glow
+	url = git@git.haozhexie.com:hzxie/citrus-glow.git
