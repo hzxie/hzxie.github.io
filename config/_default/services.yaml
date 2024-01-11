@@ -1,0 +1,14 @@
+disqus:
+  shortname: 'zjhzxhz'
+
+googleAnalytics:
+  id: 'G-RYVRLGT0RF'
+
+mapbox:
+  zoom: 15
+  longitude: 103.6831
+  latitude: 1.3483
+  apikey: 'pk.eyJ1IjoiempoenhoeiIsImEiOiJja2J6eDRkYTEwdmwxMnNuNGo4bzJ2bGRtIn0.omT24EzG5Mi6lBAsUSgkaw'
+
+clustrMaps:
+  key: 'U4vLB1If2aVI9o2fXYv40-4WFSNEkK505XcZFzCz1tk'

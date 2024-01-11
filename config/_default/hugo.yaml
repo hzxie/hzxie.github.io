@@ -1,0 +1,12 @@
+baseURL: 'https://v2.verwandlung.org/'
+languageCode: 'en-us'
+enableRobotsTXT: true
+title: 'Infinite Script'
+theme: 'citrus-glow'
+permalinks:
+  page:
+    posts: '/:year/:month/:slug/'
+    projects: '/project/:slug/'
+  section:
+    posts: '/blog'
+    projects: '/projects'
