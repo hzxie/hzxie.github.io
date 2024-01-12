@@ -3,6 +3,10 @@ languageCode: 'en-us'
 enableRobotsTXT: true
 title: 'Infinite Script'
 theme: 'citrus-glow'
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
 permalinks:
   page:
     posts: '/:year/:month/:slug/'

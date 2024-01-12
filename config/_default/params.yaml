@@ -1,5 +1,13 @@
 subtitle: 'Powered by Haozhe Xie'
-cdnURL: 'https://v2.verwandlung.org'
+slider:
+  slides:
+  - video: '/teaser.webm'
+    image: '/teaser.webp'
+    title: 'Welcome to Infinite Script'
+    desc: 'to discover our most recent research and projects.'
+    buttonText: 'Discover'
+    buttonHref: '#content'
+    
 icp:
   icpNo: '浙ICP备19021441号'
   policeIcpNo: '浙公网安备 33010202001499号'
@@ -15,4 +23,3 @@ social:
   facebook: 'https://facebook.com/zjhzxhz'
   instagram: 'https://instagram.com/zjhzxhz'
   twitter: 'https://twitter.com/zjhzxhz'
-  
