@@ -6,7 +6,7 @@ date: 2023-09-01T08:00:00+00:00
 sidebar: false
 featureImg: "/projects/CityDreamer/CityDreamer-Thumbnail.jpg"
 desc: "Unbounded 3D city generation learned from image collections."
-readingTime: 10
+readingTime: 30
 categories:
 - Research
 tags:
