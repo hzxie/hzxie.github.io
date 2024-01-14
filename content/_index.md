@@ -36,7 +36,7 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="#" img="/highlights/post-archlinux-arm-on-apple-m1.webp" name="Arch Linux ARM on Apple M1" desc="In this tutorial, we provide the detailed procedure to install Arch Linux ARM on a Macbook Pro (with Apple M1 Pro) running VMware Fusion 13.0." date="Dec. 4, 2022" >}}
+    {{< highlight-card href="2022-12-04-install-arch-linux-arm-on-macbooks-with-apple-m1.md" img="/highlights/post-archlinux-arm-on-apple-m1.webp" name="Arch Linux ARM on Apple M1" desc="In this tutorial, we provide the detailed procedure to install Arch Linux ARM on a Macbook Pro (with Apple M1 Pro) running VMware Fusion 13.0." date="Dec. 4, 2022" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="#" img="/highlights/post-build-an-ios-app.webp" name="Build an iOS App" desc="This tutorial explains how to create an iOS application from scratch to make adding content to a static website easier." date="July 24, 2022" >}}
