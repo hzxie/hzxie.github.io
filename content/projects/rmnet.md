@@ -17,6 +17,9 @@ tags:
 
 Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun
 
+[![arXiv](https://img.shields.io/badge/arXiv-2103.12934-b31b1b.svg)](https://arxiv.org/abs/2103.12934)
+[![GitHub](https://img.shields.io/github/stars/hzxie/RMNet?style=social)](https://github.com/hzxie/RMNet)
+
 ![Teaser](/projects/RMNet/RMNet-Overview.jpg)
 
 ##### Abstract
