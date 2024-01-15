@@ -6,13 +6,12 @@ type: post
 date: 2016-12-12T03:30:53+00:00
 readingTime: 20
 categories:
-  - JavaScript
+  - Programming
 tags:
   - Angular
   - Electron
-  - TypeScript
-
 ---
+
 Last week, I took part in the Google Developer Day held in Beijing. The Angular team introduced their new Angular 2. Angular is a development platform for building mobile and desktop web applications.
 
 ![Google-Developer-Day-2016-Beijing][1] 

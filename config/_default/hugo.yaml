@@ -3,8 +3,11 @@ languageCode: 'en-us'
 enableRobotsTXT: true
 title: 'Infinite Script'
 theme: 'citrus-glow'
+paginate: 8
 markup:
   goldmark:
+    extensions:
+      KaTeX: true
     renderer:
       unsafe: true
 permalinks:
