@@ -59,7 +59,7 @@ Before starting, please make sure that the virtual machine has connected to the 
 
 First, use `fdisk -l` to list the available disks.
 
-```
+```plain
 root@archboot / # fdisk -l
 Disk /dev/nvme0n1: 64 GiB, 68719476736 bytes, 134217728 sectors
 Disk model: VMware Virtual NVMe Disk
@@ -70,7 +70,7 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 Then, type `fdisk /dev/nvme0n1` to set up partitions on the disk.
 
-```
+```plain
 root@archboot / # fdisk /dev/nvme0n1
 
 Welcome to fdisk (util-linux 2.38.1).
@@ -120,7 +120,7 @@ Syncing disks.
 
 We have already set up an EFI partition on `/dev/nvmeOn1p1` for the GPT-based partition table. The following command creates an ext4 file system on the second partition of the disk.
 
-```
+```bash
 mkfs.ext4 /dev/nvme0n1p2
 ```
 
@@ -128,7 +128,7 @@ mkfs.ext4 /dev/nvme0n1p2
 
 Mount `/dev/nvmeOn1p2` and `/dev/nvmeOn1p1` to `/mnt` and `/mnt/boot` respectively. 
 
-```
+```plain
 root@archboot / # mkdir /mnt/boot
 root@archboot / # mount /dev/nvmen1p2 /mnt
 root@archboot / # mount /dev/nvmen1p1 /mnt/boot
@@ -144,7 +144,7 @@ Don't forget to use `pacman -Syy` to update the mirror cache after editing `/etc
 
 Use the following command to set up the basic Linux system.
 
-```
+```bash
 pacstrap -i /mnt base base-devel net-tools
 ```
 
@@ -156,7 +156,7 @@ Use the default options by hitting "Enter" multiple times.
 
 Use the following command to generate the fstab file at `/mnt/etc/fstab`.
 
-```
+```bash
 genfstab -U -p /mnt >> /mnt/etc/fstab
 ```
 
@@ -164,7 +164,7 @@ genfstab -U -p /mnt >> /mnt/etc/fstab
 
 Use `arch-chroot` to enter the newly set up system. For more information on chroot, please refer to <a href="https://en.wikipedia.org/wiki/Chroot" target="_blank" rel="noreferrer noopener">Wikipedia</a>.
 
-```
+```bash
 arch-chroot /mnt /bin/bash
 ```
 
@@ -172,13 +172,13 @@ arch-chroot /mnt /bin/bash
 
 The following command is used to set the local time to Asia/Shanghai. Please change to the proper timezone according to your country.
 
-```
+```bash
 ln -s /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 ```
 
 To make sure that the time is consistent with the time in BIOS, add the following lines to `/etc/adjtime`.
 
-```
+```plain
 0.000000 0 0.000000
 0
 LOCAL
@@ -188,7 +188,7 @@ LOCAL
 
 Add the following lines to `/etc/vconsole.conf`.
 
-```
+```plain
 KEYMAP=us
 FONT=
 ```
@@ -201,14 +201,14 @@ Remove the # symbol before the line `en_US.UTF-8` in the file `/etc/locale.gen` 
 
 After editing `/etc/locale.gen`, run the following command to set the system language to English.
 
-```
+```bash
 locale-gen
 echo LANG=zh_CN.UTF-8 >> /etc/locale.conf
 ```
 
 #### Set up Hostname
 
-```
+```bash
 echo "ArchLinux-VM" > /etc/hostname
 ```
 
@@ -216,13 +216,13 @@ echo "ArchLinux-VM" > /etc/hostname
 
 The following command is used for setting the password for root.
 
-```
+```bash
 passwd
 ```
 
 You may also create another user (e.g. `archuser`) with the following command
 
-```
+```bash
 useradd -m -g users -G wheel -s /bin/bash archuser
 passwd archuser
 ```
@@ -233,7 +233,7 @@ Use the following command to set up the ramdisk environment. Note that the `VERS
 
 ![ArchLinux-mkinitcpio][9]
 
-```
+```bash
 pacman -S linux mkinitcpio
 VERSION="5.19.8-1-aarch64-ARCH"
 mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k $VERSION
@@ -241,21 +241,21 @@ mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k $VERSION
 
 #### Install Boot Loader
 
-```
+```bash
 pacman -S grub efibootmgr
 grub-install --target=arm64-efi --efi-directory=/boot --bootloader-id=grub /dev/nvme0n1
 ```
 
 If everything works well, the following output should be appears
 
-```
+```plain
 Installing for arm64-efi platform.
 Installation finished. No error reported.
 ```
 
 Then, use the following command to generate the GRUB config file.
 
-```
+```bash
 grub-mkconfig > /boot/grub/grub.cfg
 ```
 
@@ -263,13 +263,13 @@ grub-mkconfig > /boot/grub/grub.cfg
 
 Before rebooting the system, we need to install `dhcpcd` to ensure that an IP address can be obtained after reboot.
 
-```
+```bash
 pacman -S dhcpcd
 ```
 
 Then, use the following command to reboot the system.
 
-```
+```bash
 exit
 umount /mnt/boot
 umount /mnt
@@ -286,7 +286,7 @@ After rebooting, you need to connect to the Internet manually.
 
 First, use the `ip link` command to list the network interfaces.
 
-```
+```plain
 1: lo: &lt;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
 link/loopback 00:00:00:00:00:00 br 00:00:00:00:00:00
 2: ens160: &lt;BROADCAST, MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000 linkether 00:0c:29:ed:9b:bf brd ff:ff:ff:ff:ff:ff altname enp2s0
@@ -294,13 +294,13 @@ link/loopback 00:00:00:00:00:00 br 00:00:00:00:00:00
 
 Then, use the following command to start the network interface 
 
-```
+```bash
 ip link set ens160 up
 ```
 
 Now, the network interface should appear in the output of `ifconfig`.
 
-```
+```plain
 ens160: flags=4163 &lt;UP,BROADCAST, RUNNING, MULTICAST> mtu 1500
 inet6 fe80::20c:29ff:feed:9bbf prefixlen 64 scopeid 0x20 &lt;link> ether 00:0c:29:ed:9b:bf txqueuelen 1000 (Ethernet)
 RX packets 0 butes 0 (0.0 B)
@@ -322,7 +322,7 @@ carrier 0 collisions 0
 
 After that, use the `dhcpcd` command to obtain an IP address for the network interface. The output of `dhcpcd` is as follows.
 
-```
+```plain
 dhopcd-9.4.1 starting deu: loaded udeu
 DUID 00:04:12:b0:4d:56:a7:95:64:7e:cc:28:73:ab:f1:ed:9b:bf
 ens160: IAID 29:ed:96:bf
@@ -337,7 +337,7 @@ forked to background, child pid 468
 
 Please install the `networkmanager` to make sure the above procedure can be automatically done at the startup. 
 
-```
+```bash
 pacman -S networkmanager
 systemctl enable NetworkManager
 ```
@@ -346,19 +346,19 @@ systemctl enable NetworkManager
 
 Use the following command to install the GNOME desktop environment.
 
-```
+```bash
 pacman -S gnome
 ```
 
 The following commands ensure that the GNOME desktop environment runs automatically at startup.
 
-```
+```bash
 systemctl enable gdm
 ```
 
 To start GNOME now, please use the following command.
 
-```
+```bash
 systemctl start gdm
 ```
 

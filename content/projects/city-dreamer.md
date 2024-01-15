@@ -37,8 +37,11 @@ S-Lab, Nanyang Technological University
 **TL;DR:** CityDreamer learns to generate unbounded 3D cities from Google Earth imagery and OpenStreetMap.
 <br>
 
-
+{{% row %}}
+{{% column class="col-xl-10 col-lg-12 text-center" %}}
 ![Teaser](/projects/CityDreamer/CityDreamer-Teaser.jpg)
+{{% /column %}}
+{{% /row %}}
 
 ##### Abstract
 

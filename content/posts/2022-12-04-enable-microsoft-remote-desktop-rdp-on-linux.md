@@ -14,7 +14,7 @@ tags:
 
 Gnome 42 has a fantastic new feature that allows Linux users to share their desktops with Microsoft’s Remote Desktop Protocol remotely, namely GNOME remote desktop. In this tutorial, we’ll show you how you can use this great new feature. 
 
-Without this feature, an alternative solution is `<a rel="noreferrer noopener" href="https://github.com/neutrinolabs/xrdp" data-type="URL" data-id="https://github.com/neutrinolabs/xrdp" target="_blank">xrdp</a>`. However, `xrdp` cannot provide a consistent desktop environment as used in current Linux.
+Without this feature, an alternative solution is [xrdp](https://github.com/neutrinolabs/xrdp). However, `xrdp` cannot provide a consistent desktop environment as used in current Linux.
 
 ### Enable Automatic Login and Disable Screen Lock
 

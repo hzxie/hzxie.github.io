@@ -25,7 +25,7 @@ date: 2013-03-28T12:30:00+00:00
     {{< highlight-card href="//status.infinitescript.com" img="/highlights/project-infinite-service-status.webp" name="Infinite Service Status" desc="A remote website uptime monitoring service designed to detect instances of website downtime." tag="Vue.js" tagColor="#41b883" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="#" img="/projects/DataNinja/DataNinja-Thumbnail.jpg" name="DataNinja" desc="A Flask-based web application that facilitates data labeling, algorithm design, training, and testing." tag="Python" tagColor="#3572a5" >}}
+    {{< highlight-card href="dataninja.md" img="/projects/DataNinja/DataNinja-Thumbnail.jpg" name="DataNinja" desc="A Flask-based web application that facilitates data labeling, algorithm design, training, and testing." tag="Python" tagColor="#3572a5" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="//verwandlung.org" img="/projects/Verwandlung/Verwandlung-Thumbnail.jpg" name="Verwandlung Online Judge" desc="A modern open-source online judge system that supports running on both Windows and Linux." tag="Java" tagColor="#b07219" >}}
