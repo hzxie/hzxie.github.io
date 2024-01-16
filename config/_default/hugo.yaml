@@ -7,7 +7,7 @@ paginate: 8
 markup:
   goldmark:
     extensions:
-      KaTeX: true
+      latex: true
     renderer:
       unsafe: true
 permalinks:
@@ -17,3 +17,8 @@ permalinks:
   section:
     posts: '/blog'
     projects: '/projects'
+outputs:
+  home:
+  - html
+  - json
+  - rss
