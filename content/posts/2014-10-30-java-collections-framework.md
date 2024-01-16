@@ -77,9 +77,8 @@ The second form takes a Comparator in addition to the Collection and returns the
 
 Below table provides basic details of commonly used collection classes.
 
-||||||||
-|--- |--- |--- |--- |--- |--- |--- |
 |Collection|Ordering|Random Access|Key-Value|Duplicate Elements|Null Element|Thread Safety|
+|--- |--- |--- |--- |--- |--- |--- |
 |ArrayList|Yes|Yes|No|Yes|Yes|No|
 |LinkedList|Yes|No|No|Yes|Yes|No|
 |HashSet|No|No|No|No|Yes|No|

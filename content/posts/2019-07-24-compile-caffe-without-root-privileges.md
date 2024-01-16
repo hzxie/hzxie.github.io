@@ -126,4 +126,4 @@ export PYTHONPATH=/path/to/caffe/python:$PYTHONPATH
 
 ![Caffe-with-Anaconda][1]
 
- [1]: https://infinitescript.com/wordpress/wp-content/uploads/2019/07/Caffe-with-Anaconda.png
+ [1]: /2019/07/Caffe-with-Anaconda.png

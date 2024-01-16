@@ -9,11 +9,11 @@ categories:
   - Network
 tags:
   - IPv6
-
+  - Protocol
 ---
 Internet Protocol version 6 (IPv6) is the most recent version of the Internet Protocol (IP) which was developed by the Internet Engineering Task Force (IETF) to deal with the long-anticipated problem of IPv4 address exhaustion. IPv6 is intended to replace IPv4.
 
-IPv6 uses a 128-bit address, theoretically allowing 2<sup>128</sup>, or approximately <span class="nowrap">3.4×10<sup>38</sup></span> addresses. The actual number is slightly smaller, as multiple ranges are reserved for special use or completely excluded from use. The total number of possible IPv6 address is more than <span class="nowrap">7.9×10<sup>28</sup></span> times as many as IPv4, which uses 32-bit addresses and provides approximately 4.3 billion addresses. The two protocols are not designed to be interoperable, complicating the transition to IPv6. However, several IPv6 transition mechanisms have been devised to permit communication between IPv4 and IPv6 hosts.
+IPv6 uses a 128-bit address, theoretically allowing 2<sup>128</sup>, or approximately 3.4×10<sup>38</sup> addresses. The actual number is slightly smaller, as multiple ranges are reserved for special use or completely excluded from use. The total number of possible IPv6 address is more than 7.9×10<sup>28</sup> times as many as IPv4, which uses 32-bit addresses and provides approximately 4.3 billion addresses. The two protocols are not designed to be interoperable, complicating the transition to IPv6. However, several IPv6 transition mechanisms have been devised to permit communication between IPv4 and IPv6 hosts.
 
 IPv6 addresses are represented as eight groups of four hexadecimal digits with the groups being separated by colons, for example 2001:19f0:6000:8f2a:5400:ff:fe20:ad5e, but methods to abbreviate this full notation exist.
 
@@ -48,7 +48,7 @@ The following 16 bits after the provider-assigned prefix is the site prefix. Tha
 
 ![IPv6-Site-Prefix](/2016/06/IPv6-Site-Prefix.png)  
 
-### <span style="font-size: 16px; line-height: 1.5;">IPv6 Address representation</span>
+### IPv6 Address representation
 
 The 128 bits of an IPv6 address are represented in 8 groups of 16 bits each. Each group is written as four hexadecimal digits and the groups are separated by colons (:). An example of this representation is 2001:19f0:6000:8f2a:5400:ff:fe20:ad5e.
 
