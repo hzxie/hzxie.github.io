@@ -24,7 +24,10 @@ Nanyang Technological University
 
 Email: root [at] haozhexie [dot] com
 
-[GitHub](https://github.com/hzxie) / [Google Scholar](https://scholar.google.com/citations?user=b3EiE-IAAAAJ) / [Curriculum Vitae](/cv.pdf)
+[GitHub](https://github.com/hzxie) /
+[Google Scholar](https://scholar.google.com/citations?user=b3EiE-IAAAAJ) / 
+[Twitter](https://twitter.com/zjhzxhz) /
+[YouTube](https://www.youtube.com/@haozhexie)
 {{% /column %}}
 {{% /row %}}
 
