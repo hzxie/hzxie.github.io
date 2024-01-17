@@ -1,9 +1,9 @@
 ---
 title: Getting Started with Hadoop 2.0
+slug: getting-started-with-hadoop-2-0
 author: Haozhe Xie
 type: post
 date: 2014-08-08T13:30:34+00:00
-url: /2014/08/getting-started-with-hadoop-2-0/
 readingTime: 9
 categories:
   - Others

@@ -1,6 +1,6 @@
 ---
 title: Decision Tree
-url: decision-tree
+slug: decision-tree
 author: Haozhe Xie
 type: post
 date: 2015-12-03T11:06:57+00:00

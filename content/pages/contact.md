@@ -19,7 +19,7 @@ Academic Block North<br>
 Nanyang Technological University<br>
 61 Nanyang Dr, Singapore 637335
 
-Email: root [at] haozhexie [dot] com
+Email: root [at] haozhexie [dot] com<br>
 Homepage: [https://haozhexie.com](https://haozhexie.com)
 
 <br>

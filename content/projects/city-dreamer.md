@@ -93,3 +93,5 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 ##### Acknowledgments
 
 This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOE-T2EP20221-0012), NTU NAP, and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
+
+{{< clustrmaps hide="true" >}}

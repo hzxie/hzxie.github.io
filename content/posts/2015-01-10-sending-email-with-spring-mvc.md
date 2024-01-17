@@ -1,6 +1,6 @@
 ---
 title: Sending Email with Spring MVC Using Template
-url: sending-email-with-spring-mvc
+slug: sending-email-with-spring-mvc
 author: Haozhe Xie
 type: post
 date: 2015-01-10T04:25:34+00:00

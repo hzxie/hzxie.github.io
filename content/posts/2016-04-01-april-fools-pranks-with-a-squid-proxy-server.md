@@ -1,6 +1,6 @@
 ---
 title: April Fools Pranks with a Squid Proxy Server
-url: april-fools-pranks-with-a-squid-proxy-server
+slug: april-fools-pranks-with-a-squid-proxy-server
 author: Haozhe Xie
 type: post
 date: 2016-04-01T04:30:12+00:00

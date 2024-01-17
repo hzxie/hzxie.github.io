@@ -1,6 +1,6 @@
 ---
 title: WordPress $ is not defined
-url: wordpress-is-not-defined-even-if-jquery-is-loaded
+slug: wordpress-is-not-defined-even-if-jquery-is-loaded
 author: Haozhe Xie
 type: post
 date: 2014-08-21T04:29:54+00:00

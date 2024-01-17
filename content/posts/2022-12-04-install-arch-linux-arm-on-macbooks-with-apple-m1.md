@@ -1,6 +1,6 @@
 ---
 title: Arch Linux ARM on an M1 Mac with VMware Fusion
-slug: install-arch-linux-arm-on-macbooks-with-apple-m1
+slug: install-arch-linux-arm-on-macbooks-with-apple-silicon
 author: Haozhe Xie
 type: post
 date: 2022-12-04T07:58:45+00:00

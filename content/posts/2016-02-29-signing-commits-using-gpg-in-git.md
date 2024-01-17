@@ -1,6 +1,6 @@
 ---
 title: Signing commits using GPG in Git
-url: signing-commits-using-gpg-in-git
+slug: signing-commits-using-gpg-in-git
 author: Haozhe Xie
 type: post
 date: 2016-02-29T14:06:31+00:00
