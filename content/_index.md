@@ -8,13 +8,13 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="//vilab.hit.edu.cn/projects/stdan" img="/highlights/research-stdanet.gif" name="STDANet" desc="The proposed STDANet takes into account the level of blurriness at the pixel level of adjacent frames, as not all pixels contribute to video deblurring." date="Oct. 2022" tag="ECCV'22" >}}
+    {{< highlight-card href="//vilab.hit.edu.cn/projects/stdan" img="/highlights/research-stdanet-ani.webp" name="STDANet" desc="The proposed STDANet takes into account the level of blurriness at the pixel level of adjacent frames, as not all pixels contribute to video deblurring." date="Oct. 2022" tag="ECCV'22" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="rmnet.md" img="/highlights/research-rmnet.gif" name="RMNet" desc="The proposed RMNet tracks and segments the masks of objects within the entire video, which is more robust to distinguish similar objects." date="June. 2021" tag="CVPR'21" >}}
+    {{< highlight-card href="rmnet.md" img="/highlights/research-rmnet-ani.webp" name="RMNet" desc="The proposed RMNet tracks and segments the masks of objects within the entire video, which is more robust to distinguish similar objects." date="June. 2021" tag="CVPR'21" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="grnet.md" img="/highlights/research-grnet.gif" name="GRNet" desc="GRNet predicts the complete shape of a 3D object from the incomplete LiDAR scans, which provides a novel baseline for point cloud completion." date="Aug. 2020" tag="ECCV'20" >}}
+    {{< highlight-card href="grnet.md" img="/highlights/research-grnet-ani.webp" name="GRNet" desc="GRNet predicts the complete shape of a 3D object from the incomplete LiDAR scans, which provides a novel baseline for point cloud completion." date="Aug. 2020" tag="ECCV'20" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->
 
