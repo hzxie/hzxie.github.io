@@ -54,6 +54,6 @@ The image below shows the Arch Linux desktop connected from Microsoft Remote Des
   * https://www.addictivetips.com/ubuntu-linux-tips/how-to-use-the-new-gnome-shell-remote-desktop-feature/
   * https://forum.manjaro.org/t/gnome-remote-desktop-blank-screen/122345/4
 
- [1]: /2022/12/Ubuntu-RDP-Settings.jpg
+ [1]: /2022/12/Ubuntu-RDP-Settings.webp
  [2]: /2022/12/Ubuntu-RDP.jpg
  [3]: /2022/12/ArchLinux-RDP.jpg
