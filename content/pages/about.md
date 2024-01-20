@@ -26,8 +26,7 @@ Email: root [at] haozhexie [dot] com
 
 [GitHub](https://github.com/hzxie) /
 [Google Scholar](https://scholar.google.com/citations?user=b3EiE-IAAAAJ) / 
-[Twitter](https://twitter.com/zjhzxhz) /
-[YouTube](https://www.youtube.com/@haozhexie)
+[Curriculum Vitae](/cv.html)
 {{% /column %}}
 {{% /row %}}
 
@@ -82,7 +81,8 @@ Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/)
 {{% column class="col-sm-10 col-9" %}}
 **Senior Research Scientist**<br>
 Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ai.tencent.com)<br>
-Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ)
+Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
+Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/tencent-ai-lab.png){{% /column %}}
 {{% /row %}}
@@ -93,6 +93,7 @@ Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAA
 **Research Intern**<br>
 Mar 2019 - Nov 2020 | [SenseTime Research](https://www.sensetime.com/)<br>
 Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/)
+Outstanding Intern (2020H2)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/sensetime.png){{% /column %}}
 {{% /row %}}

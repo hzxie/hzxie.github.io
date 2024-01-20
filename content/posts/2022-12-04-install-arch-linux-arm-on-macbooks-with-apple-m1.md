@@ -203,7 +203,7 @@ After editing `/etc/locale.gen`, run the following command to set the system lan
 
 ```bash
 locale-gen
-echo LANG=zh_CN.UTF-8 >> /etc/locale.conf
+echo LANG=en_US.UTF-8 >> /etc/locale.conf
 ```
 
 #### Set up Hostname
@@ -229,14 +229,13 @@ passwd archuser
 
 #### Set up the ramdisk Environment
 
-Use the following command to set up the ramdisk environment. Note that the `VERSION` string should be set according to the name of the folder located in `/lib/modules`.
+Use the following command to set up the ramdisk environment.
 
 ![ArchLinux-mkinitcpio][9]
 
 ```bash
 pacman -S linux mkinitcpio
-VERSION="5.19.8-1-aarch64-ARCH"
-mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k $VERSION
+mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k `ls /lib/modules`
 ```
 
 #### Install Boot Loader
