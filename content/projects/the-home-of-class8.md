@@ -20,7 +20,7 @@ It allows classmates to easily stay in touch with each other and connect through
 
 ##### Code Repository
 
-[Gitea@haozhexie.com](https://git.haozhexie.com/hzxie/class8)
+[GitLab](https://gitlab.com/hzxie/class8)
 
 ##### Screenshots
 

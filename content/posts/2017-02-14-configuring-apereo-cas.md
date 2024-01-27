@@ -11,7 +11,7 @@ tags:
   - Apereo CAS
   - Spring MVC
 ---
-This tutorial is designed to help a new CAS user to set up the Apereo CAS server and client to their applications. The code of this tutorial is open-sourced on [Git@haozhexie.com](https://git.haozhexie.com/hzxie/apereo-cas-webapp).
+This tutorial is designed to help a new CAS user to set up the Apereo CAS server and client to their applications. The code of this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/apereo-cas-webapp).
 
 ### What's CAS?
 
@@ -32,7 +32,7 @@ CAS provides enterprise single sign-on service for the Web:
 
 #### Download Source Code
 
-Before start, you need to download the source code from the [Git repo](https://git.haozhexie.com/hzxie/apereo-cas-webapp). In this tutorial, we are about to use the 4.x release.
+Before start, you need to download the source code from the [Git repo](https://gitlab.com/hzxie/apereo-cas-webapp). In this tutorial, we are about to use the 4.x release.
 
 ### Create Maven Project
 

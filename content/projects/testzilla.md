@@ -21,7 +21,7 @@ Initially, the application was built using the Spring MVC framework, but we have
 
 ##### Code Repository
 
-[Gitea@haozhexie.com](https://git.haozhexie.com/hzxie/TestZilla)
+[GitLab](https://gitlab.com/hzxie/TestZilla)
 
 ##### Screenshots
 

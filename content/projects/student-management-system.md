@@ -20,7 +20,7 @@ Its primary purpose is to allow students to easily access and query their scores
 
 ##### Code Repository
 
-[Gitea@haozhexie.com](https://git.haozhexie.com/hzxie/stumgr)
+[GitLab](https://gitlab.com/hzxie/stumgr)
 
 ##### Screenshots
 

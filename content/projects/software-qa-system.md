@@ -31,7 +31,7 @@ The Software QA System is used by competitors to answer the questions provided i
 
 ###### Code Repository
 
-[Gitea@haozhexie.com](https://git.haozhexie.com/hzxie/Software-QA-System)
+[GitLab](https://gitlab.com/hzxie/Software-QA-System)
 
 ###### Screenshots
 

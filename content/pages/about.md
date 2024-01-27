@@ -72,7 +72,7 @@ My research interests include computer vision and deep learning with a focus on 
 {{% column class="col-sm-10 col-9" %}}
 **Research Fellow**<br>
 Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
-Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/)
+Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/ntu.png){{% /column %}}
 {{% /row %}}
@@ -92,7 +92,7 @@ Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% column class="col-sm-10 col-9" %}}
 **Research Intern**<br>
 Mar 2019 - Nov 2020 | [SenseTime Research](https://www.sensetime.com/)<br>
-Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/)
+Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 Outstanding Intern (2020H2)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/sensetime.png){{% /column %}}

@@ -436,7 +436,7 @@ Try the following solutions:
 
 ### Source Code
 
-The source code for this tutorial is open-sourced on [Git@haozhexie.com](https://git.haozhexie.com/hzxie/paper-note).
+The source code for this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/paper-note).
 
 ### References
 

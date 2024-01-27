@@ -19,7 +19,7 @@ CourseOcean is aimed at serving as a training platform for IT skills, where anyo
 
 ##### Code Repository
 
-[Gitea@haozhexie.com](https://git.haozhexie.com/hzxie/CourseOcean)
+[GitLab](https://gitlab.com/hzxie/CourseOcean)
 
 ##### Screenshots
 

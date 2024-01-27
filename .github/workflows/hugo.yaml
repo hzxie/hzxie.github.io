@@ -46,7 +46,7 @@ jobs:
           submodules: false
       - name: Init submodules with HTTPS
         run: |
-          sed -i "s|git@git.haozhexie.com:|https://git.haozhexie.com/|" .gitmodules \
+          sed -i "s|git@github.com:|https://github.com/|" .gitmodules \
           && git submodule init \
           && git submodule update
       - name: Init Git LFS
