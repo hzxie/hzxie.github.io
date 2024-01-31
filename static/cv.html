@@ -8,7 +8,7 @@
 	<style>
 		:root {--theme-color: #dc3522; --font-color: #000; --secondary-font-color: #777}
 		body {background-color: #535659;}
-		main {background-color: #fff; color: var(--font-color); margin: 0 auto; padding: 40px; width: 1100px}
+		main {background-color: #fff; color: var(--font-color); margin: 0 auto; padding: 40px; width: 1140px}
 		h1 {font-size: 48px; font-weight: normal}
 		h2 {font-size: 30px; margin: 0 0 10px; position: relative}
 		h2::after {background: #000; content: ' '; position: absolute; right: 0; bottom: 5px; height: 2px}
@@ -24,8 +24,7 @@
 		.entry .date a {color: var(--secondary-font-color)}
 		.simple-entry td:first-child {text-align: right; vertical-align: top; width: 150px; padding-right: 40px}
 		.simple-entry td:nth-child(3) {color: var(--theme-color); font-style: italic; text-align: right; width: 350px}
-		#heading td:nth-child(1) {height: 220px}
-		#heading img {border-radius: 50%; max-height: 100%}
+		#heading img {border-radius: 50%; max-height: 220px;}
 		#heading td:nth-child(2) {width: calc(100% - 220px)}
 		#position {color: var(--theme-color)}
 		#address {color: var(--secondary-font-color)}
@@ -41,7 +40,9 @@
 		#services h2::after {left: 258px}
 		#skills h2::after {left: 88px}
 		#honors h2::after {left: 248px}
-		@media print {body {background: #fff}}
+		#copyright {border-top: 2px solid #000; margin-top: 40px; padding-top: 10px; text-align: center}
+		#copyright a {color: var(--theme-color)}
+		@media print {body {background: #fff} main {padding: 0; width: 1020px} #copyright {display: none}}
 	</style>
 </head>
 <body>
@@ -500,36 +501,42 @@
 				<td>Hefei University of Technology</td>
 			</tr>
 		</table>
+		<p id="copyright">
+			Designed by <a href="https://github.com/posquit0/Awesome-CV">Awesome-CV</a> &bull;
+			Developed by <a href="https://haozhexie.com/about">Haozhe Xie</a><br>
+			<span id="last-update"></span>
+		</p>
 	</main>
 	<script>
 		// Ajax without jQuery
 		function makeAjaxRequest(url, callback) {
-			let xhr = new XMLHttpRequest()
+			let xhr = new XMLHttpRequest();
 			xhr.onreadystatechange = function() {
 				if (xhr.readyState == XMLHttpRequest.DONE) {
 					if (xhr.status == 200) {
-						return callback(JSON.parse(xhr.responseText))
+						return callback(JSON.parse(xhr.responseText));
 					} else {
-						console.log("HTTP error occurred. Code: " + xhr.status)
+						console.log("HTTP error occurred. Code: " + xhr.status);
 					}
 				}
 			}
-			xhr.open("GET", url, true)
-			xhr.send()
+			xhr.open("GET", url, true);
+			xhr.send();
 		}
 	</script>
 	<script>
 		makeAjaxRequest("https://api.infinitescript.com/pastebin/get?k=HzxCvDynData", function(data) {
-			document.getElementById("so-reputation").innerHTML = data["so-reputation"]
-			document.getElementById("gs-citations").innerHTML = data["gs-citations"]
-			document.getElementById("gh-followers").innerHTML = data["gh-followers"]
-			let links = document.getElementsByTagName("a")
+			document.getElementById("so-reputation").innerHTML = data["so-reputation"];
+			document.getElementById("gs-citations").innerHTML = data["gs-citations"];
+			document.getElementById("gh-followers").innerHTML = data["gh-followers"];
+			document.getElementById("last-update").innerHTML = "Last Update: " + data["time"];
+			let links = document.getElementsByTagName("a");
 			for (let link of links) {
 				if (link.href.startsWith("https://github.com")) {
-					let key = link.href.split("/").pop()
+					let key = link.href.split("/").pop();
 					if (key in data && link.querySelector(".gh-star")) {
-						link.querySelector(".gh-star").innerHTML = data[key][0]
-						link.querySelector(".gh-fork").innerHTML = data[key][1]
+						link.querySelector(".gh-star").innerHTML = data[key][0];
+						link.querySelector(".gh-fork").innerHTML = data[key][1];
 					}
 				}
 			}
