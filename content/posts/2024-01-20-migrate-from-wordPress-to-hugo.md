@@ -33,7 +33,7 @@ Personally, I opted for Hugo due to my preference for the Go language; my intuit
 
 ### New Hugo Theme: Cirtus Glow
 
-While using WordPress, I developed my own theme called Logger, which is available on [GitHub](https://github.com/hzxie/Logger). Upon transitioning to Hugo, **I rewrote this theme in Hugo and also open-sourced it on [GitHub](https://github.com/hzxie/citrus-glow)**.
+While using WordPress, I developed my own theme called Logger, which is available on [GitHub](https://github.com/hzxie/Logger). Upon transitioning to Hugo, **I rewrote this theme in Hugo and open-sourced it on [GitLab](https://gitlab.com/hzxie/citrus-glow)**.
 
 The new Hugo theme, namely Citrus Glow, appears nearly identical to the old one, but it now incorporates the latest Bootstrap 5. 
 Logger, written a decade ago, utilized Bootstrap 2 for compatibility with IE 7 (perhaps younger individuals might not be familiar with IE 7 😂).
