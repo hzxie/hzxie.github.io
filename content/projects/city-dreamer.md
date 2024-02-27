@@ -56,19 +56,19 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2309.00610)
 - [Source Code](https://github.com/hzxie/city-dreamer)
-- OSM Dataset | Google Earth Dataset
+- [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | [Google Earth Dataset](https://gateway.infinitescript.com/s/GoogleEarth)
 
 **Citation**
 
 ```
-@article{xie2023citydreamer,
-  title   = {City{D}reamer: Compositional Generative Model of Unbounded 3{D} Cities},
-  author  = {Xie, Haozhe and 
-             Chen, Zhaoxi and 
-             Hong, Fangzhou and 
-             Liu, Ziwei},
-  journal = {arXiv 2309.00610},
-  year    = {2023}
+@inproceedings{xie2024citydreamer,
+  title     = {City{D}reamer: Compositional Generative Model of Unbounded 3{D} Cities},
+  author    = {Xie, Haozhe and 
+               Chen, Zhaoxi and 
+               Hong, Fangzhou and 
+               Liu, Ziwei},
+  booktitle = {CVPR},
+  year      = {2024}
 }
 ```
 
