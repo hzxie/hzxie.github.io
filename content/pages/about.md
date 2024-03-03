@@ -46,7 +46,7 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{< research-card title="Spatio-Temporal Deformable Attention Network for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" pdf="https://arxiv.org/pdf/2207.10852.pdf" project="https://vilab.hit.edu.cn/projects/stdan/" code="https://github.com/huicongzhang/STDAN" demo="https://youtu.be/DfZ8hsxhPUc" conf="ECCV 2022" img="/highlights/research-stdanet.webp" >}}
 
-{{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia, 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" >}}
+{{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" >}}
 
 {{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="/publications/xie2021threedim.pdf" conf="PhD thesis, Harbin Institute of Technology, 2021" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" >}}
 

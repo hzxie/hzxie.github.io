@@ -25,6 +25,7 @@ S-Lab, Nanyang Technological University
 
 ![Counter](https://api.infinitescript.com/badgen/count?name=hzxie/CityDreamer)
 [![arXiv](https://img.shields.io/badge/arXiv-2309.00610-b31b1b.svg)](https://arxiv.org/abs/2309.00610)
+[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-blue)](https://huggingface.co/spaces/hzxie/city-dreamer)
 [![GitHub](https://img.shields.io/github/stars/hzxie/city-dreamer?style=social)](https://github.com/hzxie/City-Dreamer)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -56,6 +57,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2309.00610)
 - [Source Code](https://github.com/hzxie/city-dreamer)
+- [Hugging Face](https://huggingface.co/spaces/hzxie/city-dreamer)
 - [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | [Google Earth Dataset](https://gateway.infinitescript.com/s/GoogleEarth)
 
 **Citation**
