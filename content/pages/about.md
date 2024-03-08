@@ -42,7 +42,7 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/City-Dreamer" demo="https://youtu.be/te4zinLTYz0" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
 
-{{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" >}}
+{{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" project="https://vilab.hit.edu.cn/projects/bsstnet" code="https://github.com/huicongzhang/BSSTNet" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" >}}
 
 {{< research-card title="Spatio-Temporal Deformable Attention Network for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" pdf="https://arxiv.org/pdf/2207.10852.pdf" project="https://vilab.hit.edu.cn/projects/stdan/" code="https://github.com/huicongzhang/STDAN" demo="https://youtu.be/DfZ8hsxhPUc" conf="ECCV 2022" img="/highlights/research-stdanet.webp" >}}
 

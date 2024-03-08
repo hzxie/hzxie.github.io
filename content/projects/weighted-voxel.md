@@ -51,6 +51,18 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 
 {{< youtube KiVwH22K780 >}}
 
+<script>
+    let fallback = setTimeout(function() {
+        $("iframe[title='YouTube Video']").attr(
+            'src',
+            'https://player.bilibili.com/player.html?cid=50544994&aid=29124014&page=1&as_wide=1&high_quality=1&danmaku=0'
+        )
+    }, 3000)
+    $("iframe[title='YouTube Video']").on('load', function() {
+        clearTimeout(fallback)
+    })
+</script>
+
 ##### License
 
 This project is open sourced under MIT license.

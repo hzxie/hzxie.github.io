@@ -25,7 +25,7 @@ S-Lab, Nanyang Technological University
 
 ![Counter](https://api.infinitescript.com/badgen/count?name=hzxie/CityDreamer)
 [![arXiv](https://img.shields.io/badge/arXiv-2309.00610-b31b1b.svg)](https://arxiv.org/abs/2309.00610)
-[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-blue)](https://huggingface.co/spaces/hzxie/city-dreamer)
+[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-orange)](https://huggingface.co/spaces/hzxie/city-dreamer)
 [![GitHub](https://img.shields.io/github/stars/hzxie/city-dreamer?style=social)](https://github.com/hzxie/City-Dreamer)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -91,6 +91,18 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 ##### Spotlight Video
 
 {{< youtube te4zinLTYz0 >}}
+
+<script>
+    let fallback = setTimeout(function() {
+        $("iframe[title='YouTube Video']").attr(
+            'src',
+            'https://player.bilibili.com/player.html?cid=1463529315&aid=1351600508&page=1&as_wide=1&high_quality=1&danmaku=0'
+        )
+    }, 3000)
+    $("iframe[title='YouTube Video']").on('load', function() {
+        clearTimeout(fallback)
+    })
+</script>
 
 ##### Acknowledgments
 
