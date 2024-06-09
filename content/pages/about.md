@@ -40,7 +40,7 @@ My research interests include computer vision and deep learning with a focus on 
 ##### Highlighted Publications
 
 
-{{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/City-Dreamer" demo="https://youtu.be/te4zinLTYz0" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
+{{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/City-Dreamer" demo="https://huggingface.co/spaces/hzxie/city-dreamer" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
 
 {{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" project="https://vilab.hit.edu.cn/projects/bsstnet" code="https://github.com/huicongzhang/BSSTNet" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" >}}
 
@@ -77,7 +77,7 @@ My research interests include computer vision and deep learning with a focus on 
 Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
 Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/ntu.png){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end" %}}![NTU nofancybox](/logos/ntu.png){{% /column %}}
 {{% /row %}}
 
 {{% row %}}
@@ -87,7 +87,7 @@ Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ai.tencent.com)<br>
 Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
 Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/tencent-ai-lab.png){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.png){{% /column %}}
 {{% /row %}}
 
 
@@ -98,28 +98,12 @@ Mar 2019 - Nov 2020 | [SenseTime Research](https://www.sensetime.com/)<br>
 Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 Outstanding Intern (2020H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![NTU](/logos/sensetime.png){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end" %}}![SenseTime nofancybox](/logos/sensetime.png){{% /column %}}
 {{% /row %}}
 
 ##### Academic Services
 
-**Conference Reviewer**
-
-- The Conference on Computer Vision and Pattern Recognition (CVPR)
-- The International Conference on Computer Vision (ICCV)
-- European Conference on Computer Vision (ECCV)
-- The International Conference on Machine Learning (ICML)
-- The International Conference on Learning Representation (ICLR)
-- The Conference on Neural Information Processing Systems (NeurIPS)
-- The International Conference on 3D Vision (3DV)
-- The Winter Conference on Applications of Computer Vision (WACV)
-
-**Journal Reviewer**
-
-- IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
-- IEEE Transactions on Image Processing (TIP)
-- IEEE Transactions on Multimedia (TMM)
-- International Journal of Computer Vision (IJCV)
-- Pattern Recognition (PR)
+- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, 3DV, WACV
+- **Journal Reviewer**: TPAMI, TIP, TMM, IJCV, PR
 
 {{< clustrmaps hide="true" >}}

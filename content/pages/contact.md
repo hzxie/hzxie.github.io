@@ -27,9 +27,7 @@ Homepage: [https://haozhexie.com](https://haozhexie.com)
 ###### **Friends**
 
 - [Airing](https://ursb.me/)
-- [Librehat的部落格](https://www.librehat.com/)
 - [Pion1eer](https://www.ruanx.net/)
-- [Shangchen's Homepage](https://shangchenzhou.com/)
 - [撸代码](https://lucode.net/)
 - [童话说](https://www.thewashingtonhua.com/)
 - [质量屋](https://turingtest.biz/)
