@@ -4,7 +4,6 @@ author: Haozhe Xie
 type: project
 date: 2024-05-24T08:00:00+00:00
 sidebar: false
-unlisted: true
 featureImg: "/projects/GaussianCity/GaussianCity-Thumbnail.jpg"
 desc: "Faster 3D city generation using Gaussian Splatting."
 readingTime: 30
@@ -24,12 +23,12 @@ tags:
 
 S-Lab, Nanyang Technological University
 
-![Counter](https://api.infinitescript.com/badgen/count?name=hzxie/GaussianCity)
-[![arXiv](https://img.shields.io/badge/arXiv-2406.00000-b31b1b.svg)](https://arxiv.org/abs/2406.00000)
-[![GitHub](https://img.shields.io/github/stars/hzxie/GaussianCity?style=social)](https://github.com/hzxie/GaussianCity)
+![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/GaussianCity)
+[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2406.06526-b31b1b.svg)](https://arxiv.org/abs/2406.06526)
+[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/GaussianCity?style=social)](https://github.com/hzxie/GaussianCity)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
-![Logo](/projects/GaussianCity/GaussianCity-Logo.png)
+![Logo nofancybox](/projects/GaussianCity/GaussianCity-Logo.png)
 {{% /column %}}
 {{% /row %}}
 
@@ -55,7 +54,7 @@ S-Lab, Nanyang Technological University
 ![Manuscript](/projects/GaussianCity/GaussianCity-Manuscript.jpg)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](https://arxiv.org/pdf/2406.00000)
+- [Paper](https://arxiv.org/pdf/2406.06526)
 - [Poster](javascript:alert("Coming&nbsp;Soon"))
 - [Source Code](https://github.com/hzxie/GaussianCity)
 - [Hugging Face](javascript:alert("Coming&nbsp;Soon"))
@@ -69,7 +68,7 @@ S-Lab, Nanyang Technological University
                   Fangzhou Hong and
                   Ziwei Liu},
   title        = {Gaussian{C}ity: Generative Gaussian Splatting for Unbounded 3{D} City Generation},
-  journal      = {arXiv 2406.00000},
+  journal      = {arXiv 2406.06526},
   year         = {2024}
 }
 ```
@@ -79,11 +78,23 @@ S-Lab, Nanyang Technological University
 
 ##### Gallery
 
-{{< gallery width="col-md-6 col-lg-4" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp" >}}
+{{< gallery width="col-md-6 col-lg-3" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp" >}}
 
 ##### Spotlight Video
 
 {{< youtube z2foUIGY2G8 >}}
+
+<script>
+    let fallback = setTimeout(function() {
+        $("iframe[title='YouTube Video']").attr(
+            'src',
+            'https://player.bilibili.com/player.html?isOutside=true&aid=1455572198&bvid=BV1oi421v7JJ&cid=1577702003&page=1&as_wide=1&high_quality=1&danmaku=0'
+        )
+    }, 3000)
+    $("iframe[title='YouTube Video']").on('load', function() {
+        clearTimeout(fallback)
+    })
+</script>
 
 ##### Acknowledgments
 

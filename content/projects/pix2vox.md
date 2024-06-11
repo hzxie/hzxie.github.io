@@ -19,8 +19,8 @@ tags:
 
 Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang, Wenxiu Sun
 
-[![arXiv](https://img.shields.io/badge/arXiv-1901.11153-b31b1b.svg)](https://arxiv.org/abs/1901.11153)
-[![GitHub](https://img.shields.io/github/stars/hzxie/Pix2Vox?style=social)](https://github.com/hzxie/Pix2Vox)
+[![arXiv nofancybox](https://img.shields.io/badge/arXiv-1901.11153-b31b1b.svg)](https://arxiv.org/abs/1901.11153)
+[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/Pix2Vox?style=social)](https://github.com/hzxie/Pix2Vox)
 
 ![Teaser](/projects/Pix2Vox/Pix2Vox-Overview.jpg)
 

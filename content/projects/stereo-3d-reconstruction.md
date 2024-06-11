@@ -20,8 +20,8 @@ tags:
 
 Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Xiaojun Tong, Wenxiu Sun
 
-[![arXiv](https://img.shields.io/badge/arXiv-1910.08223-b31b1b.svg)](https://arxiv.org/abs/1910.08223)
-[![GitHub](https://img.shields.io/github/stars/hzxie/Stereo-3D-Reconstruction?style=social)](https://github.com/hzxie/Stereo-3D-Reconstruction)
+[![arXiv nofancybox](https://img.shields.io/badge/arXiv-1910.08223-b31b1b.svg)](https://arxiv.org/abs/1910.08223)
+[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/Stereo-3D-Reconstruction?style=social)](https://github.com/hzxie/Stereo-3D-Reconstruction)
 
 ![Teaser](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Overview.jpg)
 
