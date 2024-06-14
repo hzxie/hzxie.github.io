@@ -78,7 +78,7 @@ S-Lab, Nanyang Technological University
 
 ##### Gallery
 
-{{< gallery width="col-md-6 col-lg-3" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp" >}}
+{{< gallery width="col-md-6 col-lg-4" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp" >}}
 
 ##### Spotlight Video
 

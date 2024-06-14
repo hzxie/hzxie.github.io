@@ -39,10 +39,11 @@ My research interests include computer vision and deep learning with a focus on 
 
 ##### Highlighted Publications
 
+{{< research-card title="GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" journal="arXiv 2406.06526" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" >}}
 
-{{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/City-Dreamer" demo="https://huggingface.co/spaces/hzxie/city-dreamer" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
+{{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/CityDreamer" demo="https://huggingface.co/spaces/hzxie/city-dreamer" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
 
-{{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" project="https://vilab.hit.edu.cn/projects/bsstnet" code="https://github.com/huicongzhang/BSSTNet" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" >}}
+{{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" pdf="https://arxiv.org/pdf/2406.07551" project="https://vilab.hit.edu.cn/projects/bsstnet" code="https://github.com/huicongzhang/BSSTNet" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" >}}
 
 {{< research-card title="Spatio-Temporal Deformable Attention Network for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" pdf="https://arxiv.org/pdf/2207.10852.pdf" project="https://vilab.hit.edu.cn/projects/stdan/" code="https://github.com/huicongzhang/STDAN" demo="https://youtu.be/DfZ8hsxhPUc" conf="ECCV 2022" img="/highlights/research-stdanet.webp" >}}
 
