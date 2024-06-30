@@ -15,7 +15,7 @@ comments: false
 </video>
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-## Haozhe Xie
+## Haozhe Xie <small>(谢浩哲)</small>
 
 Research Fellow at [MMLab@NTU](https://mmlab-ntu.com)
 
