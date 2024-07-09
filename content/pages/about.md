@@ -39,9 +39,9 @@ My research interests include computer vision and deep learning with a focus on 
 
 ##### Highlighted Publications
 
-{{< research-card title="GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" journal="arXiv 2406.06526" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" >}}
+{{< research-card title="GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" journal="arXiv 2406.06526" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" demo="https://youtu.be/z2foUIGY2G8" >}}
 
-{{< research-card title="CrowdMoGen: Zero-Shot Text-Driven Collective Motion Generation" authors="Xinying Guo, Mingyuan Zhang, Haozhe Xie, Chenyang Gu, Ziwei Liu" pdf="https://arxiv.org/pdf/2407.06188" project="https://gxyes.github.io/projects/CrowdMoGen.html" code="https://github.com/gxyes/CrowdMoGen" journal="arXiv 2407.06188" img="/highlights/research-crowdmogen.webp" oimg="/highlights/research-crowdmogen-ani.webp" >}}
+{{< research-card title="CrowdMoGen: Zero-Shot Text-Driven Collective Motion Generation" authors="Xinying Guo, Mingyuan Zhang, Haozhe Xie, Chenyang Gu, Ziwei Liu" pdf="https://arxiv.org/pdf/2407.06188" project="https://gxyes.github.io/projects/CrowdMoGen.html" code="https://github.com/gxyes/CrowdMoGen" journal="arXiv 2407.06188" img="/highlights/research-crowdmogen.webp" oimg="/highlights/research-crowdmogen-ani.webp" demo="https://youtu.be/R7Q2Qw5eDVQ" >}}
 
 {{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/CityDreamer" demo="https://huggingface.co/spaces/hzxie/city-dreamer" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" >}}
 
