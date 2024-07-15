@@ -21,7 +21,7 @@ It provides diverse methods to process data and a clear visualization of patient
 
 ##### Code Repository
 
-[GitLab](https://gitlab.com/hzxie/SimilarPatientFinder)
+[GitLab](https://gitlab.com/hzxie/similar-patient-finder)
 
 ##### Screenshots
 

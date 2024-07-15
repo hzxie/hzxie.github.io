@@ -20,7 +20,7 @@ The purpose of the application is to encourage people to protect the environment
 In 2010, the application won the second prize in "The Visual Basic Programming Contest in Hangzhou" (杭州市VB程序设计大赛).
 With this application, you can calculate the amount of carbon dioxide produced in your daily life, such as when taking planes or driving cars, and so on.
 
-You can download the software from [the link](https://cloud.haozhexie.com/s/x9T4), but please note that the application is in **Simplified Chinese**.
+You can download the software from [the link](https://cloud.haozhexie.com/s/x9T4?password=0qs9e8), but please note that the application is in **Simplified Chinese**.
 
 ##### Screenshots
 
