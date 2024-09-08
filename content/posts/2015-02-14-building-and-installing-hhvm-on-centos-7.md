@@ -23,7 +23,7 @@ You must compile the source code on a PC or VPS with RAM >= 2GB.
 
 Or you can download the compiled version
 
-  * [Infinite Cloud][9] (Password: xk92vz)
+  * [Infinite Cloud][9] (Password: Lu6*3GIV:H)
 
 After downloading the compiled version, please exact it to `/tmp`.
 
@@ -299,4 +299,4 @@ post_max_size = 50M
  [6]: http://www.hhvm.com/blog/1379/hhvm-on-heroku
  [7]: https://github.com/facebook/hhvm/issues/new
  [8]: http://www.hhvm.com/blog/3743/hhvm-the-next-six-months
- [9]: https://cloud.haozhexie.com/s/k5h6
+ [9]: https://cloud.haozhexie.com/f/882b59259efc434fa655/

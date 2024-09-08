@@ -19,7 +19,7 @@ comments: false
 
 Research Fellow at [MMLab@NTU](https://mmlab-ntu.com)
 
-School of Computer Science and Engineering<br>
+College of Computing and Data Science<br>
 Nanyang Technological University
 
 Email: root [at] haozhexie [dot] com
