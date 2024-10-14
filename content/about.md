@@ -106,7 +106,7 @@ Outstanding Intern (2020H2)
 
 ##### Academic Services
 
-- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, 3DV, WACV
+- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, AAAI, 3DV, WACV
 - **Journal Reviewer**: TPAMI, TIP, TMM, IJCV, PR
 
 {{< clustrmaps hide="true" >}}

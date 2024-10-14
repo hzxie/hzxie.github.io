@@ -3,7 +3,8 @@ languageCode: 'en-us'
 enableRobotsTXT: true
 title: 'Infinite Script'
 theme: 'citrus-glow'
-paginate: 8
+pagination:
+  pagerSize: 8
 markup:
   goldmark:
     extensions:

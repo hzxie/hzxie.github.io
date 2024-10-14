@@ -25,6 +25,7 @@ S-Lab, Nanyang Technological University
 
 ![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/GaussianCity)
 [![arXiv nofancybox](https://img.shields.io/badge/arXiv-2406.06526-b31b1b.svg)](https://arxiv.org/abs/2406.06526)
+[![HuggingFace nofancybox](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-orange)](https://huggingface.co/spaces/hzxie/gaussian-city)
 [![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/GaussianCity?style=social)](https://github.com/hzxie/GaussianCity)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -57,7 +58,7 @@ S-Lab, Nanyang Technological University
 - [Paper](https://arxiv.org/pdf/2406.06526)
 - [Poster](javascript:alert("Coming&nbsp;Soon"))
 - [Source Code](https://github.com/hzxie/GaussianCity)
-- [Hugging Face](javascript:alert("Coming&nbsp;Soon"))
+- [Hugging Face](https://huggingface.co/spaces/hzxie/gaussian-city/)
 
 **Citation**
 
@@ -78,7 +79,7 @@ S-Lab, Nanyang Technological University
 
 ##### Gallery
 
-{{< gallery width="col-md-6 col-lg-4" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp" >}}
+{{< gallery width="col-md-6 col-lg-4" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp,/projects/GaussianCity/GC-Example-4.webp,/projects/GaussianCity/GC-Example-5.webp" >}}
 
 ##### Spotlight Video
 
