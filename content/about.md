@@ -41,6 +41,8 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Understanding, Deblur" >}}
 
+{{< research-card title="DynamicCity: Large-Scale LiDAR Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://dynamic-city.github.io" journal="arXiv 2410.18084" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
+
 {{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" journal="arXiv 2409.12957" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
 
 {{< research-card title="GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" journal="arXiv 2406.06526" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
