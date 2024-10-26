@@ -83,7 +83,7 @@ S-Lab, Nanyang Technological University
 
 ##### Spotlight Video
 
-{{< youtube z2foUIGY2G8 >}}
+{{< youtube anDwIXlfjUA >}}
 
 <script>
     let fallback = setTimeout(function() {
