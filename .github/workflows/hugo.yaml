@@ -65,10 +65,6 @@ jobs:
             --gc \
             --minify \
             --baseURL "https://www.infinitescript.com/"
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
       - name: Deploy to UpYun
         uses: her-cat/upyun-deployer@v1.0.3
         with:
@@ -76,6 +72,13 @@ jobs:
           operator: ${{ secrets.UPYUN_OPERATOR_NAME }}
           password: ${{ secrets.UPYUN_OPERATOR_PWD }}
           dir: 'public'
+      - name: Remove Upyun Logo
+        run: |
+          find ./public -type f -name '*.html' -exec sed -i 's|<li[^>]*><a[^>]*><img src=[\/a-z]*upyun.*</li>||g' {} \;
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
 
   # Deployment job
   deploy:

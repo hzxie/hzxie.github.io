@@ -8,9 +8,12 @@ slider:
     buttonText: 'Discover'
     buttonHref: '#content'
     
-icp:
+poweredBy:
   icpNo: '浙ICP备19021441号'
   policeIcpNo: '浙公网安备 33010202001499号'
+  sponsor:
+    url: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
+    img: '/logos/upyun.svg'
 
 contact:
   email: 'root [at] haozhexie [dot] com'

@@ -98,10 +98,10 @@ Unfortunately, I wasn’t so lucky and encountered the following log. It would h
 EAPOL: txStart
 TX EAPOL: dst=01:80:c2:00:00:03
 EAPOL: startWhen --> 0 
->>>>>>>> Several minutes waiting <<<<<<<<
 EAPOL: SUPP_PAE entering state CONNECTING
 EAPOL: txStart
 TX EAPOL: dst=01:80:c2:00:00:03
+(>>>>>>> Several minutes waiting <<<<<<<)
 EAPOL: idleWhile --> 0
 EAP: EAP entering state FAILURE
 eno1: CTRL-EVENT-EAP-FAILURE EAP authentication failed
