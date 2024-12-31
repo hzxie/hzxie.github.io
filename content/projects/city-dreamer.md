@@ -82,10 +82,10 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 
 {{% row %}}
 {{% column class="col-md-6" %}}
-{{< video src="/projects/CityDreamer/CityDreamer-Example1.mp4" >}}
+{{< wistia rs9ybe9nky >}}
 {{% /column %}}
 {{% column class="col-md-6" %}}
-{{< video src="/projects/CityDreamer/CityDreamer-Example2.mp4" >}}
+{{< wistia tyufgg3qx9 >}}
 {{% /column %}}
 {{% /row %}}
 
@@ -105,7 +105,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
     })
 </script>
 
-##### Follow-up Papers
+##### Related Works
 
 - [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation]({{<ref gaussian-city.md>}})
 
