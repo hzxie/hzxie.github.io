@@ -57,13 +57,15 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 {{< youtube 2cOwdcqgZ3c >}}
 
 <script>
-    let fallback = setTimeout(function() {
-        $("iframe[title='YouTube Video']").attr(
-            'src',
-            'https://player.bilibili.com/player.html?cid=131658107&aid=76974436&page=1&as_wide=1&high_quality=1&danmaku=0'
-        )
-    }, 3000)
-    $("iframe[title='YouTube Video']").on('load', function() {
+    let iframe = $('iframe', $('#spotlight-video').next('div')),
+        fallback = setTimeout(function() {
+            $(iframe).attr(
+                'src',
+                'https://player.bilibili.com/player.html?cid=131658107&aid=76974436&page=1&as_wide=1&high_quality=1&danmaku=0'
+            )
+        }, 3000)
+
+    $(iframe).on('load', function() {
         clearTimeout(fallback)
     })
 </script>

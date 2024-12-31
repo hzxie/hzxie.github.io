@@ -56,13 +56,15 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 {{< youtube doalYIq5jNc >}}
 
 <script>
-    let fallback = setTimeout(function() {
-        $("iframe[title='YouTube Video']").attr(
-            'src',
-            'https://player.bilibili.com/player.html?cid=209058539&aid=711158940&page=1&as_wide=1&high_quality=1&danmaku=0'
-        )
-    }, 3000)
-    $("iframe[title='YouTube Video']").on('load', function() {
+    let iframe = $('iframe', $('#spotlight-video').next('div')),
+        fallback = setTimeout(function() {
+            $(iframe).attr(
+                'src',
+                'https://player.bilibili.com/player.html?cid=209058539&aid=711158940&page=1&as_wide=1&high_quality=1&danmaku=0'
+            )
+        }, 3000)
+
+    $(iframe).on('load', function() {
         clearTimeout(fallback)
     })
 </script>

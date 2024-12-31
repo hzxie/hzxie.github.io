@@ -94,13 +94,15 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{< youtube te4zinLTYz0 >}}
 
 <script>
-    let fallback = setTimeout(function() {
-        $("iframe[title='YouTube Video']").attr(
-            'src',
-            'https://player.bilibili.com/player.html?cid=1463529315&aid=1351600508&page=1&as_wide=1&high_quality=1&danmaku=0'
-        )
-    }, 3000)
-    $("iframe[title='YouTube Video']").on('load', function() {
+    let iframe = $('iframe', $('#spotlight-video').next('div')),
+        fallback = setTimeout(function() {
+            $(iframe).attr(
+                'src',
+                'https://player.bilibili.com/player.html?cid=1463529315&aid=1351600508&page=1&as_wide=1&high_quality=1&danmaku=0'
+            )
+        }, 3000)
+
+    $(iframe).on('load', function() {
         clearTimeout(fallback)
     })
 </script>

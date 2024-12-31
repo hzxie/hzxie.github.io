@@ -55,13 +55,15 @@ Recently, several Space-Time Memory based networks have shown that the object cu
 {{< youtube ZlohbQbh_ec >}}
 
 <script>
-    let fallback = setTimeout(function() {
-        $("iframe[title='YouTube Video']").attr(
-            'src',
-            'https://player.bilibili.com/player.html?cid=328884929&aid=205340435&page=1&as_wide=1&high_quality=1&danmaku=0'
-        )
-    }, 3000)
-    $("iframe[title='YouTube Video']").on('load', function() {
+    let iframe = $('iframe', $('#spotlight-video').next('div')),
+        fallback = setTimeout(function() {
+            $(iframe).attr(
+                'src',
+                'https://player.bilibili.com/player.html?cid=328884929&aid=205340435&page=1&as_wide=1&high_quality=1&danmaku=0'
+            )
+        }, 3000)
+
+    $(iframe).on('load', function() {
         clearTimeout(fallback)
     })
 </script>
