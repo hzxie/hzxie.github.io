@@ -1,10 +1,11 @@
 ---
-title: City Dreamer
+title: CityDreamer
+slug: city-dreamer
 author: Haozhe Xie
 type: project
 date: 2023-09-01T08:00:00+00:00
 sidebar: false
-featureImg: "/projects/CityDreamer/CityDreamer-Thumbnail.jpg"
+featureImg: "/projects/CityDreamer/CityDreamer-Thumbnail.webp"
 desc: "Unbounded 3D city generation learned from image collections."
 readingTime: 30
 categories:
@@ -29,7 +30,7 @@ S-Lab, Nanyang Technological University
 [![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/city-dreamer?style=social)](https://github.com/hzxie/City-Dreamer)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
-![CityDreamer Logo nofancybox](/projects/CityDreamer/CityDreamer-Logo.png)
+![CityDreamer Logo nofancybox](/projects/CityDreamer/CityDreamer-Logo.webp)
 {{% /column %}}
 {{% /row %}}
 
@@ -38,11 +39,7 @@ S-Lab, Nanyang Technological University
 **TL;DR:** CityDreamer learns to generate unbounded 3D cities from Google Earth imagery and OpenStreetMap.
 <br>
 
-{{% row %}}
-{{% column class="col-xl-10 col-lg-12 text-center" %}}
-![Teaser](/projects/CityDreamer/CityDreamer-Teaser.jpg)
-{{% /column %}}
-{{% /row %}}
+![Teaser](/projects/CityDreamer/CityDreamer-Teaser.webp)
 
 ##### Abstract
 
@@ -52,7 +49,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/CityDreamer/CityDreamer-Manuscript.jpg)
+![Manuscript](/projects/CityDreamer/CityDreamer-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2309.00610)

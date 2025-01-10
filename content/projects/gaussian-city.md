@@ -1,10 +1,11 @@
 ---
-title: Gaussian City
+title: GaussianCity
+slug: gaussian-city
 author: Haozhe Xie
 type: project
 date: 2024-05-24T08:00:00+00:00
 sidebar: false
-featureImg: "/projects/GaussianCity/GaussianCity-Thumbnail.jpg"
+featureImg: "/projects/GaussianCity/GaussianCity-Thumbnail.webp"
 desc: "Faster 3D city generation using Gaussian Splatting."
 readingTime: 30
 categories:
@@ -29,7 +30,7 @@ S-Lab, Nanyang Technological University
 [![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/GaussianCity?style=social)](https://github.com/hzxie/GaussianCity)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
-![Logo nofancybox](/projects/GaussianCity/GaussianCity-Logo.png)
+![Logo nofancybox](/projects/GaussianCity/GaussianCity-Logo.webp)
 {{% /column %}}
 {{% /row %}}
 
@@ -38,11 +39,7 @@ S-Lab, Nanyang Technological University
 **TL;DR:** GaussianCity is a framework for efficient unbounded 3D city generation using 3D Gaussian Splatting.
 <br>
 
-{{% row %}}
-{{% column class="col-xl-10 col-lg-12 text-center" %}}
-![Teaser](/projects/GaussianCity/GaussianCity-Teaser.jpg)
-{{% /column %}}
-{{% /row %}}
+![Teaser](/projects/GaussianCity/GaussianCity-Teaser.webp)
 
 ##### Abstract
 
@@ -52,7 +49,7 @@ S-Lab, Nanyang Technological University
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/GaussianCity/GaussianCity-Manuscript.jpg)
+![Manuscript](/projects/GaussianCity/GaussianCity-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2406.06526)
