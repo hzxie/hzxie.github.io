@@ -4,7 +4,6 @@ slug: city-dreamer-4d
 author: Haozhe Xie
 type: project
 date: 2024-12-31T22:00:00+00:00
-unlisted: true
 sidebar: false
 featureImg: "/projects/CityDreamer4D/CityDreamer4D-Thumbnail.webp"
 desc: "Unbounded 4D city generation achieving superior realism."
@@ -85,11 +84,11 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ##### Gallery
 
-{{< gallery width="col-md-6" urls="/projects/CityDreamer4D/CD-Example-0.webp,/projects/CityDreamer4D/CD-Example-1.webp,/projects/CityDreamer4D/CD-Example-2.webp,/projects/CityDreamer4D/CD-Example-3.webp" >}}
-
-{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg" >}}
+{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hxl95em23y" >}}
 
 ##### Spotlight Video
+
+{{< youtube PF6W0Nd27Tk >}}
 
 ##### Related Works
 

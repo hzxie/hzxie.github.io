@@ -107,6 +107,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 ##### Related Works
 
 - [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation]({{<ref gaussian-city.md>}})
+- [CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities]({{<ref city-dreamer-4d.md>}})
 
 ##### Acknowledgments
 

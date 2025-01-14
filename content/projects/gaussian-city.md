@@ -99,6 +99,7 @@ S-Lab, Nanyang Technological University
 ##### Related Works
 
 - [CityDreamer: Compositional Generative Model of Unbounded 3D Cities]({{<ref city-dreamer.md>}})
+- [CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities]({{<ref city-dreamer-4d.md>}})
 
 ##### Acknowledgments
 
