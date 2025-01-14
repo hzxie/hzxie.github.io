@@ -84,11 +84,25 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ##### Gallery
 
-{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hxl95em23y" >}}
+{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
 
 ##### Spotlight Video
 
 {{< youtube PF6W0Nd27Tk >}}
+
+<script>
+    let iframe = $('iframe', $('#spotlight-video').next('div')),
+        fallback = setTimeout(function() {
+            $(iframe).attr(
+                'src',
+                'https://player.bilibili.com/player.html?cid=27867614506&aid=113826917785221&page=1&as_wide=1&high_quality=1&danmaku=0'
+            )
+        }, 3000)
+
+    $(iframe).on('load', function() {
+        clearTimeout(fallback)
+    })
+</script>
 
 ##### Related Works
 
