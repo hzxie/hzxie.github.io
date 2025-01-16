@@ -25,7 +25,7 @@ tags:
 S-Lab, Nanyang Technological University
 
 ![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/CityDreamer4D)
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2501.00000-b31b1b.svg)](https://arxiv.org/abs/2501.00000)
+[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2501.08983-b31b1b.svg)](https://arxiv.org/abs/2501.08983)
 [![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/CityDreamer4D?style=social)](https://github.com/hzxie/CityDreamer4D)
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -59,7 +59,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 ![Manuscript](/projects/CityDreamer4D/CityDreamer4D-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](https://arxiv.org/pdf/2501.00000)
+- [Paper](https://arxiv.org/pdf/2501.08983)
 - [Source Code](https://github.com/hzxie/CityDreamer4D)
 - [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | 
 [GoogleEarth Dataset](https://gateway.infinitescript.com/s/GoogleEarth) |
@@ -69,12 +69,12 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ```
 @journal{xie2025citydreamer4d,
-  title     = {Compositional Generative Model of Unbounded 4{D} Cities},
+  title     = {{CityDreamer4D}: Compositional Generative Model of Unbounded 4{D} Cities},
   author    = {Xie, Haozhe and 
                Chen, Zhaoxi and 
                Hong, Fangzhou and 
                Liu, Ziwei},
-  journal   = {arXiv 2501.00000},
+  journal   = {arXiv 2501.08983},
   year      = {2025}
 }
 ```

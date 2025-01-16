@@ -41,7 +41,7 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Understanding, Deblur" >}}
 
-{{< research-card title="CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.00000" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.00000" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
+{{< research-card title="CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="DynamicCity: Large-Scale LiDAR Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/dynamic-city/DynamicCity" journal="arXiv 2410.18084" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
 
