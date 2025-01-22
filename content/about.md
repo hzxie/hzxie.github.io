@@ -22,7 +22,9 @@ Research Fellow at [MMLab@NTU](https://mmlab-ntu.com)
 College of Computing and Data Science<br>
 Nanyang Technological University
 
-Email: root [at] haozhexie [dot] com
+Emails: 
+- **General Inquiries:** root [at] haozhexie [dot] com
+- **Academic Matters:** academic [at] haozhexie [dot] com
 
 [GitHub](https://github.com/hzxie) /
 [Google Scholar](https://scholar.google.com/citations?user=b3EiE-IAAAAJ) / 
@@ -43,7 +45,7 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{< research-card title="CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
-{{< research-card title="DynamicCity: Large-Scale LiDAR Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/dynamic-city/DynamicCity" journal="arXiv 2410.18084" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
+{{< research-card title="DynamicCity: Large-Scale LiDAR Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/dynamic-city/DynamicCity" conf="ICLR 2025" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" journal="arXiv 2409.12957" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
 
