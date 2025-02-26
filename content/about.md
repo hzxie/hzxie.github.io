@@ -22,7 +22,8 @@ Research Fellow at [MMLab@NTU](https://mmlab-ntu.com)
 College of Computing and Data Science<br>
 Nanyang Technological University
 
-Emails: 
+<p style="margin:0">Emails:</p>
+
 - **General Inquiries:** root [at] haozhexie [dot] com
 - **Academic Matters:** academic [at] haozhexie [dot] com
 
@@ -41,15 +42,18 @@ My research interests include computer vision and deep learning with a focus on 
 
 ##### Highlighted Publications
 
+
+<p style="margin-top:-10px">(*: Equal Contribution)</p>
+
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Understanding, Deblur" >}}
 
 {{< research-card title="CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
+{{< research-card title="Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" demo="https://huggingface.co/spaces/hzxie/gaussian-city" conf="CVPR 2025" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
+
+{{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" conf="CVPR 2025" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
+
 {{< research-card title="DynamicCity: Large-Scale LiDAR Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/dynamic-city/DynamicCity" conf="ICLR 2025" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
-
-{{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" journal="arXiv 2409.12957" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
-
-{{< research-card title="Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" journal="arXiv 2406.06526" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="CrowdMoGen: Zero-Shot Text-Driven Collective Motion Generation" authors="Xinying Guo, Mingyuan Zhang, Haozhe Xie, Chenyang Gu, Ziwei Liu" pdf="https://arxiv.org/pdf/2407.06188" project="https://gxyes.github.io/projects/CrowdMoGen.html" code="https://github.com/gxyes/CrowdMoGen" journal="arXiv 2407.06188" img="/highlights/research-crowdmogen.webp" oimg="/highlights/research-crowdmogen-ani.webp" tags="3D Human" >}}
 
@@ -65,13 +69,13 @@ My research interests include computer vision and deep learning with a focus on 
 
 {{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="/publications/xie2021threedim.pdf" journal="PhD Thesis, Harbin Institute of Technology, 2021" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
 
-{{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" demo="https://youtu.be/ZlohbQbh_ec" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Understanding" >}}
+{{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Understanding" >}}
 
-{{< research-card title="GRNet: Gridding Residual Network for Dense Point Cloud Completion" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2006.03761.pdf" project="grnet.md" code="https://github.com/hzxie/GRNet" demo="https://youtu.be/doalYIq5jNc" conf="ECCV 2020" img="/highlights/research-grnet.webp" oimg="/highlights/research-grnet-ani.webp" tags="3D Object" >}}
+{{< research-card title="GRNet: Gridding Residual Network for Dense Point Cloud Completion" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2006.03761.pdf" project="grnet.md" code="https://github.com/hzxie/GRNet" conf="ECCV 2020" img="/highlights/research-grnet.webp" oimg="/highlights/research-grnet-ani.webp" tags="3D Object" >}}
 
 {{< research-card title="Pix2Vox++: Multi-scale Context-aware 3D Object Reconstruction from Single and Multiple Images" authors="Haozhe Xie, Hongxun Yao, Shengping Zhang, Shangchen Zhou, Wenxiu Sun" pdf="https://arxiv.org/pdf/2006.12250" project="pix2vox.md" code="https://gitlab.com/hzxie/Pix2Vox" journal="International Journal of Computer Vision (IJCV), 128(12): 2919-2935, 2020" img="/highlights/research-pix2vox-plus.webp" tags="3D Object" >}}
 
-{{< research-card title="Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images" authors="Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang" pdf="https://arxiv.org/pdf/1901.11153" project="pix2vox.md" code="https://github.com/hzxie/Pix2Vox" demo="https://www.youtube.com/watch?v=2cOwdcqgZ3c" conf="ICCV 2019" img="/highlights/research-pix2vox.webp" tags="3D Object" >}}
+{{< research-card title="Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images" authors="Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang" pdf="https://arxiv.org/pdf/1901.11153" project="pix2vox.md" code="https://github.com/hzxie/Pix2Vox" conf="ICCV 2019" img="/highlights/research-pix2vox.webp" tags="3D Object" >}}
 
 {{< research-card title="Spatio-Temporal Filter Adaptive Network for Video Deblurring" authors="Shangchen Zhou, Jiawei Zhang, Jinshan Pan, Haozhe Xie, Wangmeng Zuo, Jimmy Ren" pdf="https://arxiv.org/pdf/1904.12257" project="https://shangchenzhou.com/projects/stfan" code="https://github.com/sczhou/STFAN" conf="ICCV 2019" img="/highlights/research-stfan.webp" tags="Deblurring" >}}
 
@@ -98,7 +102,7 @@ Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% row %}}
 {{% column class="col-sm-10 col-9" %}}
 **Senior Research Scientist**<br>
-Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ai.tencent.com)<br>
+Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
 Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
 Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}

@@ -60,14 +60,14 @@ S-Lab, Nanyang Technological University
 **Citation**
 
 ```
-@article{xie2024gaussiancity,
+@inproceedings{xie2025gaussiancity,
   author       = {Haozhe Xie and
                   Zhaoxi Chen and
                   Fangzhou Hong and
                   Ziwei Liu},
-  title        = {Gaussian{C}ity: Generative Gaussian Splatting for Unbounded 3{D} City Generation},
-  journal      = {arXiv 2406.06526},
-  year         = {2024}
+  title        = {Generative Gaussian Splatting for Unbounded 3{D} City Generation},
+  booktitle    = {CVPR},
+  year         = {2025}
 }
 ```
 
