@@ -43,16 +43,19 @@ My research interests include 3D vision and robotics with a focus on 3D generati
 
 ##### Highlighted Publications
 
-
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Perception, Deblur" >}}
 
-{{< research-card title="CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
+{{< research-card title="3D Scene Generation: A Survey" authors="Beichen Wen*, Haozhe Xie*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" journal="arXiv 2505.05474" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
+
+{{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" demo="https://huggingface.co/spaces/hzxie/gaussian-city" conf="CVPR 2025" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" conf="CVPR 2025" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
 
 {{< research-card title="DynamicCity: Large-Scale 4D Occupancy Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/3DTopia/DynamicCity" conf="ICLR 2025" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
+
+{{< research-card title="Multi-view Consistent 3D Panoptic Scene Understanding" authors="Xianzhu Liu, Xin Sun, Haozhe Xie, Zonglin Li, Ru Li, Shengping Zhang" pdf="https://ojs.aaai.org/index.php/AAAI/article/view/32598/34753" code="https://github.com/aipixel/MVC-PSU" conf="AAAI 2025" img="/highlights/research-mvc-psu.webp" tags="3D Scene, Perception" >}}
 
 {{< research-card title="2D Semantic-Guided Semantic Scene Completion" authors="Xianzhu Liu, Haozhe Xie, Shengping Zhang, Hongxun Yao, Rongrong Ji, Liqiang Nie, Dacheng Tao" pdf="https://rdcu.be/d56eo" code="https://github.com/aipixel/SG-SSC" journal="International Journal of Computer Vision (IJCV), 133, 1306-1325, 2025" img="/highlights/research-sg-ssc.webp" tags="3D Scene, Perception" >}}
 

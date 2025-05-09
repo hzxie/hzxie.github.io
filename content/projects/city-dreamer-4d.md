@@ -18,7 +18,7 @@ tags:
 
 {{% row %}}
 {{% column class="col-lg-10 col-md-9 col-8" %}}
-#### CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities
+#### Compositional Generative Model of Unbounded 4D Cities
 
 [Haozhe Xie](https://infinitescript.com), [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
 
@@ -69,7 +69,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ```
 @journal{xie2025citydreamer4d,
-  title     = {{CityDreamer4D}: Compositional Generative Model of Unbounded 4{D} Cities},
+  title     = {Compositional Generative Model of Unbounded 4{D} Cities},
   author    = {Xie, Haozhe and 
                Chen, Zhaoxi and 
                Hong, Fangzhou and 
