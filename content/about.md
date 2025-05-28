@@ -127,7 +127,8 @@ Outstanding Intern (2020H2)
 
 ##### Academic Services
 
-- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV
+- **Co-organizer**: [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
+- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV, ACM Multimedia
 - **Journal Reviewer**: TPAMI, TIP, TMM, IJCV, PR
 
 ##### Teaching
