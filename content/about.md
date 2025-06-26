@@ -41,7 +41,7 @@ Prior to this, I served as a senior research scientist (2021-2023) at [Tencent A
 I completed my Ph.D. degree (2017-2021) at the [VILab](https://vilab.hit.edu.cn/) of [Harbin Institute of Technology](https://www.hit.edu.cn), under the guidance of [Prof. Hongxun Yao](https://scholar.google.com/citations?user=aOMFNFsAAAAJ). During my Ph.D. study, I interned at [SenseTime Research](https://www.sensetime.com/).<br>
 My research interests include 3D vision and robotics with a focus on 3D generation and perception.
 
-##### Highlighted Publications
+##### Selected Publications
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Perception, Deblur" >}}
 
