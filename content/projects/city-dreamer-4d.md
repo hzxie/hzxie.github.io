@@ -74,7 +74,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
                Chen, Zhaoxi and 
                Hong, Fangzhou and 
                Liu, Ziwei},
-  journal   = {arXiv 2501.08983},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
   year      = {2025}
 }
 ```

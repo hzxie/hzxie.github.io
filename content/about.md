@@ -47,7 +47,7 @@ My research interests include 3D vision and robotics with a focus on 3D generati
 
 {{< research-card title="3D Scene Generation: A Survey" authors="Beichen Wen*, Haozhe Xie*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" gh_repo="hzxie/Awesome-3D-Scene-Generation" journal="arXiv 2505.05474" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
 
-{{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" gh_repo="hzxie/CityDreamer4D" journal="arXiv 2501.08983" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
+{{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" gh_repo="hzxie/CityDreamer4D" journal="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2025" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
 {{< research-card title="Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" gh_repo="hzxie/GaussianCity" demo="https://huggingface.co/spaces/hzxie/gaussian-city" conf="CVPR 2025" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
 
@@ -117,7 +117,6 @@ Outstanding Intern (2020H2)
 
 ##### Invited Talks
 
-- [From Multimodal Generative Models to Dynamic World Modeling](/talks/Dynamic-World-Modeling.pdf). VALSE 2025, Zhuhai, China. June 2025.
 - [Toward World Models: From 3D to 4D City Generation](/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
 - [3D Object and Scene Reconstruction Meets Neural Networks](/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
 - [Deep Learning Fundamentals](/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
@@ -127,6 +126,7 @@ Outstanding Intern (2020H2)
 ##### Academic Services
 
 - **Co-organizer**: [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
+- **Aera Chair**: ICLR
 - **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV, ACM Multimedia
 - **Journal Reviewer**: TPAMI, TIP, TMM, IJCV, PR
 

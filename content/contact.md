@@ -29,7 +29,7 @@ Homepage: [https://haozhexie.com](https://haozhexie.com)
 - [Airing](https://ursb.me/)
 - [Pion1eer](https://www.ruanx.net/)
 - [撸代码](https://lucode.net/)
-- [童话说](https://www.thewashingtonhua.com/)
+- [童话说](https://thewashingtonhua.github.io/)
 - [质量屋](https://turingtest.biz/)
 {{% /column %}}
 {{% column class="col-lg-9" %}}
