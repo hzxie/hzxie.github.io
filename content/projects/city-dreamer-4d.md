@@ -14,6 +14,7 @@ tags:
 - 4D Generation
 - City Generation
 - NeRF
+- AIGC
 ---
 
 {{% row %}}
@@ -36,7 +37,12 @@ S-Lab, Nanyang Technological University
 <br>
 
 **TL;DR:** CityDreamer4D is a framework for unbounded 4D city generation that decouples static and dynamic scenes, achieving superior realism, multi-view consistency, and diverse styles.
-<br>
+
+{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
+
+##### Spotlight Video
+
+{{< youtube PF6W0Nd27Tk >}}
 
 ##### Abstract
 
@@ -68,27 +74,23 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 **Citation**
 
 ```
-@journal{xie2025citydreamer4d,
+@journal{xie2026citydreamer4d,
   title     = {Compositional Generative Model of Unbounded 4{D} Cities},
   author    = {Xie, Haozhe and 
                Chen, Zhaoxi and 
                Hong, Fangzhou and 
                Liu, Ziwei},
   journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
-  year      = {2025}
+  volume    = {48},
+  number    = {1},
+  pages     = {312-328},
+  doi       = {10.1109/TPAMI.2025.3603078},
+  year      = {2026}
 }
 ```
 
 {{% /column %}}
 {{% /row %}}
-
-##### Gallery
-
-{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
-
-##### Spotlight Video
-
-{{< youtube PF6W0Nd27Tk >}}
 
 <script>
     let iframe = $('iframe', $('#spotlight-video').next('div')),
@@ -111,6 +113,6 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ##### Acknowledgments
 
-This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOE-T2EP20221-0012), NTU NAP, and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
+This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOET2EP20221- 0012, MOE-T2EP20223-0002), and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
 
 {{< clustrmaps hide="true" >}}

@@ -20,13 +20,14 @@ contact:
   address: 'Nanyang Technological University, Singapore'
 
 social:
-  github: 'https://github.com/hzxie'
   googleScholar: 'https://scholar.google.com/citations?user=b3EiE-IAAAAJ'
+  github: 'https://github.com/hzxie'
   stackOverflow: 'https://stackoverflow.com/users/1841143/haozhe-xie'
   linkedin: 'https://www.linkedin.com/in/hzxie'
   facebook: 'https://facebook.com/zjhzxhz'
   instagram: 'https://instagram.com/zjhzxhz'
   twitter: 'https://twitter.com/zjhzxhz'
+  zhihu: 'https://www.zhihu.com/people/haozhexie'
 
 disqus:
   shortname: 'zjhzxhz'

@@ -14,6 +14,7 @@ tags:
 - 3D Generation
 - City Generation
 - Gaussian Splatting
+- AIGC
 ---
 
 {{% row %}}
