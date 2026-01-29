@@ -8,13 +8,13 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
+    {{< highlight-card href="dynamic-vla.md" img="/projects/DynamicVLA/PiPER-Apple-Green.webp" name="DynamicVLA" desc="The proposed DynamicVLA enables general, open-ended dynamic object manipulation with strong responsiveness and broad generalization." date="Jan. 2026" tag="arXiv'26" aspectRatio="1.923" >}}
+  </div> <!-- .col-lg-4 -->
+  <div class="col-lg-4">
     {{< highlight-card href="city-dreamer.md" img="/highlights/research-citydreamer-ani.webp" name="CityDreamer" desc="The proposed CityDreamer learns to generate unbounded 3D cities from Google Earth imagery and OpenStreetMap." date="June. 2024" tag="CVPR'24" aspectRatio="1.923" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="rmnet.md" img="/highlights/research-rmnet-ani.webp" name="RMNet" desc="The proposed RMNet tracks and segments the masks of objects within the entire video, which is more robust to distinguish similar objects." date="June. 2021" tag="CVPR'21" >}}
-  </div> <!-- .col-lg-4 -->
-  <div class="col-lg-4">
-    {{< highlight-card href="grnet.md" img="/highlights/research-grnet-ani.webp" name="GRNet" desc="GRNet predicts the complete shape of a 3D object from the incomplete LiDAR scans, which provides a novel baseline for point cloud completion." date="Aug. 2020" tag="ECCV'20" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->
 

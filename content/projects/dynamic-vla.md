@@ -30,7 +30,7 @@ S-Lab, Nanyang Technological University
 
 <br>
 
-**TL;DR:** DynamicVLA enables open-ended dynamic object manipulation by pairing a compact 0.4B VLM with low-latency Continuous Inference and Latent-aware Action Prediction, evaluated at scale through the new DOM benchmark in both simulation and the real world.
+**TL;DR:** DynamicVLA enables open-ended dynamic object manipulation by pairing a compact 0.4B VLM with low-latency Continuous Inference and Latent-aware Action Streaming, evaluated at scale through the new DOM benchmark in both simulation and the real world.
 
 {{< gallery width="col-md-6 col-lg-4" urls="/projects/DynamicVLA/Franka-Orange.webp,/projects/DynamicVLA/PiPER-Apple-Green.webp,/projects/DynamicVLA/PiPER-PingPong.webp,/projects/DynamicVLA/PiPER-FoodCan.webp,/projects/DynamicVLA/PiPER-Cola.webp,/projects/DynamicVLA/PiPER-Orange.webp,/projects/DynamicVLA/PiPER-Apple-Red.webp,/projects/DynamicVLA/Franka-Apple-Red.webp,/projects/DynamicVLA/Franka-Potato.webp,/projects/DynamicVLA/Franka-Jujube.webp,/projects/DynamicVLA/Franka-Lemon.webp,/projects/DynamicVLA/Franka-Avocado.webp" >}}
 
@@ -39,7 +39,7 @@ S-Lab, Nanyang Technological University
 ![Teaser](/projects/DynamicVLA/DynamicVLA-Teaser.webp)
 
 - **(a)** Current VLA models face perception–execution (P.E.) gaps and inter-chunk waiting, causing delayed reactions to dynamic objects.
-- **(b)** DynamicVLA tackles these challenges with Latent-Aware Action Prediction and Continuous Inference, removing pauses and ensuring seamless action transitions for open-ended dynamic manipulation under high-speed motion.
+- **(b)** DynamicVLA tackles these challenges with Latent-Aware Action Streaming and Continuous Inference, removing pauses and ensuring seamless action transitions for open-ended dynamic manipulation under high-speed motion.
 - **(c)** The Dynamic Object Manipulation (DOM) benchmark, built from scratch, features 2.8K scenes and 206 objects for evaluating Perception, Interaction, and Generalization, while its auto data collection pipeline enables efficient gathering of 200K synthetic and 2K real-world episodes.
 
 ##### Comparison to the SOTA VLAs
@@ -178,7 +178,7 @@ DynamicVLA ✅
 
 ##### Spotlight Video
 
-TBD
+{{< youtube NmJnHcI04_Q >}}
 
 ---
 
