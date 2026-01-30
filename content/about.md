@@ -45,7 +45,7 @@ My research interests include 3D vision and robotics.
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Perception, Deblur" >}}
 
-{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.00000" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" gh-repo="hzxie/DynamicVLA" journal="arXiv 2601.00000" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
+{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" gh-repo="hzxie/DynamicVLA" journal="arXiv 2601.22153" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
 
 <!-- {{< research-card title="HSImul3R: Reconstructing Simulation-Ready Human-Scene-Interaction from Sparse Views" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2510.00000" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" journal="arXiv 2510.00000" img="/highlights/research-hsimul3r.webp" tags="3D Human, 3D Scene" >}} -->
 

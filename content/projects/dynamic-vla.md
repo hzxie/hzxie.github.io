@@ -24,7 +24,7 @@ tags:
 S-Lab, Nanyang Technological University
 
 ![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/DynamicVLA)
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2601.00000-b31b1b.svg)](https://arxiv.org/abs/2601.00000)
+[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2601.22153-b31b1b.svg)](https://arxiv.org/abs/2601.22153)
 [![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/DynamicVLA?style=social)](https://github.com/hzxie/DynamicVLA)
 [![HuggingFace nofancybox](https://img.shields.io/badge/%F0%9F%A4%97-DOM%20Dataset-orange)](https://huggingface.co/datasets/hzxie/DOM)
 
@@ -187,7 +187,7 @@ DynamicVLA ✅
 ![Manuscript](/projects/DynamicVLA/DynamicVLA-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](https://arxiv.org/pdf/2601.00000)
+- [Paper](https://arxiv.org/pdf/2601.22153)
 - [Source Code](https://github.com/hzxie/Dynamic-VLA)
 - [DOM Dataset](https://huggingface.co/datasets/hzxie/DOM)
 
@@ -203,7 +203,7 @@ DynamicVLA ✅
                Hong, Fangzhou and 
                Diao, Haiwen and 
                Liu, Ziwei},
-  journal   = {arXiv 2601.00000},
+  journal   = {arXiv 2601.22153},
   year      = {2026}
 }
 ```
