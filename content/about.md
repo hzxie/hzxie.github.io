@@ -36,18 +36,24 @@ Nanyang Technological University
 
 ##### Biography
 
-I am currently working as a research fellow at [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University, under the supervision of [Prof. Ziwei Liu](https://liuziwei7.github.io/). 
-Prior to this, I served as a senior research scientist (2021-2023) at [Tencent AI Lab](https://ailab.tencent.com).<br>
-I completed my Ph.D. degree (2017-2021) at the [VILab](https://vilab.hit.edu.cn/) of [Harbin Institute of Technology](https://www.hit.edu.cn), under the guidance of [Prof. Hongxun Yao](https://scholar.google.com/citations?user=aOMFNFsAAAAJ). During my Ph.D. study, I interned at [SenseTime Research](https://www.sensetime.com/).<br>
-My research interests include 3D vision and robotics.
+I am currently working as a research fellow at [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University, working with [Prof. Ziwei Liu](https://liuziwei7.github.io/). 
+Previously, I was a Senior Research Scientist at [Tencent AI Lab](https://ailab.tencent.com) from 2021 to 2023.<br>
+I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn/) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://scholar.google.com/citations?user=aOMFNFsAAAAJ). During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com/), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).<br>
+My research focuses on computer vision, with a particular emphasis on 3D vision and robotics.
 
 ##### Selected Publications
 
-{{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Perception, Deblur" >}}
+{{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Understanding" >}}
+
+{{< research-card title="MonoArt: Progressive Structural Reasoning for Monocular Articulated 3D Reconstruction" authors="Haitian Li*, Haozhe Xie*, Junxiang Xu, Beichen Wen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19231" journal="arXiv 2603.19231" project="https://lihaitian.com/MonoArt/" code="https://github.com/Quest4Science/MonoArt" img="/highlights/research-monoart.webp" oimg="/highlights/research-monoart-ani.webp" tags="3D Object" >}}
+
+{{< research-card title="HSImul3R: Physics-in-the-Loop Reconstruction of Simulation-Ready Human–Scene Interactions" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2603.15612" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" journal="arXiv 2603.15612" img="/highlights/research-hsimul3r.webp" oimg="/highlights/research-hsimul3r-ani.webp" tags="3D Human, Robotics" >}}
+
+{{< research-card title="Bridging Semantic and Kinematic Conditions with Diffusion-based Discrete Motion Tokenizer" authors="Chenyang Gu*, Mingyuan Zhang*, Haozhe Xie*, Zhongang Cai, Lei Yang, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19227" project="https://rheallyc.github.io/projects/motok" code="https://github.com/rheallyc/MoTok" journal="arXiv 2603.19227" img="/highlights/research-motok.webp" oimg="/highlights/research-motok-ani.webp" tags="3D Human" >}}
+
+{{< research-card title="InfiniteDance: Scalable 3D Dance Generation Towards in-the-wild Generalization" authors="Ronghui Li, Zhongyuan Hu, Siyao Li, Youliang Zhang, Haozhe Xie, Mingyuan Zhang, Jie Guo, Xiu Li, Ziwei Liu" pdf="https://arxiv.org/abs/2603.13375" project="https://infinitedance.github.io" code="https://github.com/MotrixLab/InfiniteDance" journal="arXiv 2603.13375" img="/highlights/research-infdance.webp" oimg="/highlights/research-infdance-ani.webp" tags="3D Human" >}}
 
 {{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" gh-repo="hzxie/DynamicVLA" journal="arXiv 2601.22153" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
-
-<!-- {{< research-card title="HSImul3R: Reconstructing Simulation-Ready Human-Scene-Interaction from Sparse Views" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2510.00000" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" journal="arXiv 2510.00000" img="/highlights/research-hsimul3r.webp" tags="3D Human, 3D Scene" >}} -->
 
 {{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" gh-repo="hzxie/CityDreamer4D" journal="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 48.1 (2026): 312-328" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
@@ -61,33 +67,25 @@ My research interests include 3D vision and robotics.
 
 {{< research-card title="DynamicCity: Large-Scale 4D Occupancy Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/3DTopia/DynamicCity" gh-repo="3DTopia/DynamicCity" conf="ICLR 2025" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
 
-{{< research-card title="Multi-view Consistent 3D Panoptic Scene Understanding" authors="Xianzhu Liu, Xin Sun, Haozhe Xie, Zonglin Li, Ru Li, Shengping Zhang" pdf="https://ojs.aaai.org/index.php/AAAI/article/view/32598" code="https://github.com/aipixel/MVC-PSU" conf="AAAI 2025" img="/highlights/research-mvc-psu.webp" tags="3D Scene, Perception" >}}
+{{< research-card title="Multi-view Consistent 3D Panoptic Scene Understanding" authors="Xianzhu Liu, Xin Sun, Haozhe Xie, Zonglin Li, Ru Li, Shengping Zhang" pdf="https://ojs.aaai.org/index.php/AAAI/article/view/32598" code="https://github.com/aipixel/MVC-PSU" conf="AAAI 2025" img="/highlights/research-mvc-psu.webp" tags="3D Scene, Understanding" >}}
 
-{{< research-card title="2D Semantic-Guided Semantic Scene Completion" authors="Xianzhu Liu, Haozhe Xie, Shengping Zhang, Hongxun Yao, Rongrong Ji, Liqiang Nie, Dacheng Tao" pdf="https://rdcu.be/d56eo" code="https://github.com/aipixel/SG-SSC" journal="International Journal of Computer Vision (IJCV), 133.3 (2025): 1306-1325" img="/highlights/research-sg-ssc.webp" tags="3D Scene, Perception" >}}
+{{< research-card title="2D Semantic-Guided Semantic Scene Completion" authors="Xianzhu Liu, Haozhe Xie, Shengping Zhang, Hongxun Yao, Rongrong Ji, Liqiang Nie, Dacheng Tao" pdf="https://rdcu.be/d56eo" code="https://github.com/aipixel/SG-SSC" journal="International Journal of Computer Vision (IJCV), 133.3 (2025): 1306-1325" img="/highlights/research-sg-ssc.webp" tags="3D Scene, Understanding" >}}
 
 {{< research-card title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2309.00610" project="city-dreamer.md" code="https://github.com/hzxie/CityDreamer" gh-repo="hzxie/CityDreamer"  demo="https://huggingface.co/spaces/hzxie/city-dreamer" conf="CVPR 2024" img="/highlights/research-citydreamer.webp" oimg="/highlights/research-citydreamer-ani.webp" tags="3D Scene" >}}
 
-{{< research-card title="Blur-aware Spatio-temporal Sparse Transformer for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" conf="CVPR 2024" pdf="https://arxiv.org/pdf/2406.07551" project="https://vilab.hit.edu.cn/projects/bsstnet" gh-repo="huicongzhang/bsstnet" code="https://github.com/huicongzhang/BSSTNet" img="/highlights/research-bsstnet.webp" oimg="/highlights/research-bsstnet-ani.webp" tags="Deblurring" >}}
-
 {{< research-card title="Learning Geometric Transformation for Point Cloud Completion" authors="Shengping Zhang, Xianzhu Liu, Haozhe Xie, Liqiang Nie, Huiyu Zhou, Dacheng Tao, Xuelong Li" pdf="https://rdcu.be/ebGaq" code="https://github.com/aipixel/GTNet" journal="International Journal of Computer Vision (IJCV), 131.9 (2023): 2425–2445" img="/highlights/research-gtnet.webp" tags="3D Object" >}}
 
-{{< research-card title="Spatio-Temporal Deformable Attention Network for Video Deblurring" authors="Huicong Zhang, Haozhe Xie, Hongxun Yao" pdf="https://arxiv.org/pdf/2207.10852.pdf" project="https://vilab.hit.edu.cn/projects/stdan/" code="https://github.com/huicongzhang/STDAN" gh-repo="huicongzhang/STDAN" conf="ECCV 2022" img="/highlights/research-stdanet.webp" tags="Deblurring" >}}
-
-{{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" tags="Perception" >}}
+{{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" tags="Understanding" >}}
 
 {{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="/publications/xie2021threedim.pdf" journal="PhD Thesis, Harbin Institute of Technology, 2021" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
 
-{{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" gh-repo="hzxie/RMNet" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Perception" >}}
+{{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" gh-repo="hzxie/RMNet" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Understanding" >}}
 
 {{< research-card title="GRNet: Gridding Residual Network for Dense Point Cloud Completion" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2006.03761.pdf" project="grnet.md" code="https://github.com/hzxie/GRNet" gh-repo="hzxie/GRNet" conf="ECCV 2020" img="/highlights/research-grnet.webp" oimg="/highlights/research-grnet-ani.webp" tags="3D Object" >}}
 
 {{< research-card title="Pix2Vox++: Multi-scale Context-aware 3D Object Reconstruction from Single and Multiple Images" authors="Haozhe Xie, Hongxun Yao, Shengping Zhang, Shangchen Zhou, Wenxiu Sun" pdf="https://arxiv.org/pdf/2006.12250" project="pix2vox.md" code="https://gitlab.com/hzxie/Pix2Vox" gh-repo="hzxie/Pix2Vox" journal="International Journal of Computer Vision (IJCV) 128.12 (2020): 2919-2935" img="/highlights/research-pix2vox-plus.webp" tags="3D Object" >}}
 
 {{< research-card title="Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images" authors="Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang" pdf="https://arxiv.org/pdf/1901.11153" project="pix2vox.md" code="https://github.com/hzxie/Pix2Vox" gh-repo="hzxie/Pix2Vox" conf="ICCV 2019" img="/highlights/research-pix2vox.webp" tags="3D Object" >}}
-
-{{< research-card title="Spatio-Temporal Filter Adaptive Network for Video Deblurring" authors="Shangchen Zhou, Jiawei Zhang, Jinshan Pan, Haozhe Xie, Wangmeng Zuo, Jimmy Ren" pdf="https://arxiv.org/pdf/1904.12257" project="https://shangchenzhou.com/projects/stfan" code="https://github.com/sczhou/STFAN" gh-repo="sczhou/STFAN" conf="ICCV 2019" img="/highlights/research-stfan.webp" tags="Deblurring" >}}
-
-{{< research-card title="DAVANet: Stereo Deblurring with View Aggregation" authors="Shangchen Zhou, Jiawei Zhang, Wangmeng Zuo, Haozhe Xie, Jinshan Pan, Jimmy Ren" pdf="https://arxiv.org/pdf/1904.05065" project="https://shangchenzhou.com/projects/davanet" code="https://github.com/sczhou/DAVANet" gh-repo="sczhou/DAVANet" conf="CVPR 2019" img="/highlights/research-davanet.webp" tags="Deblurring" >}}
 
 ##### Research Experience
 
