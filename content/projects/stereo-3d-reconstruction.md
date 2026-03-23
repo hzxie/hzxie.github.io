@@ -1,5 +1,6 @@
 ---
-title: Stereo 3D Reconstrction
+title: Stereo 3D Reconstruction
+slug: stereo-3d-reconstruction
 author: Haozhe Xie
 type: project
 date: 2019-10-27T06:42:00+00:00
