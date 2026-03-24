@@ -5,7 +5,6 @@ author: Haozhe Xie
 type: project
 date: 2025-12-09T00:00:00+00:00
 sidebar: false
-unlisted: true
 featureImg: "/projects/DynamicVLA/DynamicVLA-Thumbnail.webp"
 desc: "The first VLA model for dynamic object manipulation."
 readingTime: 30

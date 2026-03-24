@@ -121,6 +121,7 @@ Outstanding Intern (2019H2)
 
 ##### Invited Talks
 
+- [MMLab@NTU Special Session on Embodied Intelligence](/talks/DynamicVLA.pdf). WiseModel, Online. March 2026. [[News]](https://news.qq.com/rain/a/20260315A0661N00)
 - [Toward World Models: From 3D to 4D City Generation](/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
 - [3D Object and Scene Reconstruction Meets Neural Networks](/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
 - [Deep Learning Fundamentals](/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
@@ -130,8 +131,8 @@ Outstanding Intern (2019H2)
 ##### Academic Services
 
 - **Co-organizer**: [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
-- **Aera Chair**: ICLR
-- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, ICLR, NeurIPS, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV, ACM Multimedia
+- **Aera Chair**: NeurIPS, ICLR
+- **Conference Reviewer**: CVPR, ICCV, ECCV, ICML, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV
 - **Journal Reviewer**: TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR
 
 ##### Teaching
