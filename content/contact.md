@@ -15,7 +15,7 @@ comments: false
 {{% column class="col-lg-3" %}}
 ###### **Contact Info**
 
-Academic Block North<br>
+Academic Building North<br>
 Nanyang Technological University<br>
 61 Nanyang Dr, Singapore 637335
 
