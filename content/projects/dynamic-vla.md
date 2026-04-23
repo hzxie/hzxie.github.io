@@ -228,5 +228,3 @@ This work was supported by the Singapore Ministry of Education under its Academi
         clearTimeout(fallback)
     })
 </script>
-
-<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=115994349541472&bvid=BV1jt6tBuEEU&cid=35749039744&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
