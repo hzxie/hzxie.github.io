@@ -95,7 +95,7 @@ My research focuses on computer vision, with a particular emphasis on 3D vision 
 Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
 Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![NTU nofancybox](/logos/ntu.png){{% /column %}}
+{{% column class="col-sm-2 col-3 col-logo text-end" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
 {{% /row %}}
 
 {{% row %}}
@@ -105,7 +105,7 @@ Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
 Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
 Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.png){{% /column %}}
+{{% column class="col-sm-2 col-3 col-logo text-end" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
 {{% /row %}}
 
 
@@ -116,17 +116,17 @@ Mar 2019 - Nov 2020 | [SenseTime Research](https://www.sensetime.com/)<br>
 Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 Outstanding Intern (2019H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end" %}}![SenseTime nofancybox](/logos/sensetime.png){{% /column %}}
+{{% column class="col-sm-2 col-3 col-logo text-end" %}}![SenseTime nofancybox](/logos/sensetime.webp){{% /column %}}
 {{% /row %}}
 
 ##### Invited Talks
 
-- [MMLab@NTU Special Session on Embodied Intelligence](//cdn.infinitescript.com/talks/DynamicVLA.pdf). WiseModel, Online. March 2026. [[News]](https://news.qq.com/rain/a/20260315A0661N00)
-- [Toward World Models: From 3D to 4D City Generation](//cdn.infinitescript.com/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
-- [3D Object and Scene Reconstruction Meets Neural Networks](//cdn.infinitescript.com/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
-- [Deep Learning Fundamentals](//cdn.infinitescript.com/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
-- [Computer Fundamentals](//cdn.infinitescript.com/talks/Computer-Fundamentals.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2014.
-- [Data Structure](//cdn.infinitescript.com/talks/Data-Structure.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2012.
+- [MMLab@NTU Special Session on Embodied Intelligence](//cdn.infinitescript.com/haozhexie/talks/DynamicVLA.pdf). WiseModel, Online. March 2026. [[News]](https://news.qq.com/rain/a/20260315A0661N00)
+- [Toward World Models: From 3D to 4D City Generation](//cdn.infinitescript.com/haozhexie/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
+- [3D Object and Scene Reconstruction Meets Neural Networks](//cdn.infinitescript.com/haozhexie/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
+- [Deep Learning Fundamentals](//cdn.infinitescript.com/haozhexie/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
+- [Computer Fundamentals](//cdn.infinitescript.com/haozhexie/talks/Computer-Fundamentals.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2014.
+- [Data Structure](//cdn.infinitescript.com/haozhexie/talks/Data-Structure.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2012.
 
 ##### Academic Services
 
