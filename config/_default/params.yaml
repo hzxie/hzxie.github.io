@@ -1,8 +1,7 @@
 subtitle: 'Powered by Haozhe Xie'
 slider:
   slides:
-  - video: '/teaser.webm'
-    image: '/teaser.webp'
+  - image: '/teaser.webp'
     title: 'Welcome to Infinite Script'
     desc: 'to discover our most recent research and projects.'
     buttonText: 'Discover'

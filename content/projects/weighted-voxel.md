@@ -31,7 +31,7 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 ![Manuscript](/projects/Weighted-Voxel/Weighted-Voxel-Manuscript.jpg)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](/publications/xie2018weighted.pdf)
+- [Paper](https://dl.acm.org/doi/10.1145/3240876.3240888)
 - [Source Code](https://github.com/hzxie/Weighted-Voxel)
 
 **Citation**

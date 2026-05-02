@@ -35,7 +35,7 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2006.03761.pdf)
-- [Slides](/publications/xie2020grnet-slides.pdf)
+- [Slides](//cdn.infinitescript.com/haozhexie/GRNet-Slides.pdf)
 - [Source Code](https://github.com/hzxie/GRNet)
 
 **Citation**

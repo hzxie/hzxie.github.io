@@ -77,7 +77,7 @@ My research focuses on computer vision, with a particular emphasis on 3D vision 
 
 {{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" tags="Understanding" >}}
 
-{{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="/publications/xie2021threedim.pdf" journal="PhD Thesis, Harbin Institute of Technology, 2021" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
+{{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="//cdn.infinitescript.com/haozhexie/PhD-Thesis.pdf" journal="PhD Thesis, Harbin Institute of Technology, 2021" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
 
 {{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" gh-repo="hzxie/RMNet" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Understanding" >}}
 
@@ -121,12 +121,12 @@ Outstanding Intern (2019H2)
 
 ##### Invited Talks
 
-- [MMLab@NTU Special Session on Embodied Intelligence](/talks/DynamicVLA.pdf). WiseModel, Online. March 2026. [[News]](https://news.qq.com/rain/a/20260315A0661N00)
-- [Toward World Models: From 3D to 4D City Generation](/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
-- [3D Object and Scene Reconstruction Meets Neural Networks](/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
-- [Deep Learning Fundamentals](/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
-- [Computer Fundamentals](/talks/Computer-Fundamentals.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2014.
-- [Data Structure](/talks/Data-Structure.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2012.
+- [MMLab@NTU Special Session on Embodied Intelligence](//cdn.infinitescript.com/talks/DynamicVLA.pdf). WiseModel, Online. March 2026. [[News]](https://news.qq.com/rain/a/20260315A0661N00)
+- [Toward World Models: From 3D to 4D City Generation](//cdn.infinitescript.com/talks/Toward-World-Models.pdf). 3D Computer Vision (3D 视觉工坊), Online. March 2025. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7)
+- [3D Object and Scene Reconstruction Meets Neural Networks](//cdn.infinitescript.com/talks/3D-Object-and-Scene-Reconstruction.pdf). Faculty of Computing, Harbin Institute of Technology, Harbin, China. May 2022. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983)
+- [Deep Learning Fundamentals](//cdn.infinitescript.com/talks/Deep-Learning-Fundamentals.pdf). Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. July 2019. [[News]](http://www.ziri.hku.hk/news/details/37.html)
+- [Computer Fundamentals](//cdn.infinitescript.com/talks/Computer-Fundamentals.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2014.
+- [Data Structure](//cdn.infinitescript.com/talks/Data-Structure.pdf). Hangzhou No.14 High School, Hangzhou, China. August 2012.
 
 ##### Academic Services
 

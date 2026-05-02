@@ -36,7 +36,7 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/1901.11153.pdf)
-- [Poster](/publications/xie2019pix2vox-poster.pdf)
+- [Poster](//cdn.infinitescript.com/haozhexie/Pix2Vox-Poster.pdf)
 - [Source Code](https://github.com/hzxie/Pix2Vox)
 
 **Citation**
