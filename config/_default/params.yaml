@@ -41,3 +41,6 @@ clustrMaps:
 
 research:
   author: Haozhe Xie
+
+github:
+  proxy: 'https://api.infinitescript.com/github/repos'
