@@ -3,47 +3,230 @@
 <html lang="en-US">
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Haozhe Xie | Curriculum Vitae</title>
-	<link rel="stylesheet" type="text/css" href="/css/style.min.css">
+	<link rel="stylesheet" type="text/css" href="css/style.min.css">
 	<style>
-		:root {--theme-color: #dc3522; --font-color: #000; --secondary-font-color: #777}
-		body {background-color: #535659;}
-		main {background-color: #fff; color: var(--font-color); margin: 0 auto; padding: 40px; width: 1140px}
-		h1 {font-size: 48px; font-weight: normal}
-		h2 {font-size: 30px; margin: 0 0 10px; position: relative}
-		h2::after {background: #000; content: ' '; position: absolute; right: 0; bottom: 5px; height: 2px}
-		h2 span {color: var(--theme-color)}
-		a {color: var(--font-color)}
-		p {margin-bottom: 5px}
-		table {margin: 0 0 15px; width: 100%}
-		.entry td {padding-bottom: 10px; vertical-align: top}
-		.entry > td:first-child {max-width: 500px}
-		.entry .title {font-size: 1.05rem; font-weight: bold}
-		.entry .position {color: var(--theme-color); font-style: italic; text-align: right}
-		.entry .date {color: var(--secondary-font-color); font-style: italic; text-align: right}
-		.entry i.fa {margin: 0 0 0 10px}
-		.entry .date a {color: var(--secondary-font-color)}
-		.simple-entry td:first-child {text-align: right; vertical-align: top; width: 150px; padding-right: 40px}
-		.simple-entry td:nth-child(3) {color: var(--theme-color); font-style: italic; text-align: right; width: 350px}
-		#heading img {border-radius: 50%; max-height: 220px;}
-		#heading td:nth-child(2) {width: calc(100% - 220px)}
-		#position {color: var(--theme-color)}
-		#address {color: var(--secondary-font-color)}
-		#highlights h2::after  {left: 152px}
-		#highlights i {width: 30px}
-		#highlights td {padding: 2.5px 0;}
-		#experiences h2::after  {left: 178px}
-		#education h2::after  {left: 148px}
-		#publications h2::after  {left: 178px}
-		#projects h2::after  {left: 122px}
-		#projects .entry td  {padding: 0}
-		#projects .entry.desc td  {padding-bottom: 10px}
-		#services h2::after {left: 258px}
-		#skills h2::after {left: 88px}
-		#honors h2::after {left: 248px}
-		#copyright {border-top: 2px solid #000; margin-top: 40px; padding-top: 10px; text-align: center}
-		#copyright a {color: var(--theme-color)}
-		@media print {body {background: #fff} main {padding: 0; width: 1020px} #copyright {display: none}}
+		:root {
+			--accent: #e74c3c;
+			--ink: #202124;
+			--muted: #687076;
+		}
+		* {box-sizing: border-box}
+		body {
+			background: #f1f0ee;
+			color: var(--ink);
+			font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+			font-size: 14px;
+			line-height: 1.48;
+			margin: 0;
+			padding: 32px 24px;
+		}
+		main {
+			background: #fff;
+			box-shadow: 0 16px 48px rgba(32, 33, 36, .08);
+			margin: 0 auto;
+			max-width: 1040px;
+			padding: 52px 64px 40px;
+			width: 100%;
+		}
+		a {
+			color: inherit;
+			text-decoration-color: rgba(231, 76, 60, .35);
+			text-underline-offset: 2px;
+			transition: color .15s ease, text-decoration-color .15s ease;
+		}
+		a:hover {color: var(--accent); text-decoration-color: var(--accent)}
+		p {margin: 0 0 4px}
+		table {border-collapse: collapse; margin: 0 0 28px; width: 100%}
+		h1 {
+			font-family: "Roboto Slab", Georgia, serif;
+			font-size: clamp(42px, 5vw, 62px);
+			font-weight: 300;
+			letter-spacing: -.045em;
+			line-height: 1;
+			margin: 0 0 13px;
+		}
+		h1 strong {font-weight: 700}
+		h2 {
+			color: var(--accent);
+			font-size: 15px;
+			font-weight: 800;
+			letter-spacing: .11em;
+			margin: 0 0 13px;
+			text-transform: uppercase;
+		}
+		h2 span {color: inherit}
+		.eyebrow {
+			color: var(--accent);
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: .18em;
+			margin-bottom: 12px;
+			text-transform: uppercase;
+		}
+		.entry {
+			break-inside: avoid;
+			page-break-inside: avoid;
+		}
+		.entry td {
+			padding: 0 0 12px;
+			vertical-align: top;
+		}
+		.entry + .entry td {padding-top: 3px}
+		.entry td:last-child {padding-left: 28px; width: 235px}
+		.entry .title {
+			font-size: 1rem;
+			font-weight: 700;
+			line-height: 1.35;
+			margin-bottom: 3px;
+		}
+		.entry .position {
+			color: var(--muted);
+			font-size: 13px;
+			font-style: normal;
+			font-weight: 700;
+			text-align: right;
+		}
+		.entry .date {
+			color: var(--muted);
+			font-size: 13px;
+			font-style: normal;
+			text-align: right;
+		}
+		.entry i.fa {margin-left: 8px}
+		.entry .date a {color: var(--muted); text-decoration: none}
+		.simple-entry td {
+			padding: 0 0 7px;
+			vertical-align: top;
+		}
+		.simple-entry td:first-child {
+			color: var(--muted);
+			font-size: 13px;
+			padding-right: 24px;
+			text-align: left;
+			width: 150px;
+		}
+		.simple-entry td:nth-child(3) {
+			color: var(--muted);
+			font-size: 13px;
+			font-style: normal;
+			text-align: right;
+			width: 300px;
+		}
+		#heading {margin-bottom: 28px}
+		#heading td {vertical-align: middle}
+		#heading td:first-child {padding-right: 36px; width: 190px}
+		#heading td:nth-child(2) {text-align: left !important}
+		#heading img {
+			border-radius: 50%;
+			display: block;
+			height: 154px;
+			object-fit: cover;
+			box-shadow: 0 8px 24px rgba(32, 33, 36, .12);
+			width: 154px;
+		}
+		#position {
+			color: var(--accent);
+			font-size: 18px;
+			font-weight: 700;
+			margin-bottom: 3px;
+		}
+		#address {color: var(--muted); margin-bottom: 11px}
+		#heading ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 7px;
+			justify-content: flex-start;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		#heading li {
+			font-size: 12px;
+			margin: 0;
+			padding: 2px 12px 2px 0;
+		}
+		#heading li i {color: var(--accent); margin-right: 4px}
+		#heading li a {text-decoration: none}
+		#highlights tbody {
+			display: grid;
+			gap: 12px;
+			grid-template-columns: repeat(3, 1fr);
+		}
+		#highlights tr {display: block}
+		#highlights tr:first-child {grid-column: 1 / -1}
+		#highlights td {display: block}
+		#highlights tr:not(:first-child) a {
+			align-items: center;
+			display: flex;
+			font-size: 12px;
+			gap: 8px;
+			padding: 0;
+			text-decoration: none;
+		}
+		#highlights i {
+			color: var(--accent);
+			font-size: 17px;
+			text-align: center;
+			width: 22px;
+		}
+		#projects .entry td {padding-bottom: 2px}
+		#projects .entry.desc td {
+			color: var(--muted);
+			font-size: 13px;
+			padding: 0 0 13px;
+			width: auto;
+		}
+		#copyright {
+			color: var(--muted);
+			font-size: 11px;
+			margin: 28px 0 0;
+			text-align: center;
+		}
+		#copyright a {color: var(--accent)}
+		@media screen and (max-width: 767px) {
+			body {padding: 0}
+			main {box-shadow: none; padding: 36px 22px}
+			table {margin-bottom: 24px}
+			#heading, #heading tbody, #heading tr, #heading td,
+			.entry, .entry td {display: block; width: 100%}
+			#heading td:first-child {padding: 0; width: 100%}
+			#heading img {height: 118px; margin: 0 0 22px; width: 118px}
+			#heading td:nth-child(2) {width: 100%}
+			#heading ul {gap: 5px}
+			#highlights tbody {grid-template-columns: 1fr}
+			#highlights tr:first-child {grid-column: auto}
+			.entry td {padding: 7px 0 0}
+			.entry td:last-child {padding: 3px 0 10px; width: 100%}
+			.entry .position, .entry .date {text-align: left}
+			.simple-entry {display: grid; grid-template-columns: 80px 1fr}
+			.simple-entry td {display: block; width: auto}
+			.simple-entry td:first-child {padding-right: 14px; width: auto}
+			.simple-entry td:nth-child(3) {grid-column: 2; text-align: left; width: auto}
+		}
+		@media print {
+			@page {margin: 12mm}
+			body {background: #fff; font-size: 11px; padding: 0}
+			main {box-shadow: none; max-width: none; padding: 0; width: 100%}
+			table {margin-bottom: 16px}
+			h1 {font-size: 38px}
+			h2 {font-size: 11px; letter-spacing: .1em; margin-bottom: 7px}
+			#heading {margin-bottom: 20px}
+			#heading img {height: 112px; width: 112px}
+			#heading td:first-child {width: 140px}
+			#position {font-size: 14px}
+			#address {margin-bottom: 8px}
+			#heading li {font-size: 9px; padding: 3px 7px}
+			#highlights tr:not(:first-child) a {font-size: 9px}
+			.entry td {padding: 6px 0}
+			.entry td:last-child {width: 180px}
+			.entry .title {font-size: 11px}
+			.entry .position, .entry .date, .simple-entry td:first-child, .simple-entry td:nth-child(3) {font-size: 9px}
+			.simple-entry td {padding: 5px 0}
+			#projects .entry.desc td {font-size: 9px; padding-bottom: 7px}
+			#copyright {display: none}
+		}
 	</style>
 </head>
 <body>
@@ -51,12 +234,13 @@
 		<table id="heading">
 			<tr>
 				<td>
-					<img src="https://www.infinitescript.com/avatars/hzxie.webp" alt="avatar">
+					<img src="avatars/hzxie.webp" alt="Haozhe Xie">
 				</td>
 				<td class="text-center">
+					<p class="eyebrow">Curriculum Vitae</p>
 					<h1>Haozhe <strong>Xie</strong></h1>
 					<p id="position">Research Fellow at MMLab@NTU</p>
-					<p id="address">Academic Building North, 61 Nanyang Drive, Singapore 637335</p>
+					<p id="address">College of Computing and Data Science, Nanyang Technological University, Singapore</p>
 					<ul class="list-inline">
 						<li class="list-inline-item"><i class="fa fa-envelope"></i> root@haozhexie.com</li>
 						<li class="list-inline-item">
@@ -87,14 +271,6 @@
 			</tr>
 			<tr>
 				<td>
-					<a href="https://stackoverflow.com/users/1841143/haozhe-xie">
-						<i class="fab fa-stack-overflow"></i> 
-						<strong>Stackoverflow Reputation: <span id="so-reputation">3500</span></strong>
-					</a>
-				</td>
-			</tr>
-			<tr>
-				<td>
 					<a href="https://scholar.google.com/citations?user=b3EiE-IAAAAJ">
 						<i class="fa fa-graduation-cap"></i> 
 						<strong>Google Scholar Citations: <span id="gs-citations">1950</span></strong>
@@ -109,11 +285,19 @@
 					</a>
 				</td>
 			</tr>
+			<tr>
+				<td>
+					<a href="https://stackoverflow.com/users/1841143/haozhe-xie">
+						<i class="fab fa-stack-overflow"></i> 
+						<strong>Stack Overflow Reputation: <span id="so-reputation">3500</span></strong>
+					</a>
+				</td>
+			</tr>
 		</table>
 		<table id="experiences">
 			<tr>
 				<td colspan="2">
-					<h2><span>Exp</span>eriences</h2>
+					<h2><span>Exp</span>erience</h2>
 				</td>
 			</tr>
 			<tr class="entry">
@@ -143,7 +327,7 @@
 				</td>
 				<td>
 					<p class="position">Shenzhen, China</p>
-					<p class="date">Aug. 2021 - Feb. 2023</p>
+					<p class="date">Aug. 2021 - Mar. 2023</p>
 				</td>
 			</tr>
 			<tr class="entry">
@@ -158,7 +342,7 @@
 				</td>
 				<td>
 					<p class="position">Shenzhen, China</p>
-					<p class="date">Mar. 2019 - Nov. 2020</p>
+					<p class="date">Mar. 2019 - Aug. 2021</p>
 				</td>
 			</tr>
 		</table>
@@ -520,35 +704,11 @@
 				<td>TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR</td>
 			</tr>
 		</table>
-		<table id="skills">
-			<tr>
-				<td colspan="2">
-					<h2><span>Ski</span>lls</h2>
-				</td>
-			</tr>
-			<tr class="simple-entry">
-				<td><strong>Advanced</strong></td>
-				<td>C++, Java, Python (PyTorch), Linux, Git</td>
-			</tr>
-			<tr class="simple-entry">
-				<td><strong>Intermediate</strong></td>
-				<td>C, CSS, CUDA, HTML, JavaScript, PHP, SQL, Docker, Qt (QML)</td>
-			</tr>
-			<tr class="simple-entry">
-				<td><strong>Basic</strong></td>
-				<td>Bash, C#, Visual Basic</td>
-			</tr>
-		</table>
 		<table id="honors">
 			<tr>
 				<td colspan="3">
-					<h2><span>Hon</span>ors & Awards</h2>
+					<h2><span>Hon</span>ors &amp; Awards</h2>
 				</td>
-			</tr>
-			<tr class="simple-entry">
-				<td><strong>2025</strong></td>
-				<td>Google Cloud Credit Grants</td>
-				<td>Google Cloud</td>
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>2022</strong></td>
@@ -592,9 +752,8 @@
 			</tr>
 		</table>
 		<p id="copyright">
-			Designed by <a href="https://github.com/posquit0/Awesome-CV">Awesome-CV</a> &bull;
 			Developed by <a href="https://haozhexie.com/about">Haozhe Xie</a><br>
-			<span id="last-update"></span>
+			<span id="last-update">Last Update: June 2026</span>
 		</p>
 	</main>
 	<script>
@@ -604,9 +763,13 @@
 			xhr.onreadystatechange = function() {
 				if (xhr.readyState == XMLHttpRequest.DONE) {
 					if (xhr.status == 200) {
-						return callback(JSON.parse(xhr.responseText));
+						try {
+							return callback(JSON.parse(xhr.responseText));
+						} catch (error) {
+							console.warn("Unable to parse CV dynamic data.", error);
+						}
 					} else {
-						console.log("HTTP error occurred. Code: " + xhr.status);
+						console.warn("Unable to load CV dynamic data. HTTP status: " + xhr.status);
 					}
 				}
 			}
