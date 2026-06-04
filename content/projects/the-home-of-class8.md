@@ -24,6 +24,4 @@ It allows classmates to easily stay in touch with each other and connect through
 
 ##### Screenshots
 
-![Screenshot](/projects/The-Home-of-Class8/The-Home-of-Class8-01.jpg)
-
-![Screenshot](/projects/The-Home-of-Class8/The-Home-of-Class8-02.jpg)
+{{< gallery width="col-12" urls="/projects/The-Home-of-Class8/The-Home-of-Class8-01.jpg,/projects/The-Home-of-Class8/The-Home-of-Class8-02.jpg" >}}

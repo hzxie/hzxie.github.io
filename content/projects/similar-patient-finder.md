@@ -25,8 +25,4 @@ It provides diverse methods to process data and a clear visualization of patient
 
 ##### Screenshots
 
-![Screenshot](/projects/Similar-Patient-Finder/SPF-01.png)
-
-![Screenshot](/projects/Similar-Patient-Finder/SPF-02.png)
-
-![Screenshot](/projects/Similar-Patient-Finder/SPF-03.png)
+{{< gallery width="col-12" urls="/projects/Similar-Patient-Finder/SPF-01.png,/projects/Similar-Patient-Finder/SPF-02.png,/projects/Similar-Patient-Finder/SPF-03.png" >}}

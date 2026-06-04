@@ -5,11 +5,12 @@ author: Haozhe Xie
 type: post
 date: 2022-12-04T07:58:45+00:00
 readingTime: 20
+featureImg: /2022/12/install-arch-linux-arm-on-macbooks-with-apple-silicon.webp
 categories:
   - Operating System
 tags:
   - Apple M1
-  - Arch Linux
+  - Linux
   - ARM
   - Vmware
 ---
@@ -371,14 +372,14 @@ Now, the installation is finished.
   * https://zhuanlan.zhihu.com/p/556656377
   * https://blog.lucode.net/linux/archlinux-install-tutorial.html
 
- [1]: /2022/12/VMware-Fusion-Create-VM.jpg
- [2]: /2022/12/ArchBoot-GRUB.jpg
- [3]: /2022/12/Archboot-Shell-Login.jpg
- [4]: /2022/12/Archboot-Welcome.jpg
- [5]: /2022/12/Archboot-Main-Menu.jpg
- [6]: /2022/12/Archboot-Command-Line.jpg
- [7]: /2022/12/Archboot-Pacstrap.jpg
- [8]: /2022/12/Arch-Linux-Set-up-Locale.jpg
- [9]: /2022/12/ArchLinux-mkinitcpio.jpg
- [10]: /2022/12/ArchLinux-Login-Cmd.jpg
- [11]: /2022/12/ArchLinux-GNOME.jpg
+ [1]: /2022/12/VMware-Fusion-Create-VM.webp
+ [2]: /2022/12/ArchBoot-GRUB.webp
+ [3]: /2022/12/Archboot-Shell-Login.webp
+ [4]: /2022/12/Archboot-Welcome.webp
+ [5]: /2022/12/Archboot-Main-Menu.webp
+ [6]: /2022/12/Archboot-Command-Line.webp
+ [7]: /2022/12/Archboot-Pacstrap.webp
+ [8]: /2022/12/Arch-Linux-Set-up-Locale.webp
+ [9]: /2022/12/ArchLinux-mkinitcpio.webp
+ [10]: /2022/12/ArchLinux-Login-Cmd.webp
+ [11]: /2022/12/ArchLinux-GNOME.webp

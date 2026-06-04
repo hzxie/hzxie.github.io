@@ -22,10 +22,10 @@ tags:
 
 S-Lab, Nanyang Technological University
 
-![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/DynamicVLA)
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2601.22153-b31b1b.svg)](https://arxiv.org/abs/2601.22153)
-[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/DynamicVLA?style=social)](https://github.com/hzxie/DynamicVLA)
-[![HuggingFace nofancybox](https://img.shields.io/badge/%F0%9F%A4%97-DOM%20Dataset-orange)](https://huggingface.co/datasets/hzxie/DOM)
+{{< badge-counter name="hzxie/DynamicVLA" >}}
+{{< badge-arxiv id="2601.22153" >}}
+{{< badge-github repo="hzxie/DynamicVLA" >}}
+{{< badge-huggingface href="https://huggingface.co/datasets/hzxie/DOM" label="DOM Dataset" >}}
 
 <br>
 

@@ -5,11 +5,11 @@ author: Haozhe Xie
 type: post
 date: 2024-11-16T06:28:32+08:00
 readingTime: 15
+featureImg: /2024/11/setup-8021x-auth-on-arch-linux-thumbnail.webp
 categories:
-  - Linux
-tags:
-  - Arch Linux
   - Network
+tags:
+  - Linux
   - 802.1X
 ---
 

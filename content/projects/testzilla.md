@@ -25,8 +25,4 @@ Initially, the application was built using the Spring MVC framework, but we have
 
 ##### Screenshots
 
-![Screenshot](/projects/TestZilla/TestZilla-01.jpg)
-
-![Screenshot](/projects/TestZilla/TestZilla-02.jpg)
-
-![Screenshot](/projects/TestZilla/TestZilla-03.jpg)
+{{< gallery width="col-12" urls="/projects/TestZilla/TestZilla-01.jpg,/projects/TestZilla/TestZilla-02.jpg,/projects/TestZilla/TestZilla-03.jpg" >}}

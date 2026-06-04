@@ -28,8 +28,4 @@ The second version of the project was built using Python and Django.
 
 ##### Screenshots
 
-![Screenshot](/projects/Medical-Image-Tagger/Medical-Image-Tagger-01.jpg)
-
-![Screenshot](/projects/Medical-Image-Tagger/Medical-Image-Tagger-02.jpg)
-
-![Screenshot](/projects/Medical-Image-Tagger/Medical-Image-Tagger-03.jpg)
+{{< gallery width="col-12" urls="/projects/Medical-Image-Tagger/Medical-Image-Tagger-01.jpg,/projects/Medical-Image-Tagger/Medical-Image-Tagger-02.jpg,/projects/Medical-Image-Tagger/Medical-Image-Tagger-03.jpg" >}}

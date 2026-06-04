@@ -5,6 +5,7 @@ author: Haozhe Xie
 type: post
 date: 2022-01-11T12:57:00+00:00
 readingTime: 5
+featureImg: /2022/01/use-internet-explorer-in-windows-11.webp
 categories:
   - Operating System
 tags:

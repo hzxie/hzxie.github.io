@@ -25,10 +25,10 @@ tags:
 
 S-Lab, Nanyang Technological University
 
-![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/GaussianCity)
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2406.06526-b31b1b.svg)](https://arxiv.org/abs/2406.06526)
-[![HuggingFace nofancybox](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-orange)](https://huggingface.co/spaces/hzxie/gaussian-city)
-[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/GaussianCity?style=social)](https://github.com/hzxie/GaussianCity)
+{{< badge-counter name="hzxie/GaussianCity" >}}
+{{< badge-arxiv id="2406.06526" >}}
+{{< badge-huggingface href="https://huggingface.co/spaces/hzxie/gaussian-city" label="Hugging Face" >}}
+{{< badge-github repo="hzxie/GaussianCity" >}}
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
 ![Logo nofancybox](/projects/GaussianCity/GaussianCity-Logo.webp)

@@ -5,6 +5,7 @@ author: Haozhe Xie
 type: post
 date: 2022-12-04T14:15:00+00:00
 readingTime: 5
+featureImg: /2022/12/enable-microsoft-remote-desktop-rdp-on-linux-thumbnail.webp
 categories:
   - Operating System
 tags:

@@ -18,8 +18,8 @@ tags:
 
 Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Sun
 
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2006.03761-b31b1b.svg)](https://arxiv.org/abs/2006.03761)
-[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/GRNet?style=social)](https://github.com/hzxie/GRNet)
+{{< badge-arxiv id="2006.03761" >}}
+{{< badge-github repo="hzxie/GRNet" >}}
 
 ![Teaser](/projects/GRNet/GRNet-Overview.png)
 

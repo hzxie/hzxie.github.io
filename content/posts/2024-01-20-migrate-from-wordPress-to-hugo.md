@@ -5,12 +5,12 @@ author: Haozhe Xie
 type: post
 date: 2024-01-20T07:45:45+08:00
 readingTime: 20
+featureImg: /2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp
 categories:
   - Network
 tags:
   - WordPress
   - Hugo
-  - Markdown
 ---
 
 I recently switched from WordPress to Hugo. This post outlines the reasons behind my migration and provides a step-by-step guide on how to make the transition.

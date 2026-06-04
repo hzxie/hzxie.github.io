@@ -2,31 +2,105 @@ subtitle: 'Powered by Haozhe Xie'
 slider:
   slides:
   - image: '/teaser.webp'
-    title: 'Welcome to Infinite Script'
-    desc: 'to discover our most recent research and projects.'
-    buttonText: 'Discover'
-    buttonHref: '#content'
-    
-poweredBy:
-  icpNo: '浙ICP备19021441号'
-  policeIcpNo: '浙公网安备 33010202001499号'
-  sponsor:
-    url: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
-    img: '/logos/upyun.svg'
+    eyebrow: 'Haozhe Xie · Computer Vision & Robotics'
+    title: 'Building intelligent systems that see, understand, and act.'
+    desc: 'Exploring 3D vision, generative world models, and robotics through research and engineering.'
+    buttonText: 'Explore Research'
+    buttonHref: '/about/#featured-publications'
+    secondaryButtonText: 'About Me'
+    secondaryButtonHref: '/about/'
 
-contact:
-  email: 'root [at] haozhexie [dot] com'
-  address: 'Nanyang Technological University, Singapore'
+sidebarWidgets:
+  default:
+    - search
+    - recent-posts
+    - tags
+    - categories
+    - visitors
+  posts:
+    - search
+    - tags
+    - categories
+    - visitors
+  post:
+    - toc
+    - recent-posts
+    - visitors
+  project:
+    - toc
+    - recent-projects
+    - visitors
 
-social:
-  googleScholar: 'https://scholar.google.com/citations?user=b3EiE-IAAAAJ'
-  github: 'https://github.com/hzxie'
-  stackOverflow: 'https://stackoverflow.com/users/1841143/haozhe-xie'
-  linkedin: 'https://www.linkedin.com/in/hzxie'
-  facebook: 'https://facebook.com/zjhzxhz'
-  instagram: 'https://instagram.com/zjhzxhz'
-  twitter: 'https://twitter.com/zjhzxhz'
-  zhihu: 'https://www.zhihu.com/people/haozhexie'
+footer:
+  intro:
+    kicker: 'Haozhe Xie · Singapore'
+    title: 'Infinite Script'
+    href: '/'
+    description: 'Research, software, and notes on 3D vision, robotics, and intelligent systems.'
+    contact:
+      text: 'root [at] haozhexie [dot] com'
+      href: '/contact/'
+      icon: 'fal fa-envelope'
+      trailingIcon: 'fal fa-long-arrow-right'
+  navigation:
+    title: 'Explore'
+    ariaLabel: 'Footer navigation'
+    links:
+      - name: 'Research'
+        href: '/about/#featured-publications'
+      - name: 'Projects'
+        href: '/projects/'
+      - name: 'Writing'
+        href: '/blog/'
+      - name: 'About'
+        href: '/about/'
+      - name: 'Contact'
+        href: '/contact/'
+  connect:
+    title: 'Connect'
+    trailingIcon: 'fal fa-external-link'
+    links:
+      - name: 'Google Scholar'
+        href: 'https://scholar.google.com/citations?user=b3EiE-IAAAAJ'
+        icon: 'fa fa-graduation-cap'
+        external: true
+      - name: 'GitHub'
+        href: 'https://github.com/hzxie'
+        icon: 'fab fa-github'
+        external: true
+      - name: 'LinkedIn'
+        href: 'https://www.linkedin.com/in/hzxie'
+        icon: 'fab fa-linkedin'
+        external: true
+      - name: 'Twitter'
+        href: 'https://twitter.com/zjhzxhz'
+        icon: 'fab fa-twitter'
+        external: true
+      - name: 'Instagram'
+        href: 'https://instagram.com/zjhzxhz'
+        icon: 'fab fa-instagram'
+        external: true
+  legal:
+    copyright:
+      prefix: '©'
+      showYear: true
+      name: 'Infinite Script'
+      href: '/'
+      suffix: '. All rights reserved.'
+    links:
+      - name: '浙ICP备19021441号'
+        href: 'https://beian.miit.gov.cn'
+        external: true
+      - name: '浙公网安备 33010202001499号'
+        href: 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010202001499'
+        external: true
+      - href: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
+        img: '/logos/upyun.svg'
+        alt: 'Upyun'
+        external: true
+  backToTop:
+    label: 'Back to top'
+    icon: 'fa fa-chevron-up'
 
 disqus:
   shortname: 'zjhzxhz'

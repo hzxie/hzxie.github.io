@@ -28,14 +28,4 @@ The source code of the project is not publicly available.
 
 ##### Screenshots
 
-![Screenshot](/projects/DataNinja/DataNinja-Dashboard.jpg)
-
-![Screenshot](/projects/DataNinja/DataNinja-Datasets.jpg)
-
-![Screenshot](/projects/DataNinja/DataNinja-Algorithm.jpg)
-
-![Screenshot](/projects/DataNinja/DataNinja-Train.jpg)
-
-![Screenshot](/projects/DataNinja/DataNinja-Test.jpg)
-
-![Screenshot](/projects/DataNinja/DataNinja-User-Groups.jpg)
+{{< gallery width="col-12" urls="/projects/DataNinja/DataNinja-Dashboard.jpg,/projects/DataNinja/DataNinja-Datasets.jpg,/projects/DataNinja/DataNinja-Algorithms.jpg,/projects/DataNinja/DataNinja-Train.jpg,/projects/DataNinja/DataNinja-Test.jpg,/projects/DataNinja/DataNinja-User-Groups.jpg" >}}

@@ -35,10 +35,4 @@ The Software QA System is used by competitors to answer the questions provided i
 
 ###### Screenshots
 
-![Scrrenshot](/projects/Software-QA-System/Software-QA-System-01.jpg)
-
-![Scrrenshot](/projects/Software-QA-System/Software-QA-System-02.jpg)
-
-![Scrrenshot](/projects/Software-QA-System/Software-QA-System-03.jpg)
-
-![Scrrenshot](/projects/Software-QA-System/Software-QA-System-04.jpg)
+{{< gallery width="col-12" urls="/projects/Software-QA-System/Software-QA-System-01.jpg,/projects/Software-QA-System/Software-QA-System-02.jpg,/projects/Software-QA-System/Software-QA-System-03.jpg,/projects/Software-QA-System/Software-QA-System-04.jpg" >}}

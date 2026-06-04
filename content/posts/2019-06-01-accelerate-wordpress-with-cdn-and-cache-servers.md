@@ -1,10 +1,11 @@
 ---
 title: Accelerate WordPress with CDN and Cache Servers
+slug: accelerate-wordpress-with-cdn-and-cache-servers
 author: Haozhe Xie
 type: post
 date: 2019-06-01T06:50:36+00:00
-slug: accelerate-wordpress-with-cdn-and-cache-servers
 readingTime: 15
+featureImg: /2019/06/accelerate-wordpress-with-cdn-and-cache-servers.webp
 categories:
   - Network
 tags:
@@ -36,4 +37,4 @@ So, for Chinese visitors, they will see a static version of the website. Therefo
 
 In future work, I will solve the problem in searching and commenting for users from Mainland China.
 
- [1]: /2019/06/InfiniteScript-Architecture.jpg
+ [1]: /2019/06/InfiniteScript-Architecture.webp

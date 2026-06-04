@@ -8,29 +8,34 @@ sidebar: false
 comments: false
 ---
 
-{{% row %}}
-{{% column class="col-xl-3 col-lg-4 col-md-5" %}}
+{{% row class="about-hero" %}}
+{{% column class="col-xl-3 col-lg-4 col-md-5 about-portrait" %}}
 <video poster="/avatars/hzxie.webp" autoplay loop muted>
     <source src="/avatars/hzxie.webm" type="video/webm">
 </video>
 {{% /column %}}
-{{% column class="col-xl-9 col-lg-8 col-md-7" %}}
+{{% column class="col-xl-9 col-lg-8 col-md-7 about-intro" %}}
 ## Haozhe Xie <small>(谢浩哲)</small>
 
-Research Fellow at [MMLab@NTU](https://mmlab-ntu.com)
+<!-- Head of Singapore Office<br>
+<a href="https://www.dexmate.ai/">Dexmate Inc.</a> -->
+Research Fellow at MMLab@NTU
 
 College of Computing and Data Science<br>
 Nanyang Technological University
+
 
 <p style="margin:0">Emails:</p>
 
 - **General Inquiries:** root [at] haozhexie [dot] com
 - **Academic Matters:** academic [at] haozhexie [dot] com
 
-[Google Scholar](https://scholar.google.com/citations?user=b3EiE-IAAAAJ) /
-[Curriculum Vitae](/cv.html) /
-[GitHub](https://github.com/hzxie) /
-[Twitter](https://x.com/zjhzxhz)
+<ul class="list-inline social-links">
+  <li class="list-inline-item"><a class="btn-scholar" href="https://scholar.google.com/citations?user=b3EiE-IAAAAJ" target="_blank"><i class="fa fa-graduation-cap"></i> Google Scholar</a></li>
+  <li class="list-inline-item"><a class="btn-cv" href="/cv.html" target="_blank"><i class="fa fa-file-alt"></i> Curriculum Vitae</a></li>
+  <li class="list-inline-item"><a class="btn-github" href="https://github.com/hzxie" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+  <li class="list-inline-item"><a class="btn-twitter" href="https://x.com/zjhzxhz" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+</ul>
 {{% /column %}}
 {{% /row %}}
 
@@ -41,7 +46,19 @@ Previously, I was a Senior Research Scientist at [Tencent AI Lab](https://ailab.
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn/) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://scholar.google.com/citations?user=aOMFNFsAAAAJ). During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com/), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).<br>
 My research focuses on computer vision, with a particular emphasis on 3D vision and robotics.
 
-##### Selected Publications
+<!-- I am currently the Head of Singapore Office at [DexMate Inc.](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+
+I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
+During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
+
+My research interests include computer vision, with a focus on 3D vision and robotics. -->
+
+<!-- <div class="about-opportunity">
+  <i class="fal fa-users"></i>
+  <span><strong>We are actively building our Singapore team</strong> and are looking for researchers and engineers with strong backgrounds in robotics and 3D vision. Please feel free to reach out if you are interested.</span>
+</div> -->
+
+##### Featured Publications
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Understanding" >}}
 
@@ -89,34 +106,43 @@ My research focuses on computer vision, with a particular emphasis on 3D vision 
 
 ##### Research Experience
 
-{{% row %}}
+<!-- {{% row class="about-experience" %}}
+{{% column class="col-sm-10 col-9" %}}
+**Head of Singapore Office**<br>
+July 2026 - Present | [Dexmate Inc.](https://dexmate.ai) <br>
+Working with [Dr. Tao Chen](https://taochenshh.github.io) and [Dr. Yuzhe Qin](https://yzqin.github.io).
+{{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}
+{{% /row %}} -->
+
+{{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Research Fellow**<br>
 Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
 Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% /column %}}
-{{% column class="col-sm-2 col-3 col-logo text-end" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
 {{% /row %}}
 
-{{% row %}}
+{{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Senior Research Scientist**<br>
 Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
 Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
 Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 col-logo text-end" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
 {{% /row %}}
 
 
-{{% row %}}
+{{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Research Intern**<br>
-Mar 2019 - Nov 2020 | [SenseTime Research](https://www.sensetime.com/)<br>
+Mar 2019 - Aug 2021 | [SenseTime Research](https://www.sensetime.com/)<br>
 Mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 Outstanding Intern (2019H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 col-logo text-end" %}}![SenseTime nofancybox](/logos/sensetime.webp){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![SenseTime nofancybox](/logos/sensetime.webp){{% /column %}}
 {{% /row %}}
 
 ##### Invited Talks

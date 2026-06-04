@@ -23,12 +23,4 @@ CourseOcean is aimed at serving as a training platform for IT skills, where anyo
 
 ##### Screenshots
 
-![Screenshot](/projects/CourseOcean/CourseOcean-01.jpg)
-
-![Screenshot](/projects/CourseOcean/CourseOcean-02.jpg)
-
-![Screenshot](/projects/CourseOcean/CourseOcean-03.jpg)
-
-![Screenshot](/projects/CourseOcean/CourseOcean-04.jpg)
-
-![Screenshot](/projects/CourseOcean/CourseOcean-05.jpg)
+{{< gallery width="col-12" urls="/projects/CourseOcean/CourseOcean-01.jpg,/projects/CourseOcean/CourseOcean-02.jpg,/projects/CourseOcean/CourseOcean-03.jpg,/projects/CourseOcean/CourseOcean-04.jpg,/projects/CourseOcean/CourseOcean-05.jpg" >}}

@@ -4,21 +4,33 @@ author: Haozhe Xie
 date: 2013-03-28T12:30:00+00:00
 ---
 
-### Research
+<div class="home-section-heading">
+  <div>
+    <span class="home-section-kicker">3D vision & robotics</span>
+    <h3>Research</h3>
+  </div>
+  <a href="/about/#featured-publications">View publications <i class="fal fa-long-arrow-right"></i></a>
+</div>
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="dynamic-vla.md" img="/projects/DynamicVLA/PiPER-Apple-Green.webp" name="DynamicVLA" desc="The proposed DynamicVLA enables general, open-ended dynamic object manipulation with strong responsiveness and broad generalization." date="Jan. 2026" tag="arXiv'26" aspectRatio="1.923" >}}
+    {{< highlight-card href="dynamic-vla.md" img="/projects/DynamicVLA/DynamicVLA-Thumbnail.webp" name="DynamicVLA" desc="The first vision-language-action model designed for dynamic object manipulation." date="Jan. 2026" tag="Robotics" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="city-dreamer.md" img="/highlights/research-citydreamer-ani.webp" name="CityDreamer" desc="The proposed CityDreamer learns to generate unbounded 3D cities from Google Earth imagery and OpenStreetMap." date="June. 2024" tag="CVPR'24" aspectRatio="1.923" >}}
+    {{< highlight-card href="city-dreamer-4d.md" img="/projects/CityDreamer4D/CityDreamer4D-Thumbnail.webp" name="CityDreamer4D" desc="A compositional generative model for creating unbounded, dynamic 4D cities." date="Jan. 2026" tag="TPAMI'26" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="rmnet.md" img="/highlights/research-rmnet-ani.webp" name="RMNet" desc="The proposed RMNet tracks and segments the masks of objects within the entire video, which is more robust to distinguish similar objects." date="June. 2021" tag="CVPR'21" >}}
+    {{< highlight-card href="gaussian-city.md" img="/projects/GaussianCity/GaussianCity-Thumbnail.webp" name="GaussianCity" desc="Fast, realistic generation of unbounded 3D cities using Gaussian Splatting." date="June. 2025" tag="CVPR'25" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->
 
-### Projects
+<div class="home-section-heading">
+  <div>
+    <span class="home-section-kicker">Software & systems</span>
+    <h3>Projects</h3>
+  </div>
+  <a href="/projects/">View all projects <i class="fal fa-long-arrow-right"></i></a>
+</div>
 
 <div class="row">
   <div class="col-lg-4">
@@ -32,16 +44,22 @@ date: 2013-03-28T12:30:00+00:00
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->
 
-### Posts
+<div class="home-section-heading">
+  <div>
+    <span class="home-section-kicker">Notes & tutorials</span>
+    <h3>Writing</h3>
+  </div>
+  <a href="/blog/">Visit the blog <i class="fal fa-long-arrow-right"></i></a>
+</div>
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="2022-12-04-install-arch-linux-arm-on-macbooks-with-apple-m1.md" img="/highlights/post-archlinux-arm-on-apple-m1.webp" name="Arch Linux ARM on Apple M1" desc="In this tutorial, we provide the detailed procedure to install Arch Linux ARM on a Macbook Pro (with Apple M1 Pro) running VMware Fusion 13.0." date="Dec. 4, 2022" >}}
+    {{< highlight-card href="2024-11-15-8021x-auth-arch-linux.md" img="/2024/11/setup-8021x-auth-on-arch-linux-thumbnail.webp" name="802.1X on Arch Linux" desc="Debugging and configuring wired enterprise authentication with wpa_supplicant on Arch Linux." date="Nov. 16, 2024" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="2022-07-24-build-an-ios-application-from-beginning-to-abandon.md" img="/highlights/post-build-an-ios-app.webp" name="Build an iOS App" desc="This tutorial explains how to create an iOS application from scratch to make adding content to a static website easier." date="July 24, 2022" >}}
+    {{< highlight-card href="2024-01-20-migrate-from-wordPress-to-hugo.md" img="/2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp" name="Migrating to Hugo" desc="Why Infinite Script moved from WordPress to Hugo, and how the migration was completed." date="Jan. 20, 2024" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="2019-06-01-accelerate-wordpress-with-cdn-and-cache-servers.md" img="/highlights/post-accelerate-wordpress.webp" name="Accelerate WordPress" desc="The article presents the new architecture of Infinite Script, which has been optimized for both Chinese and international users." date="June 1, 2019" >}}
+    {{< highlight-card href="2022-12-04-install-arch-linux-arm-on-macbooks-with-apple-m1.md" img="/highlights/post-archlinux-arm-on-apple-m1.webp" name="Arch Linux ARM on Apple M1" desc="A detailed guide to installing Arch Linux ARM on Apple Silicon with VMware Fusion." date="Dec. 4, 2022" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->

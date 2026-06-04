@@ -27,7 +27,7 @@ The application used the following components:
 
 The architecture of the project can be described as follows:
 
-![Architecture](/projects/Verwandlung/Software-Architecture.png)
+![Architecture](/projects/Verwandlung/Software-Architecture.webp)
 
 ##### Code Repository
 
@@ -36,12 +36,4 @@ The architecture of the project can be described as follows:
 
 ##### Screenshots
 
-![Screenshot](/projects/Verwandlung/Verwandlung-01.jpg)
-
-![Screenshot](/projects/Verwandlung/Verwandlung-02.jpg)
-
-![Screenshot](/projects/Verwandlung/Verwandlung-03.jpg)
-
-![Screenshot](/projects/Verwandlung/Verwandlung-04.jpg)
-
-![Screenshot](/projects/Verwandlung/Verwandlung-05.jpg)
+{{< gallery width="col-12" urls="/projects/Verwandlung/Verwandlung-01.jpg,/projects/Verwandlung/Verwandlung-02.jpg,/projects/Verwandlung/Verwandlung-03.jpg,/projects/Verwandlung/Verwandlung-04.jpg,/projects/Verwandlung/Verwandlung-05.jpg" >}}

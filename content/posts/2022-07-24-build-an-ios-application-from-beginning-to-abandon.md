@@ -5,6 +5,7 @@ author: Haozhe Xie
 type: post
 date: 2022-07-24T15:22:00+00:00
 readingTime: 45
+featureImg: /2022/07/build-an-ios-application-from-beginning-to-abandon.webp
 categories:
   - Programming
 tags:

@@ -11,6 +11,12 @@ markup:
       latex: true
     renderer:
       unsafe: true
+  highlight:
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 5
+    ordered: false
 permalinks:
   page:
     posts: '/:year/:month/:slug/'

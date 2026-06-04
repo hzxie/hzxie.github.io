@@ -24,10 +24,4 @@ Its primary purpose is to allow students to easily access and query their scores
 
 ##### Screenshots
 
-![Screenshot](/projects/Student-Management-System/Student-Management-System-01.jpg)
-
-![Screenshot](/projects/Student-Management-System/Student-Management-System-02.jpg)
-
-![Screenshot](/projects/Student-Management-System/Student-Management-System-03.jpg)
-
-![Screenshot](/projects/Student-Management-System/Student-Management-System-04.jpg)
+{{< gallery width="col-12" urls="/projects/Student-Management-System/Student-Management-System-01.jpg,/projects/Student-Management-System/Student-Management-System-02.jpg,/projects/Student-Management-System/Student-Management-System-03.jpg,/projects/Student-Management-System/Student-Management-System-04.jpg" >}}

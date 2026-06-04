@@ -25,10 +25,10 @@ tags:
 
 S-Lab, Nanyang Technological University
 
-![Counter nofancybox](https://api.infinitescript.com/badgen/count?name=hzxie/CityDreamer)
-[![arXiv nofancybox](https://img.shields.io/badge/arXiv-2309.00610-b31b1b.svg)](https://arxiv.org/abs/2309.00610)
-[![HuggingFace nofancybox](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-orange)](https://huggingface.co/spaces/hzxie/city-dreamer)
-[![GitHub nofancybox](https://img.shields.io/github/stars/hzxie/city-dreamer?style=social)](https://github.com/hzxie/City-Dreamer)
+{{< badge-counter name="hzxie/CityDreamer" >}}
+{{< badge-arxiv id="2309.00610" >}}
+{{< badge-huggingface href="https://huggingface.co/spaces/hzxie/city-dreamer" label="Hugging Face" >}}
+{{< badge-github repo="hzxie/City-Dreamer" >}}
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
 ![CityDreamer Logo nofancybox](/projects/CityDreamer/CityDreamer-Logo.webp)

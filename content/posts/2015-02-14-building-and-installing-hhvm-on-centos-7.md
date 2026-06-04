@@ -21,12 +21,6 @@ HHVM runs much of the world’s [existing PHP][4]. [Developers][5] and [hosts][6
 
 You must compile the source code on a PC or VPS with RAM >= 2GB.
 
-Or you can download the compiled version
-
-  * [Infinite Cloud][9] (Password: Lu6*3GIV:H)
-
-After downloading the compiled version, please exact it to `/tmp`.
-
 ### Prepare
 
 We are not using `sudo` here because it makes the columns so long. Do it yourself or just be root here, for a short while.
@@ -299,4 +293,3 @@ post_max_size = 50M
  [6]: http://www.hhvm.com/blog/1379/hhvm-on-heroku
  [7]: https://github.com/facebook/hhvm/issues/new
  [8]: http://www.hhvm.com/blog/3743/hhvm-the-next-six-months
- [9]: https://cloud.haozhexie.com/f/882b59259efc434fa655/
