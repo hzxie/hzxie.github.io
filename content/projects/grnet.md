@@ -3,7 +3,7 @@ title: GRNet
 author: Haozhe Xie
 type: project
 date: 2020-07-03T06:42:00+00:00
-featureImg: "/projects/GRNet/GRNet-Thumbnail.jpg"
+featureImg: "/projects/GRNet/GRNet-Thumbnail.webp"
 desc: "Complete the 3D point clouds from partial observations."
 readingTime: 30
 sidebar: true
@@ -21,7 +21,7 @@ Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Su
 {{< badge-arxiv id="2006.03761" >}}
 {{< badge-github repo="hzxie/GRNet" >}}
 
-![Teaser](/projects/GRNet/GRNet-Overview.png)
+![Teaser](/projects/GRNet/GRNet-Overview.webp)
 
 ##### Abstract
 
@@ -31,7 +31,7 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/GRNet/GRNet-Manuscript.jpg)
+![Manuscript](/projects/GRNet/GRNet-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2006.03761.pdf)

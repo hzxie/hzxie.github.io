@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - Python
-  - SciPy
 ---
 
 In this tutorial, you will be setting up a numerical Python development environment for Windows 10. As you might have already realized, Python is rather simple to set up on a Linux/macOS box but as with many open source-based projects getting up and running on Windows is never trivial.
@@ -68,5 +67,5 @@ pip install scikit-learn
  [3]: http://stackoverflow.com/questions/29909330/microsoft-visual-c-compiler-for-python-3-4/32824219
  [4]: /2017/03/Visual-C-for-Python-Installtion.png
  [5]: /2017/03/NumPy-Installation.png
- [6]: /2017/03/SciPy-Installation.png
+ [6]: /2017/03/SciPy-Installation.webp
  [7]: /2017/03/Test-Installation.png

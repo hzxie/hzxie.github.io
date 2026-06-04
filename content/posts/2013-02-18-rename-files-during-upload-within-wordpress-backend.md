@@ -10,7 +10,6 @@ categories:
 tags:
   - PHP
   - WordPress
-  - File Upload
 ---
 
 The passage is telling you how to rename the file name automatically by WordPress (without using any plugins).

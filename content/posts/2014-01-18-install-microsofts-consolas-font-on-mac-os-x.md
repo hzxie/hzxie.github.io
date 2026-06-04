@@ -9,7 +9,6 @@ categories:
   - Others
 tags:
   - Mac OS
-  - Consolas
 ---
 
 With the introduction of Windows Vista and Office 2007 Microsoft included some new fonts, which became the defaults in Office. Their names all start with ‘C’ and they are quite attractive. In particular there is a monospaced font called [Consolas][1] that is nice to use as a text editor font and Terminal font. The problem is they aren’t technically free, although Microsoft does include them in a number of freely available updaters. What follows is how I went about installing the fonts on my Mac.
@@ -27,5 +26,5 @@ With the introduction of Windows Vista and Office 2007 Microsoft included some n
 ![OpenXML_all_fonts][3]
 
  [1]: http://en.wikipedia.org/wiki/Consolas
- [2]: /2014/01/Show-Package-Contents.jpg
- [3]: /2014/01/OpenXML-All-Fonts.jpg
+ [2]: /2014/01/Show-Package-Contents.webp
+ [3]: /2014/01/OpenXML-All-Fonts.webp

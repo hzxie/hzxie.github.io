@@ -3,7 +3,7 @@ title: Student Management System
 author: Haozhe Xie
 type: project
 date: 2013-04-01T11:21:00+00:00
-featureImg: "/projects/Student-Management-System/Student-Management-System-Thumbnail.jpg"
+featureImg: "/projects/Student-Management-System/Student-Management-System-Thumbnail.webp"
 desc: "The web app for students to query their scores and rankings."
 readingTime: 4
 categories:
@@ -24,4 +24,4 @@ Its primary purpose is to allow students to easily access and query their scores
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Student-Management-System/Student-Management-System-01.jpg,/projects/Student-Management-System/Student-Management-System-02.jpg,/projects/Student-Management-System/Student-Management-System-03.jpg,/projects/Student-Management-System/Student-Management-System-04.jpg" >}}
+{{< gallery width="col-12" urls="/projects/Student-Management-System/Student-Management-System-01.webp,/projects/Student-Management-System/Student-Management-System-02.webp,/projects/Student-Management-System/Student-Management-System-03.webp,/projects/Student-Management-System/Student-Management-System-04.webp" >}}

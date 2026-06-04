@@ -31,7 +31,7 @@ The username and password should be set in the authentication section.
 
 The image below shows the Ubuntu desktop connected from Microsoft Remote Desktop (for macOS).
 
-![Ubuntu-RDP.jpg][2]
+![Ubuntu-RDP.webp][2]
 
 For several distributions like Arch Linux, **the remote desktop client may show a blank/black screen after connected**.
 
@@ -56,5 +56,5 @@ The image below shows the Arch Linux desktop connected from Microsoft Remote Des
   * https://forum.manjaro.org/t/gnome-remote-desktop-blank-screen/122345/4
 
  [1]: /2022/12/Ubuntu-RDP-Settings.webp
- [2]: /2022/12/Ubuntu-RDP.jpg
- [3]: /2022/12/ArchLinux-RDP.jpg
+ [2]: /2022/12/Ubuntu-RDP.webp
+ [3]: /2022/12/ArchLinux-RDP.webp

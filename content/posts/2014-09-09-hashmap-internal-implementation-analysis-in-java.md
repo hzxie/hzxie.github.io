@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - Java
-  - HashMap
 ---
 
 Most of you will agree that [HashMap](http://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) is a most favorite topic for discussion in interviews nowadays. Now, I am continuing this discussion with you all.
@@ -193,4 +192,4 @@ ConcurrentHashMap do not allow null keys or null values while HashMap allows nul
   * http://javarevisited.blogspot.com/2011/02/how-hashmap-works-in-java.html
   * http://segmentfault.com/a/1190000003704860
 
- [1]: /2014/09/HashMap-Structure.png
+ [1]: /2014/09/HashMap-Structure.webp

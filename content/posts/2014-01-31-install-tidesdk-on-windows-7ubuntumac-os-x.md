@@ -8,7 +8,6 @@ readingTime: 9
 categories:
   - Programming
 tags:
-  - TideSDK
 ---
  
 
@@ -54,7 +53,7 @@ TideSDK can support Python, Ruby and PHP now.
 
 ![Missing-libjpeg][4]
 
- [1]: /2014/01/TideSDK.png
- [2]: /2014/01/Build-App.png
- [3]: /2014/01/Hello-World.png
- [4]: /2014/01/Missing-libjpeg.png
+ [1]: /2014/01/TideSDK.webp
+ [2]: /2014/01/Build-App.webp
+ [3]: /2014/01/Hello-World.webp
+ [4]: /2014/01/Missing-libjpeg.webp

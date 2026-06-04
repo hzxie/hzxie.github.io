@@ -220,4 +220,4 @@ public SseEmitter getRealTimeMessageAction(
   * http://docs.spring.io/spring/docs/4.2.0.RC2/spring-framework-reference/htmlsingle/#mvc-ann-async-http-streaming
   * https://en.wikipedia.org/wiki/Server-sent_events
 
- [1]: /2015/07/Sever-Sent-Event.jpg
+ [1]: /2015/07/Sever-Sent-Event.webp

@@ -9,7 +9,6 @@ categories:
   - Operating System
 tags:
   - Raspberry Pi
-  - Raspbian
 ---
 
 This resource explains how to install the Raspbian operating system and set up a Raspberry Pi. You will need another computer with an SD (or MicroSD) card reader to install the image.

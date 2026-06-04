@@ -3,7 +3,7 @@ title: Software QA System
 author: Haozhe Xie
 type: project
 date: 2011-11-11T11:30:00+00:00
-featureImg: "/projects/Software-QA-System/Software-QA-System-Thumbnail.jpg"
+featureImg: "/projects/Software-QA-System/Software-QA-System-Thumbnail.webp"
 desc: "Online exam system developed for Software Basis Contest."
 readingTime: 8
 categories:
@@ -35,4 +35,4 @@ The Software QA System is used by competitors to answer the questions provided i
 
 ###### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Software-QA-System/Software-QA-System-01.jpg,/projects/Software-QA-System/Software-QA-System-02.jpg,/projects/Software-QA-System/Software-QA-System-03.jpg,/projects/Software-QA-System/Software-QA-System-04.jpg" >}}
+{{< gallery width="col-12" urls="/projects/Software-QA-System/Software-QA-System-01.webp,/projects/Software-QA-System/Software-QA-System-02.webp,/projects/Software-QA-System/Software-QA-System-03.webp,/projects/Software-QA-System/Software-QA-System-04.webp" >}}

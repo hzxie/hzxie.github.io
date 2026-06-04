@@ -54,7 +54,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2309.00610)
-- [Poster](https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29266.png)
+- [Poster](https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29266.webp)
 - [Source Code](https://github.com/hzxie/city-dreamer)
 - [Hugging Face](https://huggingface.co/spaces/hzxie/city-dreamer)
 - [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | [Google Earth Dataset](https://gateway.infinitescript.com/s/GoogleEarth)

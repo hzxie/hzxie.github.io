@@ -3,7 +3,7 @@ title: Verwandlung Online Judge
 author: Haozhe Xie
 type: project
 date: 2015-04-30T18:45:00+00:00
-featureImg: "/projects/Verwandlung/Verwandlung-Thumbnail.jpg"
+featureImg: "/projects/Verwandlung/Verwandlung-Thumbnail.webp"
 desc: "The web app is an online judge running on Windows and Linux."
 readingTime: 8
 categories:
@@ -36,4 +36,4 @@ The architecture of the project can be described as follows:
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Verwandlung/Verwandlung-01.jpg,/projects/Verwandlung/Verwandlung-02.jpg,/projects/Verwandlung/Verwandlung-03.jpg,/projects/Verwandlung/Verwandlung-04.jpg,/projects/Verwandlung/Verwandlung-05.jpg" >}}
+{{< gallery width="col-12" urls="/projects/Verwandlung/Verwandlung-01.webp,/projects/Verwandlung/Verwandlung-02.webp,/projects/Verwandlung/Verwandlung-03.webp,/projects/Verwandlung/Verwandlung-04.webp,/projects/Verwandlung/Verwandlung-05.webp" >}}

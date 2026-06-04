@@ -3,7 +3,7 @@ title: Carbon Footprint Calculator
 author: Haozhe Xie
 type: project
 date: 2010-03-16T21:29:00+00:00
-featureImg: "/projects/Carbon-Footprint-Calculator/Carbon-Calculator-Thumbnail.jpg"
+featureImg: "/projects/Carbon-Footprint-Calculator/Carbon-Calculator-Thumbnail.webp"
 desc: "Calculate the amount of carbon dioxide produced in daily life."
 readingTime: 5
 categories:
@@ -24,4 +24,4 @@ You can download the software from [the link](https://cloud.haozhexie.com/s/KwCW
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-01.jpg,/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-02.jpg" >}}
+{{< gallery width="col-12" urls="/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-01.webp,/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-02.webp" >}}

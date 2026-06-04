@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - Jenkins
-  - GitHub
   - Maven
 ---
 

@@ -1381,34 +1381,34 @@ public class InterpreterTest {
   * http://geekswithblogs.net/subodhnpushpak/archive/2009/09/18/the-23-gang-of-four-design-patterns-.-revisited.aspx
   * http://www.oodesign.com/design-principles.html
 
- [1]: /2014/10/Design-Pattern-Relationships.jpg
- [2]: /2014/10/Factory-Pattern.png
- [3]: /2014/10/Abstract-Factory-Pattern.png
+ [1]: /2014/10/Design-Pattern-Relationships.webp
+ [2]: /2014/10/Factory-Pattern.webp
+ [3]: /2014/10/Abstract-Factory-Pattern.webp
  [4]: /2014/10/Abstract-Factory-Pattern-Example.png
- [5]: /2014/10/Singleton-Pattern.png
- [6]: /2014/10/Builder-Pattern.png
+ [5]: /2014/10/Singleton-Pattern.webp
+ [6]: /2014/10/Builder-Pattern.webp
  [7]: /2014/10/Builder-Pattern-Example.png
- [8]: /2014/10/Prototype-Pattern.png
+ [8]: /2014/10/Prototype-Pattern.webp
  [9]: /2014/10/Adapter-Pattern.png
  [10]: /2014/10/Decorator-Pattern.png
- [11]: /2014/10/Proxy-Pattern.png
- [12]: /2014/10/Facade-Pattern.png
+ [11]: /2014/10/Proxy-Pattern.webp
+ [12]: /2014/10/Facade-Pattern.webp
  [13]: /2014/10/Bridge-Pattern.png
- [14]: /2014/10/Bridge-Pattern-Example.jpg
+ [14]: /2014/10/Bridge-Pattern-Example.webp
  [15]: /2014/10/Composite-Pattern.png
  [16]: /2014/10/Composite-Pattern-Example.png
  [17]: /2014/10/Flyweight-Pattern.png
- [18]: /2014/10/Strategy-Pattern.png
- [19]: /2014/10/Strategy-Pattern-Example.png
- [20]: /2014/10/Template-Pattern.png
- [21]: /2014/10/Template-Pattern-Example.png
- [22]: /2014/10/Observer-Pattern.png
- [23]: /2014/10/Iterator-Pattern.png
- [24]: /2014/10/Chain-of-Reponsibility-Pattern.png
- [25]: /2014/10/Command-Pattern.png
- [26]: /2014/10/Command-Pattern-Example.png
+ [18]: /2014/10/Strategy-Pattern.webp
+ [19]: /2014/10/Strategy-Pattern-Example.webp
+ [20]: /2014/10/Template-Pattern.webp
+ [21]: /2014/10/Template-Pattern-Example.webp
+ [22]: /2014/10/Observer-Pattern.webp
+ [23]: /2014/10/Iterator-Pattern.webp
+ [24]: /2014/10/Chain-of-Reponsibility-Pattern.webp
+ [25]: /2014/10/Command-Pattern.webp
+ [26]: /2014/10/Command-Pattern-Example.webp
  [27]: /2014/10/Memento-Pattern.png
- [28]: /2014/10/Null-Object-Pattern.png
+ [28]: /2014/10/Null-Object-Pattern.webp
  [29]: /2014/10/Visitor-Pattern.png
- [30]: /2014/10/Mediator-Pattern.png
- [31]: /2014/10/Interpreter-Pattern.png
+ [30]: /2014/10/Mediator-Pattern.webp
+ [31]: /2014/10/Interpreter-Pattern.webp

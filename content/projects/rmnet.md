@@ -3,7 +3,7 @@ title: RMNet
 author: Haozhe Xie
 type: project
 date: 2021-03-06T16:32:00+00:00
-featureImg: "/projects/RMNet/RMNet-Thumbnail.jpg"
+featureImg: "/projects/RMNet/RMNet-Thumbnail.webp"
 desc: "Separate foreground objects from the background of a video."
 readingTime: 30
 sidebar: true
@@ -20,7 +20,7 @@ Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun
 {{< badge-arxiv id="2103.12934" >}}
 {{< badge-github repo="hzxie/RMNet" >}}
 
-![Teaser](/projects/RMNet/RMNet-Overview.jpg)
+![Teaser](/projects/RMNet/RMNet-Overview.webp)
 
 ##### Abstract
 
@@ -30,7 +30,7 @@ Recently, several Space-Time Memory based networks have shown that the object cu
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/RMNet/RMNet-Manuscript.jpg)
+![Manuscript](/projects/RMNet/RMNet-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2103.12934.pdf)

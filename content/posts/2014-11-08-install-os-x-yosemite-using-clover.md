@@ -8,7 +8,6 @@ readingTime: 30
 categories:
   - Operating System
 tags:
-  - Clover
   - Hackintosh
   - Mac OS
 ---
@@ -202,8 +201,8 @@ You've reached the end of the universal setup guide. If you have issues, please 
   * http://www.tonymacx86.com/mavericks-desktop-guides/125632-how-install-os-x-mavericks-using-clover.html
   * http://www.tonymacx86.com/mavericks-desktop-guides/144426-how-install-os-x-yosemite-using-clover.html
 
- [1]: /2014/11/Partition.png
- [2]: /2014/11/Clover-Options-EFI-BootLoader.png
- [3]: /2014/11/Yosemite-Screenshot.png
- [4]: /2014/11/Create-Install-Media.png
- [5]: /2014/11/Clover-Options.png
+ [1]: /2014/11/Partition.webp
+ [2]: /2014/11/Clover-Options-EFI-BootLoader.webp
+ [3]: /2014/11/Yosemite-Screenshot.webp
+ [4]: /2014/11/Create-Install-Media.webp
+ [5]: /2014/11/Clover-Options.webp

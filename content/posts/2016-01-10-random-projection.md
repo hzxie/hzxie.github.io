@@ -228,7 +228,7 @@ Knowing only the number of samples, we can estimate conservatively the minimal s
 
 |||
 |--- |--- |
-|![Johnson-Lidenstrauss-Bounds-Samples-vs-Eps](/2016/02/Johnson-Lidenstrauss-Bounds-Samples-vs-Eps.png)|![Johnson-Lidenstrauss-Bounds-k-vs-Eps](/2016/02/Johnson-Lidenstrauss-Bounds-k-vs-Eps.png)|
+|![Johnson-Lidenstrauss-Bounds-Samples-vs-Eps](/2016/02/Johnson-Lidenstrauss-Bounds-Samples-vs-Eps.webp)|![Johnson-Lidenstrauss-Bounds-k-vs-Eps](/2016/02/Johnson-Lidenstrauss-Bounds-k-vs-Eps.webp)|
 
 #### Gaussian Random Projection
 
@@ -240,9 +240,9 @@ The images below shows the pairwise distance rates for different $\epsilon$. Obv
 
 |||
 |--- |--- |
-|![Gaussian-Distance-Rates-5920](/2016/02/Gaussian-Distance-Rates-5920.png)|![Gaussian-Distance-Rates-332](/2016/02/Gaussian-Distance-Rates-332.png)|
+|![Gaussian-Distance-Rates-5920](/2016/02/Gaussian-Distance-Rates-5920.webp)|![Gaussian-Distance-Rates-332](/2016/02/Gaussian-Distance-Rates-332.webp)|
 |a) k=5920|b) k=332|
-|![Gaussian-Distance-Rates-165](/2016/02/Gaussian-Distance-Rates-165.png)|![Gaussian-Distance-Rates-10](/2016/02/Gaussian-Distance-Rates-10.png)|
+|![Gaussian-Distance-Rates-165](/2016/02/Gaussian-Distance-Rates-165.webp)|![Gaussian-Distance-Rates-10](/2016/02/Gaussian-Distance-Rates-10.webp)|
 |c) k=165|d) k=10|
 
 
@@ -250,9 +250,9 @@ There's another measurements for projection results by pairwise distance distrib
 
 |||
 |--- |--- |
-|![Gaussian-Distance-Distribution-5920](/2016/02/Gaussian-Distance-Distribution-5920.png)|![Gaussian-Distance-Distribution-332](/2016/02/Gaussian-Distance-Distribution-332.png)|
+|![Gaussian-Distance-Distribution-5920](/2016/02/Gaussian-Distance-Distribution-5920.webp)|![Gaussian-Distance-Distribution-332](/2016/02/Gaussian-Distance-Distribution-332.webp)|
 |a) k=5920|b) k=332|
-|![Gaussian-Distance-Distribution-165](/2016/02/Gaussian-Distance-Distribution-165.png)|![Gaussian-Distance-Distribution-10](/2016/02/Gaussian-Distance-Distribution-10.png)|
+|![Gaussian-Distance-Distribution-165](/2016/02/Gaussian-Distance-Distribution-165.webp)|![Gaussian-Distance-Distribution-10](/2016/02/Gaussian-Distance-Distribution-10.webp)|
 |c) k=165|d) k=10|
 
 
@@ -262,18 +262,18 @@ Similar results for Sparse Random Projection. In addition, we use s = 3.
 
 |||
 |--- |--- |
-|![Sparse-Distance-Rates-5920](/2016/02/Sparse-Distance-Rates-5920.png)|![Sparse-Distance-Rates-332](/2016/02/Sparse-Distance-Rates-332.png)|
+|![Sparse-Distance-Rates-5920](/2016/02/Sparse-Distance-Rates-5920.webp)|![Sparse-Distance-Rates-332](/2016/02/Sparse-Distance-Rates-332.webp)|
 |a) k=5920|b) k=332|
-|![Sparse-Distance-Rates-165](/2016/02/Sparse-Distance-Rates-165.png)|![Sparse-Distance-Rates-10](/2016/02/Sparse-Distance-Rates-10.png)|
+|![Sparse-Distance-Rates-165](/2016/02/Sparse-Distance-Rates-165.webp)|![Sparse-Distance-Rates-10](/2016/02/Sparse-Distance-Rates-10.webp)|
 |c) k=165|d) k=10|
 
 The distance distribution for Sparse Random Projection is shown below.
 
 |||
 |--- |--- |
-|![Sparse-Distance-Distribution-5920](/2016/02/Sparse-Distance-Distribution-5920.png)|![Sparse-Distance-Distribution-332](/2016/02/Sparse-Distance-Distribution-332.png)|
+|![Sparse-Distance-Distribution-5920](/2016/02/Sparse-Distance-Distribution-5920.webp)|![Sparse-Distance-Distribution-332](/2016/02/Sparse-Distance-Distribution-332.webp)|
 |a) k=5920|b) k=332|
-|![Sparse-Distance-Distribution-165](/2016/02/Sparse-Distance-Distribution-165.png)|![Sparse-Distance-Distribution-10](/2016/02/Sparse-Distance-Distribution-10.png)|
+|![Sparse-Distance-Distribution-165](/2016/02/Sparse-Distance-Distribution-165.webp)|![Sparse-Distance-Distribution-10](/2016/02/Sparse-Distance-Distribution-10.webp)|
 |c) k=165|d) k=10|
 
 ### Conclusion

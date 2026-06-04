@@ -67,4 +67,4 @@ Paste the GPG key to [GitHub Settings][1] as the figure goes below.
   * https://help.github.com/articles/generating-a-gpg-key/
 
  [1]: https://github.com/settings/keys
- [2]: /2016/03/GitHub-GPG-Settings.png
+ [2]: /2016/03/GitHub-GPG-Settings.webp

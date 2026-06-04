@@ -10,8 +10,6 @@ categories:
 tags:
   - Distributed Systems
   - Hadoop
-  - HDFS
-  - Yarn
 ---
 
 Apache™ **Hadoop**® is an open source software project that enables the distributed processing of large data sets across clusters of commodity servers. It is designed to scale up from a single server to thousands of machines, with a very high degree of fault tolerance. Rather than relying on high-end hardware, the resiliency of these clusters comes from the software’s ability to detect and handle failures at the application layer.
@@ -76,6 +74,6 @@ The fundamental idea of YARN is to split up the two major responsibilities of th
 
 The ResourceManager and the NodeManager form the new, and generic, system for managing applications in a distributed manner. The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system. The per-application ApplicationMaster is a framework-specific entity and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks. The ResourceManager has a scheduler, which is responsible for allocating resources to the various running applications, according to constraints such as queue capacities, user-limits etc. The scheduler performs its scheduling function based on the resource requirements of the applications. The NodeManager is the per-machine slave, which is responsible for launching the applications’ containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the ResourceManager. Each ApplicationMaster has the responsibility of negotiating appropriate resource containers from the scheduler, tracking their status, and monitoring their progress. From the system perspective, the ApplicationMaster runs as a normal container.
 
- [1]: /2014/08/Differences-between-Hadoop-1-and-2.png
- [2]: /2014/08/HDFS-Architecture.png
- [3]: /2014/08/Hadoop-Ecosystem.png
+ [1]: /2014/08/Differences-between-Hadoop-1-and-2.webp
+ [2]: /2014/08/HDFS-Architecture.webp
+ [3]: /2014/08/Hadoop-Ecosystem.webp

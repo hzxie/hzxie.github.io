@@ -3,7 +3,7 @@ title: Similar Patient Finder
 author: Haozhe Xie
 type: project
 date: 2017-06-18T09:23:00+00:00
-featureImg: "/projects/Similar-Patient-Finder/SPF-Thumbnail.jpg"
+featureImg: "/projects/Similar-Patient-Finder/SPF-Thumbnail.webp"
 desc: "The ML-based app to find patients with similar gene expressions."
 readingTime: 8
 categories:
@@ -25,4 +25,4 @@ It provides diverse methods to process data and a clear visualization of patient
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Similar-Patient-Finder/SPF-01.png,/projects/Similar-Patient-Finder/SPF-02.png,/projects/Similar-Patient-Finder/SPF-03.png" >}}
+{{< gallery width="col-12" urls="/projects/Similar-Patient-Finder/SPF-01.webp,/projects/Similar-Patient-Finder/SPF-02.webp,/projects/Similar-Patient-Finder/SPF-03.webp" >}}

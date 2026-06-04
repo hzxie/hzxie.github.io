@@ -3,7 +3,7 @@ title: TestZilla
 author: Haozhe Xie
 type: project
 date: 2015-01-01T11:40:00+00:00
-featureImg: "/projects/TestZilla/TestZilla-Thumbnail.jpg"
+featureImg: "/projects/TestZilla/TestZilla-Thumbnail.webp"
 desc: "The web app to create a global crowd testing system for all platforms."
 readingTime: 3
 categories:
@@ -25,4 +25,4 @@ Initially, the application was built using the Spring MVC framework, but we have
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/TestZilla/TestZilla-01.jpg,/projects/TestZilla/TestZilla-02.jpg,/projects/TestZilla/TestZilla-03.jpg" >}}
+{{< gallery width="col-12" urls="/projects/TestZilla/TestZilla-01.webp,/projects/TestZilla/TestZilla-02.webp,/projects/TestZilla/TestZilla-03.webp" >}}

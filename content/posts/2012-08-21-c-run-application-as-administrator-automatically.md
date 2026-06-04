@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - C#
-  - Administrator
 ---
 
 In this tutorial, you will learn how you can run your application as an administrator automatically using Visual C#2012.
@@ -41,4 +40,4 @@ Save your application and rebuild it.
 
 You can only open your executable when using Administrator rights.
 
- [1]: /2012/08/Create-App-Mainfest.jpg
+ [1]: /2012/08/Create-App-Mainfest.webp

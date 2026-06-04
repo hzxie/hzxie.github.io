@@ -539,6 +539,6 @@ As this guide was an introduction to Tengine, PHP-FPM, and MariaDB, there’s a 
   * http://blog.csdn.net/lixianlin/article/details/7816460
   * http://stackoverflow.com/questions/19894168/build-php5-3-8-on-ubuntu-get-error-configure-error-unable-to-locate-gmp-h
 
- [1]: /2014/11/Tengine.png
- [2]: /2014/11/PHP-Info.png
- [3]: /2014/11/PHPMyAdmin.png
+ [1]: /2014/11/Tengine.webp
+ [2]: /2014/11/PHP-Info.webp
+ [3]: /2014/11/PHPMyAdmin.webp

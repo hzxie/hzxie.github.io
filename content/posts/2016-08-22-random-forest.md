@@ -44,6 +44,6 @@ The random forest (see figure below) takes this notion to the next level by comb
   * https://en.wikipedia.org/wiki/Bootstrap_aggregating
   * https://citizennet.com/blog/2012/11/10/random-forests-ensembles-and-performance-metrics/
 
- [1]: /2016/08/Weak-Learners-Ensemble.png
- [4]: /2016/08/Decision-Tree-Example.png
- [5]: /2016/08/Random-Forest-Example.jpg
+ [1]: /2016/08/Weak-Learners-Ensemble.webp
+ [4]: /2016/08/Decision-Tree-Example.webp
+ [5]: /2016/08/Random-Forest-Example.webp

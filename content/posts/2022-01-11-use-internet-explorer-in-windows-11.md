@@ -9,7 +9,6 @@ featureImg: /2022/01/use-internet-explorer-in-windows-11.webp
 categories:
   - Operating System
 tags:
-  - Internet Explorer
   - Windows 11
 ---
 
@@ -31,4 +30,4 @@ CreateObject("InternetExplorer.Application").Visible = true
 
 ![IE-in-Windows-11][1]
 
- [1]: /2022/05/IE-in-Windows-11.jpg
+ [1]: /2022/05/IE-in-Windows-11.webp

@@ -9,7 +9,6 @@ categories:
   - Operating System
 tags:
   - Ubuntu
-  - Unity Workspace
 ---
 
 ### Why would I need to change the layout?
@@ -36,4 +35,4 @@ CompizConfig Settings Manager window shows up. Now just select General / General
 
 To change your workspace layout you just have to call CompizConfig Settings Manager and go to the General Options / Desktop Size bar. Change the Horizontal and Vertical Virtual Size to suit your needs.
 
- [1]: /2013/04/Compiz-Settings-Manager.png
+ [1]: /2013/04/Compiz-Settings-Manager.webp

@@ -106,7 +106,7 @@ File Location: classpath: /mails/verifyEmail.vm (You can change this in configur
                             <tr>
                                 <td style="padding:15px 15px 0 15px;background:#fff;border-radius:4px 4px 0 0;">
                                     <div>
-                                        <img src="http://verwandlung.org/assets/img/logo.png" alt="Testzilla" height="60" width="250">
+                                        <img src="http://verwandlung.org/assets/img/logo.webp" alt="Testzilla" height="60" width="250">
                                     </div>
                                 </td>
                             </tr>

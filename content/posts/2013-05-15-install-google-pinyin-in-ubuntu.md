@@ -8,7 +8,6 @@ readingTime: 6
 categories:
   - Operating System
 tags:
-  - Google Pinyin
   - Ubuntu
 ---
 

@@ -10,8 +10,6 @@ categories:
   - Machine Learning
 tags:
   - Decision Tree
-  - C4.5
-  - ID3
 ---
 
 ### What’s a decision tree?
@@ -419,6 +417,6 @@ Generalization error = (10 + 30 × 0.5) / 1000 = 2.5%
   * https://en.wikipedia.org/wiki/Decision_tree
   * https://en.wikipedia.org/wiki/Decision_tree_learning
 
- [1]: /2015/12/Decision-Tree.png
- [2]: /2015/12/Metrics.png
- [3]: /2015/12/Decision-Tree.jpg
+ [1]: /2015/12/Decision-Tree.webp
+ [2]: /2015/12/Metrics.webp
+ [3]: /2015/12/Decision-Tree.webp

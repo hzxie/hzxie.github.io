@@ -78,10 +78,10 @@ So how can you use consistent hashing? You are most likely to meet it in a libra
  [2]: http://memcached.org/
  [3]: http://project-voldemort.com/
  [4]: http://wiki.basho.com/
- [5]: /2014/10/Consistent-Hashing-1.png
- [6]: /2014/10/Consistent-Hashing-2.png
- [7]: /2014/10/Consistent-Hashing-3.png
- [8]: /2014/10/Consistent-Hashing-4.png
- [9]: /2014/10/Consistent-Hashing-5.png
- [10]: /2014/10/Consistent-Hashing-6.png
+ [5]: /2014/10/Consistent-Hashing-1.webp
+ [6]: /2014/10/Consistent-Hashing-2.webp
+ [7]: /2014/10/Consistent-Hashing-3.webp
+ [8]: /2014/10/Consistent-Hashing-4.webp
+ [9]: /2014/10/Consistent-Hashing-5.webp
+ [10]: /2014/10/Consistent-Hashing-6.webp
  [11]: http://pdos.csail.mit.edu/chord/

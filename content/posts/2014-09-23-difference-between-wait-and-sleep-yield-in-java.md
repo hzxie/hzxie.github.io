@@ -9,9 +9,6 @@ categories:
   - Programming
 tags:
   - Java
-  - Sleep
-  - Wait
-  - Yield
 ---
 
 Differences between wait() and sleep() or sleep() and yield() method in Java Thread is one of the very old questions asked in Java interviews. Though both wait and sleep put threads to the waiting state, they are completely different in terms of behavior and use cases.

@@ -9,7 +9,6 @@ categories:
   - Others
 tags:
   - Git
-  - GitHub
 ---
 
 If you are or want to be an open-source developer, you must try GitHub. It is a new hosted Git repository service that's being called a "social network" for programmers. It is basically a distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
@@ -133,4 +132,4 @@ git merge upstream/master
 You can get more information about Git at: <http://rogerdudler.github.io/git-guide>
 
  [1]: https://github.com/
- [2]: /2013/06/Github-SSH-Key.png
+ [2]: /2013/06/Github-SSH-Key.webp

@@ -355,4 +355,4 @@ Good luck!
   * http://www.javacodegeeks.com/2014/02/building-java-web-application-using-mybatis-with-spring.html
   * http://hmkcode.com/mybatis-spring-xml-annotation-mapper/
 
- [1]: /2015/05/Spring-MVC-MyBatis-Archtecture.png
+ [1]: /2015/05/Spring-MVC-MyBatis-Archtecture.webp

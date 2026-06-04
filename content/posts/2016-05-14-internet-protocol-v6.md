@@ -40,13 +40,13 @@ The provider-assigned prefix are provider-owned IPv6 prefix which is assigned to
 
 The first 48-bit in the IPv6 address is displayed in the figure below.
 
-![IPv6-Provider-Assigned-Prefix](/2016/06/IPv6-Provider-Assigned-Prefix.png)  
+![IPv6-Provider-Assigned-Prefix](/2016/06/IPv6-Provider-Assigned-Prefix.webp)  
 
 #### The Site Prefix
 
 The following 16 bits after the provider-assigned prefix is the site prefix. That is, there're 2<sup>64</sup> addresses in each site.
 
-![IPv6-Site-Prefix](/2016/06/IPv6-Site-Prefix.png)  
+![IPv6-Site-Prefix](/2016/06/IPv6-Site-Prefix.webp)  
 
 ### IPv6 Address representation
 
@@ -75,7 +75,7 @@ An IPv6 address consists of 128 bits. Addresses are classified into various type
 
 From IPv4, you might know APIPA (Automatic Private IP Addressing) or AutoNet. Whenever automatic IP configuration through DHCP fails, Windows automatically assigns an autoconfiguration address in the range 169.254.0.1 to 169.254.255.254, which allows the computer to communicate with other machines on the link. In IPv6, link-local addresses always begin with FE80::/10 (1111 1110 10) and the interface identifier in the modified EUI-64 format. EUI-64 format address is obtained through the 48-bit MAC address. The MAC address is first separated into two 24-bits, with one being OUI (Organizationally Unique Identifier) and the other being NIC specific. The 16-bit 0xFFFE is then inserted between these two 24-bits for the 64-bit EUI address.
 
-![IPv6-Link-Local-Address](/2016/06/IPv6-Link-Local-Address.png)  
+![IPv6-Link-Local-Address](/2016/06/IPv6-Link-Local-Address.webp)  
 
 Unlike IPv4, IPv6 requires a link-local address on every network interface on which the IPv6 protocol is enabled, even when routable addresses are also assigned. These addresses refer only to a particular physical link and are used for addressing on a single link for purposes such as automatic address configuration and neighbor discovery protocol, as well as for some other IPv6-based protocols, such as DHCPv6. Link-local addresses can be used to reach the neighboring nodes attached to the same link. The nodes do not need a globally unique address to communicate. Routers will not forward datagram using link-local addresses.
 
@@ -83,7 +83,7 @@ Unlike IPv4, IPv6 requires a link-local address on every network interface on wh
 
 A site local address is an IPv6 address in the block `fec0::/10`. It is the approximate IPv6 counterpart of the IPv4 private address. Unique local addresses are available for use in private networks, e.g. inside a single site or organization or spanning a limited number of sites or organizations. They are not routable in the global IPv6 Internet. Anyway, it makes NAT possible in IPv6 though it's not encouraged. Because there're much larger IPv6 addresses.
 
-![IPv6-Site-Local-Address](/2016/06/IPv6-Site-Local-Address.png)  
+![IPv6-Site-Local-Address](/2016/06/IPv6-Site-Local-Address.webp)  
 
 Despite this, [RFC 3879][1] appeals against site local address. And unique local addresses (ULA) was defined in [RFC 4193][2],  reserving the address block `fc00::/7` for use in private IPv6 networks and defining the associated term unique local addresses.
 
@@ -112,7 +112,7 @@ Multicast addresses are used for sending information or services to all interfac
 
 When an interface's IPv6 unicast address is created, the kernel automatically makes the interface a member of certain multicast groups. For example, the kernel makes each node a member of the Solicited Node multicast group, which is used by the Neighbor Discovery protocol to detect reachability. The kernel also automatically makes a node a member of the All-Nodes or All Routers multicast groups.
 
-![IPv6-Multicast-Addresses](/2016/06/IPv6-Multicast-Addresses.png)  
+![IPv6-Multicast-Addresses](/2016/06/IPv6-Multicast-Addresses.webp)  
 
 The following is a summary of the contents of each field.
 

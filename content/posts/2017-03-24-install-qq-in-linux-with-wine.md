@@ -132,7 +132,7 @@ In order to start up QQ / TIM, you can create a desktop entry in `/usr/share/app
 [Desktop Entry]
 Categories=Network;InstantMessaging;
 Exec=env LC_ALL=zh_CN.utf8 wine $HOME/.wine/drive_c/Program\ Files/Tencent/TIM/Bin/TIM.exe
-Icon=/path/to/logo.png
+Icon=/path/to/logo.webp
 NoDisplay=false
 StartupNotify=true
 Terminal=false
@@ -150,7 +150,7 @@ Enjoy!
   * Cannot use remember password function.
 
  [1]: /2017/03/Winecfg-Windows-Version.png
- [2]: /2017/03/MSXML6-Installation.png
- [3]: /2017/03/TIM-Installation.png
- [4]: /2017/03/TIM-Login-Window.png
- [5]: /2017/03/TIM-WIndow.png
+ [2]: /2017/03/MSXML6-Installation.webp
+ [3]: /2017/03/TIM-Installation.webp
+ [4]: /2017/03/TIM-Login-Window.webp
+ [5]: /2017/03/TIM-WIndow.webp

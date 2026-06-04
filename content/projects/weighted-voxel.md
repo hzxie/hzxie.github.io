@@ -3,7 +3,7 @@ title: Weighted Voxel
 author: Haozhe Xie
 type: project
 date: 2018-02-03T03:54:00+00:00
-featureImg: "/projects/Weighted-Voxel/Weighted-Voxel-Thumbnail.png"
+featureImg: "/projects/Weighted-Voxel/Weighted-Voxel-Thumbnail.webp"
 desc: "New voxel representation helps to recover shape details."
 readingTime: 15
 sidebar: true
@@ -18,7 +18,7 @@ tags:
 
 Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 
-![Teaser](/projects/Weighted-Voxel/Weighted-Voxel-Overview.jpg)
+![Teaser](/projects/Weighted-Voxel/Weighted-Voxel-Overview.webp)
 
 ##### Abstract
 
@@ -28,7 +28,7 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/Weighted-Voxel/Weighted-Voxel-Manuscript.jpg)
+![Manuscript](/projects/Weighted-Voxel/Weighted-Voxel-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://dl.acm.org/doi/10.1145/3240876.3240888)

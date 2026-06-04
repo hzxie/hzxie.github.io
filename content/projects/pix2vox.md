@@ -3,7 +3,7 @@ title: Pix2Vox
 author: Haozhe Xie
 type: project
 date: 2019-04-30T14:58:00+00:00
-featureImg: "/projects/Pix2Vox/Pix2Vox-Thumbnail.png"
+featureImg: "/projects/Pix2Vox/Pix2Vox-Thumbnail.webp"
 desc: "Reconstruct the 3D shape of an object from one or more images."
 readingTime: 30
 sidebar: true
@@ -22,7 +22,7 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang, Wenxiu 
 {{< badge-arxiv id="1901.11153" >}}
 {{< badge-github repo="hzxie/Pix2Vox" >}}
 
-![Teaser](/projects/Pix2Vox/Pix2Vox-Overview.jpg)
+![Teaser](/projects/Pix2Vox/Pix2Vox-Overview.webp)
 
 ##### Abstract
 
@@ -32,7 +32,7 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/Pix2Vox/Pix2Vox-Manuscript.jpg)
+![Manuscript](/projects/Pix2Vox/Pix2Vox-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/1901.11153.pdf)
@@ -84,14 +84,14 @@ Click the images below to show the corresponding reconstruction result.
 </style>
 <div id="renderings">
     <ul class="list-inline">
-        <li class="list-inline-item"><img decoding="async" data-value="6373c7a17a41666219fb4103277a6b93" src="/projects/Pix2Vox/3D-Objects/6373c7a17a41666219fb4103277a6b93.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="fa82aea8b5bba300bfcbc2500b754575" src="/projects/Pix2Vox/3D-Objects/fa82aea8b5bba300bfcbc2500b754575.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="7731182b7b8702bb357be8fc4a9ec12a" src="/projects/Pix2Vox/3D-Objects/7731182b7b8702bb357be8fc4a9ec12a.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="70f1f85d47c970bb78dd615a59de5f05" src="/projects/Pix2Vox/3D-Objects/70f1f85d47c970bb78dd615a59de5f05.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="7336bffce72ea58b90baeef8ba5b93e5" src="/projects/Pix2Vox/3D-Objects/7336bffce72ea58b90baeef8ba5b93e5.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="4e664dae1bafe49f19fb4103277a6b93" src="/projects/Pix2Vox/3D-Objects/4e664dae1bafe49f19fb4103277a6b93.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="c945a7c777676cb014bc7794148ca0b9" src="/projects/Pix2Vox/3D-Objects/c945a7c777676cb014bc7794148ca0b9.png" alt="Rendering"/></li>
-        <li class="list-inline-item"><img decoding="async" data-value="346d1a548be65182a67ac8a08d7e171" src="/projects/Pix2Vox/3D-Objects/346d1a548be65182a67ac8a08d7e171.png" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="6373c7a17a41666219fb4103277a6b93" src="/projects/Pix2Vox/3D-Objects/6373c7a17a41666219fb4103277a6b93.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="fa82aea8b5bba300bfcbc2500b754575" src="/projects/Pix2Vox/3D-Objects/fa82aea8b5bba300bfcbc2500b754575.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="7731182b7b8702bb357be8fc4a9ec12a" src="/projects/Pix2Vox/3D-Objects/7731182b7b8702bb357be8fc4a9ec12a.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="70f1f85d47c970bb78dd615a59de5f05" src="/projects/Pix2Vox/3D-Objects/70f1f85d47c970bb78dd615a59de5f05.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="7336bffce72ea58b90baeef8ba5b93e5" src="/projects/Pix2Vox/3D-Objects/7336bffce72ea58b90baeef8ba5b93e5.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="4e664dae1bafe49f19fb4103277a6b93" src="/projects/Pix2Vox/3D-Objects/4e664dae1bafe49f19fb4103277a6b93.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="c945a7c777676cb014bc7794148ca0b9" src="/projects/Pix2Vox/3D-Objects/c945a7c777676cb014bc7794148ca0b9.webp" alt="Rendering"/></li>
+        <li class="list-inline-item"><img decoding="async" data-value="346d1a548be65182a67ac8a08d7e171" src="/projects/Pix2Vox/3D-Objects/346d1a548be65182a67ac8a08d7e171.webp" alt="Rendering"/></li>
     </ul>
 </div> <!-- #renderings -->
 <canvas id="c"></canvas>
@@ -114,10 +114,10 @@ $("#renderings img").on("click", function() {
 <script>
 $("#renderings img").hover(function() {
     let imgSrc = $(this).attr("src")
-    $(this).attr("src", imgSrc.replace(".png", ".gif"))
+    $(this).attr("src", imgSrc.replace(".webp", ".gif"))
 }, function() {
     var imgSrc = $(this).attr("src")
-    $(this).attr("src", imgSrc.replace(".gif", ".png"))
+    $(this).attr("src", imgSrc.replace(".gif", ".webp"))
 })
 </script>
 <script>

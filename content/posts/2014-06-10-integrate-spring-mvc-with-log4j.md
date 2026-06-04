@@ -10,7 +10,6 @@ categories:
 tags:
   - Java
   - Spring MVC
-  - log4j
 ---
 It’s quite straightforward to integrate Log4j into the Spring MVC application. First, include Log4j.jar library into your project dependency, then create a log4.properties file to define the Log4j’s appender and put this file into the project classpath, Done.
 
@@ -128,4 +127,4 @@ Then create `log4j-silent.properties` as follows
 log4j.rootLogger=OFF
 ```
 
- [1]: /2014/06/Log4j.png
+ [1]: /2014/06/Log4j.webp

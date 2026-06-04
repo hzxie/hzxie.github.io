@@ -3,7 +3,7 @@ title: Medical Image Tagger
 author: Haozhe Xie
 type: project
 date: 2014-05-14T11:21:55+00:00
-featureImg: "/projects/Medical-Image-Tagger/Medical-Image-Tagger-Thumbnail.jpg"
+featureImg: "/projects/Medical-Image-Tagger/Medical-Image-Tagger-Thumbnail.webp"
 desc: "The web annotation app to semi-automatically tag medical images."
 readingTime: 8
 categories:
@@ -28,4 +28,4 @@ The second version of the project was built using Python and Django.
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/Medical-Image-Tagger/Medical-Image-Tagger-01.jpg,/projects/Medical-Image-Tagger/Medical-Image-Tagger-02.jpg,/projects/Medical-Image-Tagger/Medical-Image-Tagger-03.jpg" >}}
+{{< gallery width="col-12" urls="/projects/Medical-Image-Tagger/Medical-Image-Tagger-01.webp,/projects/Medical-Image-Tagger/Medical-Image-Tagger-02.webp,/projects/Medical-Image-Tagger/Medical-Image-Tagger-03.webp" >}}

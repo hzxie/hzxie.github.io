@@ -4,7 +4,7 @@ slug: stereo-3d-reconstruction
 author: Haozhe Xie
 type: project
 date: 2019-10-27T06:42:00+00:00
-featureImg: "/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Thumbnail.jpg"
+featureImg: "/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Thumbnail.webp"
 desc: "Reconstruction the 3D shape of an object from stereo cameras."
 readingTime: 20
 sidebar: true
@@ -24,7 +24,7 @@ Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Xiaojun Tong, Wenxiu S
 {{< badge-arxiv id="1910.08223" >}}
 {{< badge-github repo="hzxie/Stereo-3D-Reconstruction" >}}
 
-![Teaser](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Overview.jpg)
+![Teaser](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Overview.webp)
 
 ##### Abstract
 
@@ -34,7 +34,7 @@ Inferring the complete 3D shape of an object from an RGB image has shown impress
 
 {{% row %}}
 {{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Manuscript.jpg)
+![Manuscript](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Manuscript.webp)
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/1910.08223)

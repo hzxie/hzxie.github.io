@@ -244,4 +244,4 @@ This will clear the /usr/share/nginx/html/april-fool/ directory every 10 minutes
   * http://www.ex-parrot.com/pete/upside-down-ternet.html
   * https://help.ubuntu.com/community/Upside-Down-TernetHowTo
 
- [1]: /2016/04/Fliped-Images.jpg
+ [1]: /2016/04/Fliped-Images.webp

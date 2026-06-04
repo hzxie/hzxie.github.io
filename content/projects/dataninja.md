@@ -3,7 +3,7 @@ title: DataNinja
 author: Haozhe Xie
 type: project
 date: 2020-02-18T23:23:00+00:00
-featureImg: "/projects/DataNinja/DataNinja-Thumbnail.jpg"
+featureImg: "/projects/DataNinja/DataNinja-Thumbnail.webp"
 desc: "The web app to design and test neural networks online."
 readingTime: 10
 categories:
@@ -28,4 +28,4 @@ The source code of the project is not publicly available.
 
 ##### Screenshots
 
-{{< gallery width="col-12" urls="/projects/DataNinja/DataNinja-Dashboard.jpg,/projects/DataNinja/DataNinja-Datasets.jpg,/projects/DataNinja/DataNinja-Algorithms.jpg,/projects/DataNinja/DataNinja-Train.jpg,/projects/DataNinja/DataNinja-Test.jpg,/projects/DataNinja/DataNinja-User-Groups.jpg" >}}
+{{< gallery width="col-12" urls="/projects/DataNinja/DataNinja-Dashboard.webp,/projects/DataNinja/DataNinja-Datasets.webp,/projects/DataNinja/DataNinja-Algorithms.webp,/projects/DataNinja/DataNinja-Train.webp,/projects/DataNinja/DataNinja-Test.webp,/projects/DataNinja/DataNinja-User-Groups.webp" >}}

@@ -8,7 +8,6 @@ readingTime: 20
 categories:
   - Programming
 tags:
-  - Apereo CAS
   - Spring MVC
 ---
 This tutorial is designed to help a new CAS user to set up the Apereo CAS server and client to their applications. The code of this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/apereo-cas-webapp).

@@ -81,5 +81,5 @@ The above shortcomings with the simple approach are the reason that Java Garbage
   * http://www.studytonight.com/java/component-of-java.php
   * http://www.journaldev.com/2856/java-jvm-memory-model-and-garbage-collection-monitoring-tuning
 
- [1]: /2015/08/Java-Virtual-Machine.png
- [2]: /2015/08/Java-Memory-Model.jpg
+ [1]: /2015/08/Java-Virtual-Machine.webp
+ [2]: /2015/08/Java-Memory-Model.webp

@@ -445,6 +445,6 @@ The source code for this tutorial is open-sourced on [GitLab](https://gitlab.com
   * http://denisvuyka.github.io/2016/07/08/angular2-electron.html
   * http://blog.dmbcllc.com/typescript-and-electron-the-right-way/
 
- [1]: /2016/12/Google-Developer-Day-2016-Beijing.jpg
- [2]: /2016/12/Electron-Quick-Start.jpg
- [3]: /2016/12/Electron-Angular-2.jpg
+ [1]: /2016/12/Google-Developer-Day-2016-Beijing.webp
+ [2]: /2016/12/Electron-Quick-Start.webp
+ [3]: /2016/12/Electron-Angular-2.webp

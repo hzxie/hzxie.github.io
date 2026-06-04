@@ -10,7 +10,6 @@ dsq_thread_id:
 categories:
   - Operating System
 tags:
-  - Process
   - Thread
 ---
 
@@ -88,4 +87,4 @@ On the other hand, kernel-level threads will guarantee multiple processor access
   * http://en.wikipedia.org/wiki/Thread_(computing)
   * http://wwwold.ece.utep.edu/research/webfuzzy/docs/kk-thesis/kk-thesis-html/node35.html
 
- [1]: /2014/09/Process-States.png
+ [1]: /2014/09/Process-States.webp

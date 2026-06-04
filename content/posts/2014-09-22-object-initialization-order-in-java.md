@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - Java
-  - Object Initialization
 
 ---
 An object is a chunk of memory bundled with the code that manipulates memory. In the memory, the object maintains its _state_ (the values of its instance variables), which can change and evolve throughout its lifetime. To get a newly-created object off to a good start, its newly-allocated memory must be initialized to a proper initial state. Here we take an in-depth look at the mechanisms Java uses to manage object initialization.

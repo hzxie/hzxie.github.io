@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - PHP
-  - Error Page
   - Zend Framework
 ---
  

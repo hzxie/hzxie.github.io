@@ -54,7 +54,7 @@ S-Lab, Nanyang Technological University
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2406.06526)
-- [Poster](https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202025/33407.png)
+- [Poster](https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202025/33407.webp)
 - [Source Code](https://github.com/hzxie/GaussianCity)
 - [Hugging Face](https://huggingface.co/spaces/hzxie/gaussian-city/)
 

@@ -44,7 +44,7 @@ First of all, you need to create an email template in the views folder, such as 
       >
         <div>
           <img
-            src="http://lab.haozhexie.com/CourseOcean/img/logo.png"
+            src="http://lab.haozhexie.com/CourseOcean/img/logo.webp"
             alt="CourseOcean"
             height="85"
             width="290"

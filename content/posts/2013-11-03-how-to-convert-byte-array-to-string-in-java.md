@@ -9,8 +9,6 @@ categories:
   - Programming
 tags:
   - Java
-  - Byte Array
-  - String
 
 ---
 In some cases, we have to convert the String variable into a Byte array format, for example, JCE encryption. However, how do we convert a Byte[] array to a String afterward?  

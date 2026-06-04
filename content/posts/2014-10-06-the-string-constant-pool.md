@@ -9,7 +9,6 @@ categories:
   - Programming
 tags:
   - Java
-  - String Pool
 ---
 
 String Constant Pool is possible only because String is immutable in Java and its implementation of the String interning concept. The string pool is also an example of a Flyweight design pattern.
@@ -49,4 +48,4 @@ When the intern method is invoked, if the pool already contains a string equal t
   * http://examples.javacodegeeks.com/core-java/lang/string/java-string-pool-example/
   * http://docs.oracle.com/javase/7/docs/api/java/lang/String.html#intern()
 
- [1]: /2014/10/String-Pool.png
+ [1]: /2014/10/String-Pool.webp

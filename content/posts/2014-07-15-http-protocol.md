@@ -312,5 +312,5 @@ ETag is used in servers to allocate a unique identified number for every page. T
  [3]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec5.html#sec5.3
  [4]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.2
  [5]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec7.html#sec7.1
- [6]: /2014/07/Firebug.png
- [7]: /2014/07/Chrome-Inspector.png
+ [6]: /2014/07/Firebug.webp
+ [7]: /2014/07/Chrome-Inspector.webp

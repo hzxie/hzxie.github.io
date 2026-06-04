@@ -105,4 +105,4 @@ Enjoy!
   * http://blog.csdn.net/cod1ng/article/details/45421025
   * https://techo.io/topic/82/openwrt-ipv6-nat-%E9%85%8D%E7%BD%AE
 
- [1]: /2016/05/IPv6-Address.png
+ [1]: /2016/05/IPv6-Address.webp

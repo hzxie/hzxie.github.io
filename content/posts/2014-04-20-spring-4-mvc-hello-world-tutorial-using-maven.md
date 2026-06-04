@@ -216,6 +216,6 @@ You can get a greeting by visiting http://localhost:8080/spring/hello/?name=HAp
 
 ![RunTime][3]
 
- [1]: /2014/04/Choose-Maven-Project.png
- [2]: /2014/04/Choose-Webapp.png
- [3]: /2014/04/RunTime.png
+ [1]: /2014/04/Choose-Maven-Project.webp
+ [2]: /2014/04/Choose-Webapp.webp
+ [3]: /2014/04/RunTime.webp

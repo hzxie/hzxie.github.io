@@ -8,7 +8,6 @@ readingTime: 27
 categories:
   - Operating System
 tags:
-  - HHVM
 ---
 
 ### What's HHVM?

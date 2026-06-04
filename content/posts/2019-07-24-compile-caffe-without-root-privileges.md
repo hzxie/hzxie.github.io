@@ -10,7 +10,6 @@ categories:
   - Machine Learning
 tags:
   - Python
-  - Caffe
 ---
 
 In this tutorial, we are going to introduce how to install Caffe without root privileges. We assume that you have installed Anaconda and CUDA on your PC.
@@ -127,4 +126,4 @@ export PYTHONPATH=/path/to/caffe/python:$PYTHONPATH
 
 ![Caffe-with-Anaconda][1]
 
- [1]: /2019/07/Caffe-with-Anaconda.png
+ [1]: /2019/07/Caffe-with-Anaconda.webp
