@@ -4,13 +4,13 @@ slug: sending-email-with-spring-mvc
 author: Haozhe Xie
 type: post
 date: 2015-01-10T04:25:34+00:00
-readingTime: 18
+readingTime: 6
+featureImg: /2015/01/spring-email-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC
-  - Email Template
 ---
 
 This tutorial provides a sample spring MVC application that allows user sending an e-mail message.
@@ -19,7 +19,7 @@ In this tutorial, you are supposed to familiar with Java EE development as well 
 
 ### Spring Framework’s Support for E-mail
 
-![Spring-Mail-API-Class-Diagra][1] 
+![Spring-Mail-API-Class-Diagram][1] 
 
 Based on JavaMail, Spring framework provides high-level abstraction API which greatly simplifies e-mail sending process. Let’s take a brief look at this API in the following class diagram:  
 

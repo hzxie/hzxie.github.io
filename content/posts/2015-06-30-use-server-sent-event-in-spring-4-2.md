@@ -4,13 +4,13 @@ slug: use-server-sent-event-in-spring-4-2
 author: Haozhe Xie
 type: post
 date: 2015-06-30T02:55:32+00:00
-readingTime: 15
+featureImg: /2015/06/spring-sse-thumbnail.webp
+readingTime: 8
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC
-  - Server Sent Event
 ---
 
 Today, the Spring Framework was released to 4.2 RC2. In Spring 4.2, better application events and Server-Sent Event(SSE) are supported.

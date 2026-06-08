@@ -4,7 +4,8 @@ slug: lua-in-a-nutshell-a-quick-tutorial-for-lua
 author: Haozhe Xie
 type: post
 date: 2018-01-09T02:10:34+00:00
-readingTime: 45
+readingTime: 17
+featureImg: /2018/01/lua-nutshell-thumbnail.webp
 categories:
   - Programming
 tags:

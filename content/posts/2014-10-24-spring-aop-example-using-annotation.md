@@ -4,13 +4,13 @@ slug: spring-aop-example-using-annotation
 author: Haozhe Xie
 type: post
 date: 2014-10-24T15:05:50+00:00
-readingTime: 15
+readingTime: 14
+featureImg: /2014/10/spring-aop-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC
-  - AOP
 ---
 
 Spring Framework is developed on two core concepts – Dependency Injection and Aspect-Oriented Programming (AOP). Today we will look into the core concepts of Aspect-Oriented Programming and how we can implement it using Spring Framework.

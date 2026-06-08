@@ -4,6 +4,8 @@ slug: java-collections-framework
 author: Haozhe Xie
 type: post
 date: 2014-10-30T13:40:38+00:00
+readingTime: 8
+featureImg: /2014/10/java-collection-thumbnail.webp
 categories:
   - Programming
 tags:

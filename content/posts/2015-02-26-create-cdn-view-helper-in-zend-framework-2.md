@@ -4,9 +4,10 @@ slug: create-cdn-view-helper-in-zend-framework-2
 author: Haozhe Xie
 type: post
 date: 2015-02-26T11:26:08+00:00
-readingTime: 12
+readingTime: 11
+featureImg: /2015/02/zend-cdn-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - Zend Framework

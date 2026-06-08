@@ -1,12 +1,13 @@
 ---
-title: Install TideSDK on Windows 7/Ubuntu/Mac OS X
-slug: install-tidesdk-on-windows-7ubuntumac-os-x
+title: Install TideSDK on Windows/Ubuntu/Mac OS X
+slug: install-tidesdk-on-windows-ubuntu-macos
 author: Haozhe Xie
 type: post
 date: 2014-01-31T14:55:58+00:00
-readingTime: 9
+readingTime: 1
+featureImg: /2014/01/tidesdk-thumbnail.webp
 categories:
-  - Programming
+  - DevOps
 tags:
 ---
  
@@ -45,7 +46,11 @@ TideSDK can support Python, Ruby and PHP now.
 
 2. Import the project and build it.
 
-![TideSDK][1] ![Build-App][2] ![Hello-World][3] 
+![TideSDK][1] 
+
+![Build-App][2] 
+
+![Hello-World][3] 
 
 ### What's more?
 

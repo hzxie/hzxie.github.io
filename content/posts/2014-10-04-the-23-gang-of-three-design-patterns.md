@@ -4,11 +4,12 @@ author: Haozhe Xie
 type: post
 date: 2014-10-04T02:09:13+00:00
 slug: the-23-gang-of-three-design-patterns
-readingTime: 55
+readingTime: 75
+featureImg: /2014/10/design-pattern-thumbnail.webp
 categories:
   - Programming
 tags:
-  - Software Engineering
+  - Design Patterns
   - Design Patterns
 ---
 

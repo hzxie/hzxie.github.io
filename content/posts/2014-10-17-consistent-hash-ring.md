@@ -4,11 +4,12 @@ slug: consistent-hash-ring
 author: Haozhe Xie
 type: post
 date: 2014-10-17T12:33:43+00:00
-readingTime: 15
+readingTime: 8
+featureImg: /2014/10/const-hash-thumbnail.webp
 categories:
   - Network
 tags:
-  - Hash
+  - Distributed Systems
   - Distributed Systems
 ---
 

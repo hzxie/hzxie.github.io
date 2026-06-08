@@ -4,13 +4,13 @@ slug: zend-framework-2-send-html-mail-with-simple-template
 author: Haozhe Xie
 type: post
 date: 2014-10-07T08:12:31+00:00
-readingTime: 10
+readingTime: 3
+featureImg: /2014/10/zend-email-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - Zend Framework
-  - Email Template
 
 ---
 

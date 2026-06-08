@@ -4,7 +4,8 @@ slug: setup-raspbian-on-raspberry-pi
 author: Haozhe Xie
 type: post
 date: 2016-06-30T01:57:12+00:00
-readingTime: 24
+readingTime: 8
+featureImg: /2016/06/raspbian-thumbnail.webp
 categories:
   - Operating System
 tags:

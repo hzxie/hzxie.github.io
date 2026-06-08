@@ -4,12 +4,10 @@ slug: use-internet-explorer-in-windows-11
 author: Haozhe Xie
 type: post
 date: 2022-01-11T12:57:00+00:00
-readingTime: 5
-featureImg: /2022/01/use-internet-explorer-in-windows-11.webp
+readingTime: 1
+featureImg: /2022/01/internet-explorer-in-win11-thumbnail.webp
 categories:
   - Operating System
-tags:
-  - Windows 11
 ---
 
 ### Background
@@ -30,4 +28,4 @@ CreateObject("InternetExplorer.Application").Visible = true
 
 ![IE-in-Windows-11][1]
 
- [1]: /2022/05/IE-in-Windows-11.webp
+ [1]: /2022/01/IE-in-Windows-11.webp

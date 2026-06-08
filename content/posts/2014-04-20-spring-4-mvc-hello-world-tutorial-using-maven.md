@@ -4,12 +4,12 @@ slug: spring-4-mvc-hello-world-tutorial-using-maven
 author: Haozhe Xie
 type: post
 date: 2014-04-20T02:10:48+00:00
-readingTime: 13
+readingTime: 7
+featureImg: /2014/04/spring-maven-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
-  - Maven
   - Spring MVC
 ---
 

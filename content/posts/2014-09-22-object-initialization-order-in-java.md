@@ -4,7 +4,8 @@ slug: object-initialization-order-in-java
 author: Haozhe Xie
 type: post
 date: 2014-09-22T08:51:05+00:00
-readingTime: 15
+readingTime: 13
+featureImg: /2014/09/java-init-thumbnail.webp
 categories:
   - Programming
 tags:

@@ -4,12 +4,12 @@ slug: april-fools-pranks-with-a-squid-proxy-server
 author: Haozhe Xie
 type: post
 date: 2016-04-01T04:30:12+00:00
-readingTime: 20
+readingTime: 9
+featureImg: /2016/04/squid-april-fool-thumbnail.webp
 categories:
   - Network
 tags:
   - OpenWRT
-  - Squid
 ---
 
 ### Introduction

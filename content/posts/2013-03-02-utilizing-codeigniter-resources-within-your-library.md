@@ -4,9 +4,10 @@ slug: utilizing-codeigniter-resources-within-your-library
 author: Haozhe Xie
 type: post
 date: 2013-03-02T12:20:46+00:00
-readingTime: 3
+readingTime: 1
+featureImg: /2013/03/codeigniter-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - CodeIgniter

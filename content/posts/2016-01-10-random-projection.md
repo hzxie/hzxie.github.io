@@ -5,7 +5,8 @@ author: Haozhe Xie
 type: post
 date: 2016-01-10T02:13:13+00:00
 latex: true
-readingTime: 30
+readingTime: 19
+featureImg: /2016/02/random-projection-thumbnail.webp
 categories:
   - Machine Learning
 tags:

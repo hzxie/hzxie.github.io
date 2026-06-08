@@ -4,12 +4,12 @@ slug: introduction-to-java-virtual-machine-jvm
 author: Haozhe Xie
 type: post
 date: 2015-08-07T07:27:00+00:00
-readingTime: 20
+readingTime: 8
+featureImg: /2015/08/jvm-thumbnail.webp
 categories:
   - Programming
 tags:
   - Java
-  - JVM
 ---
 
 **NOTE: The behaviors in this article are for HotSpot, other JVM might behave differently.**

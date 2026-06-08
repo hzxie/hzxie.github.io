@@ -4,11 +4,10 @@ slug: how-does-ajax-work
 author: Haozhe Xie
 type: post
 date: 2014-06-05T16:24:02+00:00
-readingTime: 16
+readingTime: 11
+featureImg: /2014/06/ajax-thumbnail.webp
 categories:
-  - Network
-tags:
-  - Ajax
+  - Web Development
 ---
 
 Ajax is a term coined by Jesse James Garrett and that became popular since the publication of the article Ajax: [A New Approach to Web applications](http://www.adaptivepath.com/ideas/ajax-new-approach-web-applications/), published in February 2005, is a shortcut for Asynchronous JavaScript and XML.

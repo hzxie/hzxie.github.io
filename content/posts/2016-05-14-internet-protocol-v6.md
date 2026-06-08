@@ -4,12 +4,12 @@ slug: internet-protocol-v6
 author: Haozhe Xie
 type: post
 date: 2016-05-14T00:33:03+00:00
-readingTime: 30
+readingTime: 19
+featureImg: /2016/05/ipv6-thumbnail.webp
 categories:
   - Network
 tags:
   - IPv6
-  - Protocol
 ---
 Internet Protocol version 6 (IPv6) is the most recent version of the Internet Protocol (IP) which was developed by the Internet Engineering Task Force (IETF) to deal with the long-anticipated problem of IPv4 address exhaustion. IPv6 is intended to replace IPv4.
 

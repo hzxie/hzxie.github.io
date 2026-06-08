@@ -4,7 +4,8 @@ slug: decision-tree
 author: Haozhe Xie
 type: post
 date: 2015-12-03T11:06:57+00:00
-readingTime: 30
+readingTime: 17
+featureImg: /2015/12/decision-tree-thumbnail.webp
 latex: true
 categories:
   - Machine Learning

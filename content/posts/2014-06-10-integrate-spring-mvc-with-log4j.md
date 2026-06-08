@@ -4,9 +4,10 @@ slug: integrate-spring-mvc-with-log4j
 author: Haozhe Xie
 type: post
 date: 2014-06-10T04:46:09+00:00
-readingTime: 8
+readingTime: 3
+featureImg: /2014/06/spring-log4j-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC

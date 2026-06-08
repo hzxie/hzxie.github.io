@@ -4,7 +4,8 @@ slug: the-string-constant-pool
 author: Haozhe Xie
 type: post
 date: 2014-10-06T08:47:31+00:00
-readingTime: 6
+readingTime: 2
+featureImg: /2014/10/java-string-pool-thumbnail.webp
 categories:
   - Programming
 tags:

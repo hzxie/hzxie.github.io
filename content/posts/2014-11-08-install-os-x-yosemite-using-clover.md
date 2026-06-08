@@ -4,12 +4,13 @@ slug: install-os-x-yosemite-using-clover
 author: Haozhe Xie
 type: post
 date: 2014-11-08T04:11:49+00:00
-readingTime: 30
+readingTime: 15
+featureImg: /2014/11/yosemite-clover-thumbnail.webp
 categories:
   - Operating System
 tags:
   - Hackintosh
-  - Mac OS
+  - macOS
 ---
 
 Clover is a new and exciting open source EFI bootloader. Developed over the past 3 years by a group of developers at Project OS X led by Slice, Clover aims to solve problems inherent in existing OS X installation methods and legacy bootloaders:
@@ -57,7 +58,7 @@ This step extracts the OS X Installer contents, then installs Clover bootloader 
 3.5. Click **Current** and choose **1 Partition**  
 3.6. Click **Options...**  
 3.7. Choose **GUID Partition Table  
-** 8. Under **Name:** type **USB** (You can rename it later)  
+3.8. Under **Name:** type **USB** (You can rename it later)  
 3.9. Under **Format:** choose **Mac OS Extended (Journaled)**  
 3.10. Click **Apply** then **Partition**  
 3.11. Open **/Applications/Utilities/Terminal**  
@@ -78,10 +79,9 @@ A few more changes need to be made to the default Clover installation:
 
 6. Navigate to **/Volumes/EFI/EFI/CLOVER/** and edit **config.plist**  
 7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/** and create a folder called **10.10**  
-7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/10.10/** and add **[FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)  
-** 8. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/****10.10****/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
-9. (Optional) Navigate to **/Volumes/EFI/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and**SSDT.aml  
-**  
+7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/10.10/** and add [FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)  
+8. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/10.10/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
+9. (Optional) Navigate to **/Volumes/EFI/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and **SSDT.aml**  
 See attached **config.plist** for a working minimal configuration. For more details and documentation navigate to /EFI/CLOVER/doc. To help navigate the config.plist and add a system definition, check out[Clover Configurator](http://mackie100.webwacemaster.altervista.org/). For a GUI to mount/unmount EFI partition, see [EFI Mounter v2](http://www.tonymacx86.com/downloads.php?do=file&id=220).
 
 You've reached the end of the universal setup guide. If you have issues, please leave a message at the end of the page. Special thanks to toleda and Going Bald for their testing and comments during the making of this guide. Good luck!
@@ -113,15 +113,15 @@ Upon completion, the USB will be renamed **Install OS X Yosemite**.
 
 A few more changes need to be made to the default Clover installation:
 
-20. Navigate to **/EFI/CLOVER/** and replace default **config.plist** with attached **config.plist*  
-** 21. Navigate to **/EFI/CLOVER/kexts/** and create a folder called **10.10**  
-22. Navigate to **/EFI/CLOVER/kexts/10.10/** and add **[FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)  
-** 23. Navigate to **/EFI/CLOVER/kexts/10.10/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
+20. Navigate to **/EFI/CLOVER/** and replace default **config.plist** with attached **config.plist** 
+21. Navigate to **/EFI/CLOVER/kexts/** and create a folder called **10.10**  
+22. Navigate to **/EFI/CLOVER/kexts/10.10/** and add **[FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)** 
+23. Navigate to **/EFI/CLOVER/kexts/10.10/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
 24. Navigate to **/EFI/CLOVER/kexts/10.10/** and add **[NullCPUPowerManagement.kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
 25. Navigate to **/EFI/CLOVER/drivers64UEFI/** remove **VBoxHfs-64.efi** and add **[HFSPlus.efi](https://github.com/JrCs/CloverGrowerPro/blob/master/Files/HFSPlus/X64/HFSPlus.efi?raw=true)**  
-26. (Optional) Navigate to **/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and **SSDT.aml  
-**  
-*See attached **config.plist** for a working minimal configuration.
+26. (Optional) Navigate to **/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and **SSDT.aml**  
+
+See attached **config.plist** for a working minimal configuration.
 
 ### Install OS X Yosemite
 
@@ -161,7 +161,7 @@ The system will boot into the new drive, create the recovery partition, and comp
 
 12. Press the hotkey to choose boot device  
 13. When Clover boot screen is visible, choose **Yosemite  
-** 14. The system will launch OS X Setup
+14. The system will launch OS X Setup
 
 ### Install the Bootloader and Drivers to System Driver
 
@@ -175,7 +175,7 @@ At this point, the easiest way to proceed is to install the bootloader, grab bac
 sudo newfs_msdos -v EFI -F 32 /dev/rdisk0s1
 ```
 
-4. Download the latest version of Clover from **[sourceforge](http://sourceforge.net/projects/cloverefiboot/)**  
+4. Download the latest version of Clover from **[sourceforge](http://sourceforge.net/projects/cloverefiboot/)**
 5. Install Clover to **Yosemite** with the following Custom settings:
 
 ![Clover-Options-EFI-BootLoade][2]
@@ -186,10 +186,10 @@ A few more changes need to be made to the default Clover installation:
 
 6. Navigate to **/Volumes/EFI/EFI/CLOVER/** and edit **config.plist**  
 7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/** and create a folder called **10.10**  
-7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/10.10/** and add **[FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)  
-** 8. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/****10.10****/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
-9. (Optional) Navigate to **/Volumes/EFI/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and**SSDT.aml  
-**  
+7. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/10.10/** and add **[FakeSMC.kext](http://www.tonymacx86.com/downloads.php?do=file&id=211)** 
+8. Navigate to **/Volumes/EFI/EFI/CLOVER/kexts/****10.10****/** and add **[your ethernet kext](http://www.tonymacx86.com/downloads.php?do=cat&id=11)**  
+9. (Optional) Navigate to **/Volumes/EFI/EFI/CLOVER/ACPI/patched/** and add **DSDT.aml** and**SSDT.aml**
+  
 See attached **config.plist** for a working minimal configuration. For more details and documentation navigate to /EFI/CLOVER/doc. To help navigate the config.plist and add a system definition, check out[Clover Configurator](http://mackie100.webwacemaster.altervista.org/). For a GUI to mount/unmount EFI partition, see [EFI Mounter v2](http://www.tonymacx86.com/downloads.php?do=file&id=220).
 
 You've reached the end of the universal setup guide. If you have issues, please leave a message at the end of the page. Special thanks to toleda and Going Bald for their testing and comments during the making of this guide. Good luck!

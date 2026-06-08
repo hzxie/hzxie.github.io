@@ -4,7 +4,8 @@ slug: hashmap-internal-implementation-analysis-in-java
 author: Haozhe Xie
 type: post
 date: 2014-09-09T03:38:29+00:00
-readingTime: 21
+readingTime: 17
+featureImg: /2014/09/java-hashmap-thumbnail.webp
 categories:
   - Programming
 tags:

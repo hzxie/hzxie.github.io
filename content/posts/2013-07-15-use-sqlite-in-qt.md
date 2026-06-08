@@ -4,13 +4,14 @@ author: Haozhe Xie
 type: post
 date: 2013-07-15T15:03:48+00:00
 slug: use-sqlite-in-qt
-readingTime: 8
+readingTime: 2
+featureImg: /2013/07/sqlite-qt-thumbnail.webp
 categories:
   - Programming
 tags:
   - C++
   - Qt
-  - SQLite
+  - Database
 
 ---
 ### Project file (.pro)

@@ -4,7 +4,8 @@ slug: convert-excel-date-into-timestamp
 author: Haozhe Xie
 type: post
 date: 2013-04-05T08:05:30+00:00
-readingTime: 10
+readingTime: 2
+featureImg: /2013/04/php-excel-thumbnail.webp
 categories:
   - Programming
 tags:

@@ -4,12 +4,12 @@ slug: jenkins-installation-and-configuration-with-maven-and-github
 author: Haozhe Xie
 type: post
 date: 2014-02-22T03:24:39+00:00
-readingTime: 15
+readingTime: 6
+featureImg: /2014/04/maven-jenkins-thumbnail.webp
 categories:
-  - Programming
+  - DevOps
 tags:
   - Jenkins
-  - Maven
 ---
 
 In this tutorial we are going to describe Jenkins installation and configuration with Maven and GitHub. We are going to use a Tomcat Application Server 7. If you don’t have Tomcat installed please get one [here](http://tomcat.apache.org). You will need a Java 7+ SDK installed as well

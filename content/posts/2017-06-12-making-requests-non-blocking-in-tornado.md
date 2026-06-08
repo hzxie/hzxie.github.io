@@ -4,11 +4,13 @@ slug: making-requests-non-blocking-in-tornado
 author: Haozhe Xie
 type: post
 date: 2017-06-12T11:58:46+00:00
-readingTime: 10
+readingTime: 3
+featureImg: /2017/06/tornado-async-requests-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
-  - Asynchronous
+  - Python
+  - Tornado
   - Tornado
 ---
 

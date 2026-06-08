@@ -4,9 +4,10 @@ slug: create-a-desktop-app-with-angular-2-and-electron
 author: Haozhe Xie
 type: post
 date: 2016-12-12T03:30:53+00:00
-readingTime: 20
+readingTime: 16
+featureImg: /2016/12/angular2-electron-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Angular
   - Electron

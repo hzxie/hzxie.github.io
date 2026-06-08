@@ -4,12 +4,12 @@ slug: writing-your-first-windows-application-with-c
 author: Haozhe Xie
 type: post
 date: 2013-03-20T12:20:09+00:00
-readingTime: 18
+readingTime: 11
+featureImg: /2013/03/mfc-thumbnail.webp
 categories:
   - Programming
 tags:
   - C++
-  - MFC
 ---
 
 Welcome to the first windows tutorial. In this tutorial, I'll give you the basic information on how to code in windows and we'll go over a few important details first.

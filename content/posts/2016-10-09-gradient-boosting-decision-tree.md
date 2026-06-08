@@ -4,13 +4,14 @@ slug: gradient-boosting-decision-tree
 author: Haozhe Xie
 type: post
 date: 2016-10-09T14:52:39+00:00
-readingTime: 32
+readingTime: 12
+featureImg: /2016/10/gbdt-thumbnail.webp
 latex: true
 categories:
   - Machine Learning
 tags:
+  - Ensemble Learning
   - Decision Tree
-  - GBDT
 ---
 
 In the previous article, we've talked about [AdaBoost]({{<ref 2016-09-15-adaboost.md>}}) which combines output of weak learners into a weighted sum that represents the final output of the boosted classifier. If you know little about AdaBoost or additive model, we highly recommend you read the article first.

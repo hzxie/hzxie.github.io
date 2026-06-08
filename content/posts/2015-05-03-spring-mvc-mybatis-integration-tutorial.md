@@ -4,13 +4,13 @@ slug: spring-mvc-mybatis-integration-tutorial
 author: Haozhe Xie
 type: post
 date: 2015-05-03T03:20:08+00:00
-readingTime: 20
+readingTime: 8
+featureImg: /2015/05/spring-mybatis-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC
-  - MyBatis
 ---
 
 Last few months, I'm working on a project with Spring MVC and Hibernate. Now, I want to try MyBatis. In this article, I'll tell you how to useMyBatis with Spring MVC.

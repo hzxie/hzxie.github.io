@@ -4,11 +4,10 @@ slug: regular-expression
 author: Haozhe Xie
 type: post
 date: 2012-08-03T05:32:29+00:00
-readingTime: 40
+readingTime: 13
+featureImg: /2012/08/regex-thumbnail.webp
 categories:
   - Programming
-tags:
-  - Regular Expression
 ---
 
 In computing, a regular expression is a specific pattern that provides concise and flexible means to "match" (specify and recognize) strings of text, such as particular characters, words, or patterns of characters. Common abbreviations for "regular expression" include regex and regexp.

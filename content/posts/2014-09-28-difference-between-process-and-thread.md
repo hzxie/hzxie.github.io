@@ -4,13 +4,12 @@ author: Haozhe Xie
 type: post
 date: 2014-09-28T06:31:41+00:00
 slug: difference-between-process-and-thread
-readingTime: 12
+readingTime: 13
+featureImg: /2014/09/process-thread-thumbnail.webp
 dsq_thread_id:
   - 4753978153
 categories:
   - Operating System
-tags:
-  - Thread
 ---
 
 ### Process

@@ -4,14 +4,13 @@ slug: build-tengine-mariadb-and-php-on-ubuntu-14-04
 author: Haozhe Xie
 type: post
 date: 2014-11-22T03:40:35+00:00
-readingTime: 22
+readingTime: 16
+featureImg: /2014/11/tengine-ubuntu-thumbnail.webp
 categories:
-  - Network
+  - DevOps
 tags:
   - PHP
-  - MariaDB
   - Nginx
-  - Tengine
 ---
 
 ### Introduction

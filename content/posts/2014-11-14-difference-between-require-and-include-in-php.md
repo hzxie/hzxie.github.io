@@ -5,6 +5,7 @@ author: Haozhe Xie
 type: post
 date: 2014-11-14T06:33:06+00:00
 readingTime: 6
+featureImg: /2014/11/php-require-include-thumbnail.webp
 categories:
   - Programming
 tags:

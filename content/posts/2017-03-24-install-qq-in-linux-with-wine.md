@@ -4,12 +4,12 @@ slug: install-qq-in-linux-with-wine
 author: Haozhe Xie
 type: post
 date: 2017-03-24T04:45:43+00:00
-readingTime: 12
+readingTime: 6
+featureImg: /2017/03/tim-qq-linux-thumbnail.webp
 categories:
   - Operating System
 tags:
   - Linux
-  - Wine
 ---
 
 This tutorial introduces how to install QQ/TIM in Linux with Wine, which&nbsp;had been tested on ArchLinux with Wine 2.4.

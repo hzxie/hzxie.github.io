@@ -4,8 +4,8 @@ slug: setup-8021x-auth-on-arch-linux
 author: Haozhe Xie
 type: post
 date: 2024-11-16T06:28:32+08:00
-readingTime: 15
-featureImg: /2024/11/setup-8021x-auth-on-arch-linux-thumbnail.webp
+readingTime: 11
+featureImg: /2024/11/8021x-on-arch-linux-thumbnail.webp
 categories:
   - Network
 tags:

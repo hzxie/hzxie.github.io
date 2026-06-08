@@ -4,7 +4,8 @@ slug: how-to-convert-byte-array-to-string-in-java
 author: Haozhe Xie
 type: post
 date: 2013-11-03T08:00:51+00:00
-readingTime: 4
+readingTime: 2
+featureImg: /2013/11/java-byte-array-thumbnail.webp
 categories:
   - Programming
 tags:

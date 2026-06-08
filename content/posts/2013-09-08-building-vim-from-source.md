@@ -4,9 +4,10 @@ author: Haozhe Xie
 type: post
 date: 2013-09-08T14:45:38+00:00
 slug: building-vim-from-source
-readingTime: 9
+readingTime: 2
+featureImg: /2013/09/vim-from-src-thumbnail.webp
 categories:
-  - Others
+  - DevOps
 tags:
   - Vim
 ---

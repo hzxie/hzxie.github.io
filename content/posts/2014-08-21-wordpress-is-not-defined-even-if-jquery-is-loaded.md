@@ -4,9 +4,10 @@ slug: wordpress-is-not-defined-even-if-jquery-is-loaded
 author: Haozhe Xie
 type: post
 date: 2014-08-21T04:29:54+00:00
-readingTime: 5
+readingTime: 2
+featureImg: /2014/08/wordpress-jquery-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - jQuery

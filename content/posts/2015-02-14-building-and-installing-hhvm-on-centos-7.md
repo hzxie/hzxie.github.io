@@ -4,7 +4,8 @@ slug: building-and-installing-hhvm-on-centos-7
 author: Haozhe Xie
 type: post
 date: 2015-02-14T09:12:09+00:00
-readingTime: 27
+readingTime: 9
+featureImg: /2015/02/hhvm-centos-thumbnail.webp
 categories:
   - Operating System
 tags:

@@ -4,9 +4,10 @@ slug: zend-framework-2-redirect-to-404-page-in-controller
 author: Haozhe Xie
 type: post
 date: 2014-02-07T10:15:43+00:00
-readingTime: 4
+readingTime: 1
+featureImg: /2014/02/zend-404-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - Zend Framework

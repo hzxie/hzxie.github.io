@@ -4,7 +4,8 @@ slug: c-run-application-as-administrator-automatically
 author: Haozhe Xie
 type: post
 date: 2012-08-21T14:46:13+00:00
-readingTime: 3
+featureImg: /2012/08/c-sharp-admin-thumbnail.webp
+readingTime: 1
 categories:
   - Programming
 tags:

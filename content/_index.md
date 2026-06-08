@@ -60,6 +60,6 @@ date: 2013-03-28T12:30:00+00:00
     {{< highlight-card href="2024-01-20-migrate-from-wordPress-to-hugo.md" img="/2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp" name="Migrating to Hugo" desc="Why Infinite Script moved from WordPress to Hugo, and how the migration was completed." date="Jan. 20, 2024" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="2022-12-04-install-arch-linux-arm-on-macbooks-with-apple-m1.md" img="/highlights/post-archlinux-arm-on-apple-m1.webp" name="Arch Linux ARM on Apple M1" desc="A detailed guide to installing Arch Linux ARM on Apple Silicon with VMware Fusion." date="Dec. 4, 2022" >}}
+    {{< highlight-card href="2022-12-04-install-arch-linux-arm-on-macbooks-with-apple-m1.md" img="/2022/12/arch-linux-arm-on-m1-thumbnail.webp" name="Arch Linux ARM on Apple M1" desc="A detailed guide to installing Arch Linux ARM on Apple Silicon with VMware Fusion." date="Dec. 4, 2022" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->

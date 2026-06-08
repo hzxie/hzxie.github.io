@@ -4,10 +4,13 @@ slug: configuring-apereo-cas
 author: Haozhe Xie
 type: post
 date: 2017-02-14T14:04:16+00:00
-readingTime: 20
+readingTime: 7
+featureImg: /2017/02/apereo-cas-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
+  - Java
+  - Spring MVC
   - Spring MVC
 ---
 This tutorial is designed to help a new CAS user to set up the Apereo CAS server and client to their applications. The code of this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/apereo-cas-webapp).

@@ -4,12 +4,12 @@ slug: install-php-and-phpunit-on-windows-ubuntu
 author: Haozhe Xie
 type: post
 date: 2013-08-18T12:20:05+00:00
-readingTime: 14
+readingTime: 4
+featureImg: /2013/08/php-phpunit-thumbnail.webp
 categories:
-  - Programming
+  - DevOps
 tags:
   - PHP
-  - PHPUnit
 ---
 
 ### Download PHP

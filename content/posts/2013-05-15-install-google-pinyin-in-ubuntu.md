@@ -4,7 +4,8 @@ slug: install-google-pinyin-in-ubuntu
 author: Haozhe Xie
 type: post
 date: 2013-05-15T07:06:21+00:00
-readingTime: 6
+readingTime: 1
+featureImg: /2013/05/google-pinyin-thumbnail.webp
 categories:
   - Operating System
 tags:

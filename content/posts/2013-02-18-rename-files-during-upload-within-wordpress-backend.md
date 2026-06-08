@@ -4,9 +4,10 @@ slug: rename-files-during-upload-within-wordpress-backend
 author: Haozhe Xie
 type: post
 date: 2013-02-18T10:00:37+00:00
-readingTime: 4
+readingTime: 1
+featureImg: /2013/02/wordpress-rnd-filename-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - WordPress

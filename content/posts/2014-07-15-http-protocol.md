@@ -5,11 +5,11 @@ author: Haozhe Xie
 type: post
 date: 2014-07-15T14:10:59+00:00
 readingTime: 24
+featureImg: /2014/07/http-thumbnail.webp
 categories:
   - Network
 tags:
   - HTTP
-  - Protocol
 ---
 
 ### What's HTTP?

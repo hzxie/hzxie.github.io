@@ -4,7 +4,8 @@ slug: how-to-configure-unity-workspace-layout-in-ubuntu
 author: Haozhe Xie
 type: post
 date: 2013-04-28T09:15:25+00:00
-readingTime: 7
+readingTime: 2
+featureImg: /2013/08/ubuntu-unity-thumbnail.webp
 categories:
   - Operating System
 tags:

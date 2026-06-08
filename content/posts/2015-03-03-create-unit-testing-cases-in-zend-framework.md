@@ -4,9 +4,10 @@ slug: create-unit-testing-cases-in-zend-framework
 author: Haozhe Xie
 type: post
 date: 2015-03-03T02:30:45+00:00
-readingTime: 15
+readingTime: 7
+featureImg: /2015/03/zend-phpunit-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - Zend Framework

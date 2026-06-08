@@ -3,11 +3,13 @@ title: Running Hadoop 1.1.2 on Ubuntu Linux (Single-Node Cluster)
 author: Haozhe Xie
 type: post
 date: 2013-06-14T13:15:21+00:00
+readingTime: 17
 slug: running-hadoop-1-1-2-on-ubuntu-linux-single-node-cluster
+featureImg: /2013/06/hadoop-ubuntu-thumbnail.webp
 dsq_thread_id:
   - 4772040863
 categories:
-  - Others
+  - DevOps
 tags:
   - Hadoop
   - Distributed Systems

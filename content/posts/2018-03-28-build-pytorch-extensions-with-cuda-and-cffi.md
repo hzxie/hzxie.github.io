@@ -4,7 +4,8 @@ slug: build-pytorch-extensions-with-cuda-and-cffi
 author: Haozhe Xie
 type: post
 date: 2018-03-28T12:30:58+00:00
-readingTime: 40
+featureImg: /2018/03/build-pytorch-extensions-with-cuda-and-cffi.webp
+readingTime: 9
 categories:
   - Programming
 tags:

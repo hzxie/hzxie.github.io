@@ -4,9 +4,10 @@ slug: unit-testing-of-spring-mvc-controllers
 author: Haozhe Xie
 type: post
 date: 2014-05-17T02:09:38+00:00
-readingTime: 18
+readingTime: 10
+featureImg: /2014/04/spring-junit-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC

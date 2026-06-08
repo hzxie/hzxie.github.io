@@ -4,10 +4,10 @@ slug: migrate-from-wordPress-to-hugo
 author: Haozhe Xie
 type: post
 date: 2024-01-20T07:45:45+08:00
-readingTime: 20
+readingTime: 15
 featureImg: /2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp
 categories:
-  - Network
+  - DevOps
 tags:
   - WordPress
   - Hugo

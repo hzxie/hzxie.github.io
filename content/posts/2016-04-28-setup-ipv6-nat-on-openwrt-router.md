@@ -4,7 +4,8 @@ slug: setup-ipv6-nat-on-openwrt-router
 author: Haozhe Xie
 type: post
 date: 2016-04-28T14:33:45+00:00
-readingTime: 20
+readingTime: 3
+featureImg: /2016/04/openwrt-ipv6-thumbnail.webp
 categories:
   - Network
 tags:

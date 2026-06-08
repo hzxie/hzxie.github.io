@@ -4,11 +4,14 @@ slug: getting-started-with-junit-5-test-your-spring-mvc-application-with-it
 author: Haozhe Xie
 type: post
 date: 2018-02-24T07:10:14+00:00
-readingTime: 8
+readingTime: 5
+featureImg: /2018/02/junit5-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
-  - JUnit
+  - Java
+  - Spring MVC
+  - Unit Testing
   - Spring MVC
 ---
 In this post, we described how to use JUnit 5 to test your Spring MVC application with Maven.

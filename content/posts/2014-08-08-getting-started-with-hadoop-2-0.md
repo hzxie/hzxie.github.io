@@ -4,9 +4,10 @@ slug: getting-started-with-hadoop-2-0
 author: Haozhe Xie
 type: post
 date: 2014-08-08T13:30:34+00:00
-readingTime: 9
+readingTime: 12
+featureImg: /2014/08/hadoop2-thumbnail.webp
 categories:
-  - Others
+  - DevOps
 tags:
   - Distributed Systems
   - Hadoop

@@ -4,8 +4,8 @@ slug: accelerate-wordpress-with-cdn-and-cache-servers
 author: Haozhe Xie
 type: post
 date: 2019-06-01T06:50:36+00:00
-readingTime: 15
-featureImg: /2019/06/accelerate-wordpress-with-cdn-and-cache-servers.webp
+readingTime: 5
+featureImg: /2019/06/accelerate-wordpress-thumbnail.webp
 categories:
   - Network
 tags:

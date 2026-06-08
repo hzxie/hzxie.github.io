@@ -4,12 +4,12 @@ slug: signing-commits-using-gpg-in-git
 author: Haozhe Xie
 type: post
 date: 2016-02-29T14:06:31+00:00
-readingTime: 10
+readingTime: 3
+featureImg: /2016/02/git-gpg-thumbnail.webp
 categories:
-  - Others
+  - DevOps
 tags:
   - Git
-  - GPG
 ---
 
 Git is cryptographically secure, but it’s not foolproof. If you’re taking work from others on the internet and want to verify that commits are actually from a trusted source, Git has a few ways to sign and verify work using GPG.

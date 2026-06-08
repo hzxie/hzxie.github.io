@@ -4,9 +4,10 @@ slug: use-cdn-service-in-spring-mvc
 author: Haozhe Xie
 type: post
 date: 2015-04-02T15:53:52+00:00
-readingTime: 15
+readingTime: 2
+featureImg: /2015/04/spring-cdn-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC

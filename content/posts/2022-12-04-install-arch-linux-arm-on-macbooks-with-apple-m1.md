@@ -4,15 +4,13 @@ slug: install-arch-linux-arm-on-macbooks-with-apple-silicon
 author: Haozhe Xie
 type: post
 date: 2022-12-04T07:58:45+00:00
-readingTime: 20
-featureImg: /2022/12/install-arch-linux-arm-on-macbooks-with-apple-silicon.webp
+readingTime: 14
+featureImg: /2022/12/arch-linux-arm-on-m1-thumbnail.webp
 categories:
   - Operating System
 tags:
-  - Apple M1
   - Linux
   - ARM
-  - Vmware
 ---
 
 Arch Linux ARM is a simple and lightweight Linux distribution that is actually the official port of the Arch Linux operating system. It’s built especially for processors that support ARM architecture. With its use, the users can have full control of the system and shape their system according to their needs.

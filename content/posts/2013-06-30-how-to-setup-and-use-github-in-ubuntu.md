@@ -4,9 +4,10 @@ slug: how-to-setup-and-use-github-in-ubuntu
 author: Haozhe Xie
 type: post
 date: 2013-06-30T06:22:21+00:00
-readingTime: 12
+readingTime: 5
+featureImg: /2013/06/ubuntu-github-thumbnail.webp
 categories:
-  - Others
+  - DevOps
 tags:
   - Git
 ---

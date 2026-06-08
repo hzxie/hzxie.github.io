@@ -4,9 +4,10 @@ slug: zend-framework-2-get-parameters
 author: Haozhe Xie
 type: post
 date: 2014-02-10T03:49:35+00:00
-readingTime: 7
+readingTime: 3
+featureImg: /2014/02/zend-get-param-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - PHP
   - Zend Framework

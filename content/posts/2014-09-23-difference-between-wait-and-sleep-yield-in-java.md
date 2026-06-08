@@ -4,7 +4,8 @@ slug: difference-between-wait-and-sleep-yield-in-java
 author: Haozhe Xie
 type: post
 date: 2014-09-23T14:13:41+00:00
-readingTime: 19
+featureImg: /2014/09/java-wait-yield-thumbnail.webp
+readingTime: 15
 categories:
   - Programming
 tags:

@@ -4,8 +4,8 @@ slug: compile-caffe-without-root-privileges
 author: Haozhe Xie
 type: post
 date: 2019-07-24T09:58:15+00:00
-readingTime: 30
-featureImg: /2019/07/compile-caffe-without-root-privileges.webp
+readingTime: 4
+featureImg: /2019/07/caffe-compilation-thumbnail.webp
 categories:
   - Machine Learning
 tags:

@@ -4,9 +4,10 @@ slug: use-websockets-with-spring-sockjs-and-stomp
 author: Haozhe Xie
 type: post
 date: 2015-05-20T14:42:45+00:00
-readingTime: 15
+readingTime: 5
+featureImg: /2015/05/spring-websocket-thumbnail.webp
 categories:
-  - Programming
+  - Web Development
 tags:
   - Java
   - Spring MVC

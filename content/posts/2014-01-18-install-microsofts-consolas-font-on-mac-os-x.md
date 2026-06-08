@@ -4,11 +4,12 @@ slug: install-microsofts-consolas-font-on-mac-os-x
 author: Haozhe Xie
 type: post
 date: 2014-01-18T09:21:30+00:00
-readingTime: 5
+readingTime: 2
+featureImg: /2014/01/macos-consolas-thumbnail.webp
 categories:
-  - Others
+  - DevOps
 tags:
-  - Mac OS
+  - macOS
 ---
 
 With the introduction of Windows Vista and Office 2007 Microsoft included some new fonts, which became the defaults in Office. Their names all start with ‘C’ and they are quite attractive. In particular there is a monospaced font called [Consolas][1] that is nice to use as a text editor font and Terminal font. The problem is they aren’t technically free, although Microsoft does include them in a number of freely available updaters. What follows is how I went about installing the fonts on my Mac.

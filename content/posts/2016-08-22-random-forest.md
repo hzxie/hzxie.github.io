@@ -4,12 +4,13 @@ slug: random-forest
 author: Haozhe Xie
 type: post
 date: 2016-08-22T14:37:10+00:00
-readingTime: 18
+readingTime: 6
+featureImg: /2016/08/random-forest-thumbnail.webp
 latex: true
 categories:
   - Machine Learning
 tags:
-  - Bagging
+  - Ensemble Learning
   - Decision Tree
 ---
 
