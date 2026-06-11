@@ -57,7 +57,7 @@ date: 2013-03-28T12:30:00+00:00
     {{< highlight-card href="2026-06-10-the-missing-link-calibrating-a-sparse-rgb-rig-with-optitrack.md" img="/2026/06/camera-calib-thumbnail.webp" name="Calibrating a Sparse RGB Rig" desc="Calibrating a room-scale sparse RGB camera array against OptiTrack when cameras share no overlapping field of view." date="June 10, 2026" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="2024-11-15-8021x-auth-arch-linux.md" img="/2024/11/setup-8021x-auth-on-arch-linux-thumbnail.webp" name="802.1X on Arch Linux" desc="Debugging and configuring wired enterprise authentication with wpa_supplicant on Arch Linux." date="Nov. 16, 2024" >}}
+    {{< highlight-card href="2024-11-15-8021x-auth-arch-linux.md" img="/2024/11/8021x-on-arch-linux-thumbnail.webp" name="802.1X on Arch Linux" desc="Debugging and configuring wired enterprise authentication with wpa_supplicant on Arch Linux." date="Nov. 16, 2024" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="2024-01-20-migrate-from-wordPress-to-hugo.md" img="/2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp" name="Migrating to Hugo" desc="Why Infinite Script moved from WordPress to Hugo, and how the migration was completed." date="Jan. 20, 2024" >}}
