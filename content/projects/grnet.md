@@ -41,11 +41,16 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 **Citation**
 
 ```
-@inproceedings{xie2021efficient,
-  title={Efficient Regional Memory Network for Video Object Segmentation},
-  author={Xie, Haozhe and Yao, Hongxun and Zhou, Shangchen and Zhang, Shengping and Sun, Wenxiu},
-  booktitle={CVPR},
-  year={2021}
+@inproceedings{xie2020grnet,
+  title={GRNet: Gridding Residual Network for Dense Point Cloud Completion},
+  author={Xie, Haozhe and 
+          Yao, Hongxun and 
+          Zhou, Shangchen and 
+          Mao, Jiageng and 
+          Zhang, Shengping and 
+          Sun, Wenxiu},
+  booktitle={ECCV},
+  year={2020}
 }
 ```
 {{% /column %}}

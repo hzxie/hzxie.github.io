@@ -2,11 +2,8 @@
 title: Projects
 author: Haozhe Xie
 date: 2013-03-28T12:30:00+00:00
-head: false
 sidebar: false
 heroImg: /projects.webp
+kicker: "Software & Systems"
+description: "I take great pleasure in coding. Over the past decade, I have built numerous applications alongside my research. Most of them are open-sourced."
 ---
-
-## Things we have done
-
-I take great pleasure in coding. Over the past decade, I have created numerous applications alongside my research endeavors. Most of them are open-sourced.

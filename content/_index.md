@@ -9,7 +9,7 @@ date: 2013-03-28T12:30:00+00:00
     <span class="home-section-kicker">3D vision & robotics</span>
     <h3>Research</h3>
   </div>
-  <a href="/about/#featured-publications">View publications <i class="fal fa-long-arrow-right"></i></a>
+  <a href="/about/#featured-publications">View publications <i class="fas fa-long-arrow-right"></i></a>
 </div>
 
 <div class="row">
@@ -29,7 +29,7 @@ date: 2013-03-28T12:30:00+00:00
     <span class="home-section-kicker">Software & systems</span>
     <h3>Projects</h3>
   </div>
-  <a href="/projects/">View all projects <i class="fal fa-long-arrow-right"></i></a>
+  <a href="/projects/">View all projects <i class="fas fa-long-arrow-right"></i></a>
 </div>
 
 <div class="row">
@@ -49,7 +49,7 @@ date: 2013-03-28T12:30:00+00:00
     <span class="home-section-kicker">Notes & tutorials</span>
     <h3>Writing</h3>
   </div>
-  <a href="/blog/">Visit the blog <i class="fal fa-long-arrow-right"></i></a>
+  <a href="/blog/">Visit the blog <i class="fas fa-long-arrow-right"></i></a>
 </div>
 
 <div class="row">

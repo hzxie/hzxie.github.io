@@ -30,6 +30,8 @@ sidebarWidgets:
     - toc
     - recent-projects
     - visitors
+  about:
+    - toc
 
 footer:
   intro:
@@ -40,8 +42,8 @@ footer:
     contact:
       text: 'root [at] haozhexie [dot] com'
       href: '/contact/'
-      icon: 'fal fa-envelope'
-      trailingIcon: 'fal fa-long-arrow-right'
+      icon: 'far fa-envelope'
+      trailingIcon: 'fas fa-long-arrow-right'
   navigation:
     title: 'Explore'
     ariaLabel: 'Footer navigation'
@@ -50,7 +52,7 @@ footer:
         href: '/about/#featured-publications'
       - name: 'Projects'
         href: '/projects/'
-      - name: 'Writing'
+      - name: 'Blog'
         href: '/blog/'
       - name: 'About'
         href: '/about/'
@@ -58,7 +60,7 @@ footer:
         href: '/contact/'
   connect:
     title: 'Connect'
-    trailingIcon: 'fal fa-external-link'
+    trailingIcon: 'fas fa-external-link'
     links:
       - name: 'Google Scholar'
         href: 'https://scholar.google.com/citations?user=b3EiE-IAAAAJ'
@@ -72,9 +74,9 @@ footer:
         href: 'https://www.linkedin.com/in/hzxie'
         icon: 'fab fa-linkedin'
         external: true
-      - name: 'Twitter'
-        href: 'https://twitter.com/zjhzxhz'
-        icon: 'fab fa-twitter'
+      - name: 'X'
+        href: 'https://x.com/zjhzxhz'
+        icon: 'fab fa-x-twitter'
         external: true
       - name: 'Instagram'
         href: 'https://instagram.com/zjhzxhz'
@@ -92,7 +94,7 @@ footer:
         href: 'https://beian.miit.gov.cn'
         external: true
       - name: '浙公网安备 33010202001499号'
-        href: 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010202001499'
+        href: 'https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010202001499'
         external: true
       - href: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
         img: '/logos/upyun.svg'

@@ -7,183 +7,51 @@
 	<title>Haozhe Xie | Curriculum Vitae</title>
 	<link rel="stylesheet" type="text/css" href="css/style.min.css">
 	<style>
-		:root {
-			--accent: #e74c3c;
-			--ink: #202124;
-			--muted: #687076;
-		}
-		* {box-sizing: border-box}
-		body {
-			background: #f1f0ee;
-			color: var(--ink);
-			font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
-			font-size: 14px;
-			line-height: 1.48;
-			margin: 0;
-			padding: 32px 24px;
-		}
-		main {
-			background: #fff;
-			box-shadow: 0 16px 48px rgba(32, 33, 36, .08);
-			margin: 0 auto;
-			max-width: 1040px;
-			padding: 52px 64px 40px;
-			width: 100%;
-		}
-		a {
-			color: inherit;
-			text-decoration-color: rgba(231, 76, 60, .35);
-			text-underline-offset: 2px;
-			transition: color .15s ease, text-decoration-color .15s ease;
-		}
-		a:hover {color: var(--accent); text-decoration-color: var(--accent)}
-		p {margin: 0 0 4px}
-		table {border-collapse: collapse; margin: 0 0 28px; width: 100%}
-		h1 {
-			font-family: "Roboto Slab", Georgia, serif;
-			font-size: clamp(42px, 5vw, 62px);
-			font-weight: 300;
-			letter-spacing: -.045em;
-			line-height: 1;
-			margin: 0 0 13px;
-		}
-		h1 strong {font-weight: 700}
-		h2 {
-			color: var(--accent);
-			font-size: 15px;
-			font-weight: 800;
-			letter-spacing: .11em;
-			margin: 0 0 13px;
-			text-transform: uppercase;
-		}
-		h2 span {color: inherit}
-		.eyebrow {
-			color: var(--accent);
-			font-size: 11px;
-			font-weight: 800;
-			letter-spacing: .18em;
-			margin-bottom: 12px;
-			text-transform: uppercase;
-		}
-		.entry {
-			break-inside: avoid;
-			page-break-inside: avoid;
-		}
-		.entry td {
-			padding: 0 0 12px;
-			vertical-align: top;
-		}
-		.entry + .entry td {padding-top: 3px}
-		.entry td:last-child {padding-left: 28px; width: 235px}
-		.entry .title {
-			font-size: 1rem;
-			font-weight: 700;
-			line-height: 1.35;
-			margin-bottom: 3px;
-		}
-		.entry .position {
-			color: var(--muted);
-			font-size: 13px;
-			font-style: normal;
-			font-weight: 700;
-			text-align: right;
-		}
-		.entry .date {
-			color: var(--muted);
-			font-size: 13px;
-			font-style: normal;
-			text-align: right;
-		}
-		.entry i.fa {margin-left: 8px}
-		.entry .date a {color: var(--muted); text-decoration: none}
-		.simple-entry td {
-			padding: 0 0 7px;
-			vertical-align: top;
-		}
-		.simple-entry td:first-child {
-			color: var(--muted);
-			font-size: 13px;
-			padding-right: 24px;
-			text-align: left;
-			width: 150px;
-		}
-		.simple-entry td:nth-child(3) {
-			color: var(--muted);
-			font-size: 13px;
-			font-style: normal;
-			text-align: right;
-			width: 300px;
-		}
-		#heading {margin-bottom: 28px}
-		#heading td {vertical-align: middle}
-		#heading td:first-child {padding-right: 36px; width: 190px}
-		#heading td:nth-child(2) {text-align: left !important}
-		#heading img {
-			border-radius: 50%;
-			display: block;
-			height: 154px;
-			object-fit: cover;
-			box-shadow: 0 8px 24px rgba(32, 33, 36, .12);
-			width: 154px;
-		}
-		#position {
-			color: var(--accent);
-			font-size: 18px;
-			font-weight: 700;
-			margin-bottom: 3px;
-		}
-		#address {color: var(--muted); margin-bottom: 11px}
-		#heading ul {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 7px;
-			justify-content: flex-start;
-			list-style: none;
-			margin: 0;
-			padding: 0;
-		}
-		#heading li {
-			font-size: 12px;
-			margin: 0;
-			padding: 2px 12px 2px 0;
-		}
-		#heading li i {color: var(--accent); margin-right: 4px}
-		#heading li a {text-decoration: none}
-		#highlights tbody {
-			display: grid;
-			gap: 12px;
-			grid-template-columns: repeat(3, 1fr);
-		}
-		#highlights tr {display: block}
-		#highlights tr:first-child {grid-column: 1 / -1}
-		#highlights td {display: block}
-		#highlights tr:not(:first-child) a {
-			align-items: center;
-			display: flex;
-			font-size: 12px;
-			gap: 8px;
-			padding: 0;
-			text-decoration: none;
-		}
-		#highlights i {
-			color: var(--accent);
-			font-size: 17px;
-			text-align: center;
-			width: 22px;
-		}
-		#projects .entry td {padding-bottom: 2px}
-		#projects .entry.desc td {
-			color: var(--muted);
-			font-size: 13px;
-			padding: 0 0 13px;
-			width: auto;
-		}
-		#copyright {
-			color: var(--muted);
-			font-size: 11px;
-			margin: 28px 0 0;
-			text-align: center;
-		}
+		:root{--accent:#e74c3c;--ink:#202124;--muted:#687076}
+		*{box-sizing:border-box}
+		body{background:#f1f0ee;color:var(--ink);font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.48;margin:0;padding:32px 24px}
+		main{background:#fff;box-shadow:0 16px 48px rgba(32,33,36,.08);margin:0 auto;max-width:1040px;padding:52px 64px 40px;width:100%}
+		a{color:inherit;text-decoration-color:rgba(231,76,60,.35);text-underline-offset:2px;transition:color .15s ease,text-decoration-color .15s ease}
+		a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+		p{margin:0 0 4px}
+		table{border-collapse:collapse;margin:0 0 28px;width:100%}
+		h1{font-family:"Roboto Slab",Georgia,serif;font-size:clamp(42px, 5vw, 62px);font-weight:300;letter-spacing:-.045em;line-height:1;margin:0 0 13px}
+		h1 strong{font-weight:700}
+		h2{color:var(--accent);font-size:15px;font-weight:800;letter-spacing:.11em;margin:0 0 13px;text-transform:uppercase}
+		h2 span{color:inherit}
+		.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.18em;margin-bottom:12px;text-transform:uppercase}
+		.entry{break-inside:avoid;page-break-inside:avoid}
+		.entry td{padding:0 0 12px;vertical-align:top}
+		.entry+.entry td{padding-top:3px}
+		.entry td:last-child{padding-left:28px;width:235px}
+		.entry .title{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:3px}
+		.entry .position{color:var(--muted);font-size:13px;font-style:normal;font-weight:700;text-align:right}
+		.entry .date{color:var(--muted);font-size:13px;font-style:normal;text-align:right}
+		.entry i.fa{margin-left:8px}
+		.entry .date a{color:var(--muted);text-decoration:none}
+		.simple-entry td{padding:0 0 7px;vertical-align:top}
+		.simple-entry td:first-child{color:var(--muted);font-size:13px;padding-right:24px;text-align:left;width:150px}
+		.simple-entry td:nth-child(3){color:var(--muted);font-size:13px;font-style:normal;text-align:right;width:300px}
+		#heading{margin-bottom:28px}
+		#heading td{vertical-align:middle}
+		#heading td:first-child{padding-right:36px;width:190px}
+		#heading td:nth-child(2){text-align:left!important}
+		#heading img{border-radius:50%;display:block;height:154px;object-fit:cover;box-shadow:0 8px 24px rgba(32,33,36,.12);width:154px}
+		#position{color:var(--accent);font-size:18px;font-weight:700;margin-bottom:3px}
+		#address{color:var(--muted);margin-bottom:11px}
+		#heading ul{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start;list-style:none;margin:0;padding:0}
+		#heading li{font-size:12px;margin:0;padding:2px 12px 2px 0}
+		#heading li i{color:var(--accent);margin-right:4px}
+		#heading li a{text-decoration:none}
+		#highlights tbody{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+		#highlights tr{display:block}
+		#highlights tr:first-child{grid-column:1/-1}
+		#highlights td{display:block}
+		#highlights tr:not(:first-child) a{align-items:center;display:flex;font-size:12px;gap:8px;padding:0;text-decoration:none}
+		#highlights i{color:var(--accent);font-size:17px;text-align:center;width:22px}
+		#projects .entry td{padding-bottom:2px}
+		#projects .entry.desc td{color:var(--muted);font-size:13px;padding:0 0 13px;width:auto}
+		#copyright{color:var(--muted);font-size:11px;margin:28px 0 0;text-align:center}
 		#copyright a {color: var(--accent)}
 		@media screen and (max-width: 767px) {
 			body {padding: 0}
@@ -200,6 +68,11 @@
 			.entry td {padding: 7px 0 0}
 			.entry td:last-child {padding: 3px 0 10px; width: 100%}
 			.entry .position, .entry .date {text-align: left}
+			#publications .entry td:last-child {align-items: center; display: flex; gap: 12px; justify-content: space-between}
+			#publications .entry .position, #publications .entry .date {margin: 0; text-align: left; white-space: nowrap}
+			#publications .entry .date {text-align: right}
+			#publications .entry .date a {align-items: center; display: inline-flex; gap: 6px; white-space: nowrap}
+			#publications .entry .date i.fa {margin-left: 0}
 			.simple-entry {display: grid; grid-template-columns: 80px 1fr}
 			.simple-entry td {display: block; width: auto}
 			.simple-entry td:first-child {padding-right: 14px; width: auto}
@@ -239,8 +112,8 @@
 				<td class="text-center">
 					<p class="eyebrow">Curriculum Vitae</p>
 					<h1>Haozhe <strong>Xie</strong></h1>
-					<p id="position">Research Fellow at MMLab@NTU</p>
-					<p id="address">College of Computing and Data Science, Nanyang Technological University, Singapore</p>
+					<p id="position">Head of Singapore Office at Dexmate Inc.</p>
+					<p id="address">JTC LaunchPad@One-North, Singapore 139954</p>
 					<ul class="list-inline">
 						<li class="list-inline-item"><i class="fa fa-envelope"></i> root@haozhexie.com</li>
 						<li class="list-inline-item">
@@ -303,6 +176,21 @@
 			<tr class="entry">
 				<td>
 					<p class="title">
+						<a href="https://www.dexmate.ai/">Dexmate Inc.</a>
+					</p>
+					<p>
+						<strong>Research Scientist &amp; Head of Singapore Office.</strong>
+						Working with <a href="https://taochenshh.github.io">Dr. Tao Chen</a> and <a href="https://yuzhenqin.github.io">Dr. Yuzhen Qin</a>.
+					</p>
+				</td>
+				<td>
+					<p class="position">Singapore</p>
+					<p class="date">July 2026 - Present</p>
+				</td>
+			</tr>
+			<tr class="entry">
+				<td>
+					<p class="title">
 						<a href="https://mmlab-ntu.com">MMLab@NTU</a>
 					</p>
 					<p>
@@ -312,7 +200,7 @@
 				</td>
 				<td>
 					<p class="position">Singapore</p>
-					<p class="date">Mar. 2023 - Present</p>
+					<p class="date">Mar. 2023 - June 2026</p>
 				</td>
 			</tr>
 			<tr class="entry">
