@@ -40,7 +40,7 @@ date: 2013-03-28T12:30:00+00:00
     {{< highlight-card href="dataninja.md" img="/projects/DataNinja/DataNinja-Thumbnail.webp" name="DataNinja" desc="A Flask-based web application that facilitates data labeling, algorithm design, training, and testing." tag="Python" tagColor="#3572a5" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
-    {{< highlight-card href="//verwandlung.org" img="/projects/Verwandlung/Verwandlung-Thumbnail.webp" name="Verwandlung Online Judge" desc="A modern open-source online judge system that supports running on both Windows and Linux." tag="Java" tagColor="#b07219" >}}
+    {{< highlight-card href="verwandlung-online-judge.md" img="/projects/Verwandlung/Verwandlung-Thumbnail.webp" name="Verwandlung Online Judge" desc="A modern open-source online judge system that supports running on both Windows and Linux." tag="Java" tagColor="#b07219" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->
 
