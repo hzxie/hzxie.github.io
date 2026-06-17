@@ -34,7 +34,7 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="//status.infinitescript.com" img="/highlights/project-infinite-service-status.webp" name="Infinite Services" desc="A remote website uptime monitoring service designed to detect instances of website downtime." tag="Vue.js" tagColor="#41b883" >}}
+    {{< highlight-card href="infinite-servers.md" img="/projects/Infinite-Servers/infinite-servers-thumbnail.webp" name="Infinite Servers" desc="A self-hosted server fleet monitor with lightweight, unprivileged push agents." tag="PHP" tagColor="#4f5d95" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="dataninja.md" img="/projects/DataNinja/DataNinja-Thumbnail.webp" name="DataNinja" desc="A Flask-based web application that facilitates data labeling, algorithm design, training, and testing." tag="Python" tagColor="#3572a5" >}}
