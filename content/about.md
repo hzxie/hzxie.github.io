@@ -8,7 +8,7 @@ head: false
 sidebar: true
 comments: false
 hero:
-  kicker: "Head of Singapore Office · Dexmate Inc."
+  kicker: "Head of Singapore Office · Dexmate"
   name: "Haozhe Xie"
   nameNative: "谢浩哲"
   portrait:
@@ -43,7 +43,7 @@ hero:
 
 ##### Biography
 
-I am currently the Head of Singapore Office at [DexMate Inc.](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+I am currently the Head of Singapore Office at [Dexmate](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
 
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
 During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
@@ -61,13 +61,13 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" gh-repo="hzxie/DynamicVLA" journal="arXiv 2601.22153" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
 
-{{< research-card title="MonoArt: Progressive Structural Reasoning for Monocular Articulated 3D Reconstruction" authors="Haitian Li*, Haozhe Xie*, Junxiang Xu, Beichen Wen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19231" journal="arXiv 2603.19231" project="https://lihaitian.com/MonoArt/" code="https://github.com/Quest4Science/MonoArt" img="/highlights/research-monoart.webp" oimg="/highlights/research-monoart-ani.webp" tags="3D Object" >}}
-
-{{< research-card title="HSImul3R: Physics-in-the-Loop Reconstruction of Simulation-Ready Human–Scene Interactions" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2603.15612" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" journal="arXiv 2603.15612" img="/highlights/research-hsimul3r.webp" oimg="/highlights/research-hsimul3r-ani.webp" tags="3D Human, Robotics" >}}
-
 {{< research-card title="Bridging Semantic and Kinematic Conditions with Diffusion-based Discrete Motion Tokenizer" authors="Chenyang Gu*, Mingyuan Zhang*, Haozhe Xie*, Zhongang Cai, Lei Yang, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19227" project="https://rheallyc.github.io/projects/motok" code="https://github.com/rheallyc/MoTok" journal="arXiv 2603.19227" img="/highlights/research-motok.webp" oimg="/highlights/research-motok-ani.webp" tags="3D Human" >}}
 
-{{< research-card title="InfiniteDance: Scalable 3D Dance Generation Towards in-the-wild Generalization" authors="Ronghui Li, Zhongyuan Hu, Siyao Li, Youliang Zhang, Haozhe Xie, Mingyuan Zhang, Jie Guo, Xiu Li, Ziwei Liu" pdf="https://arxiv.org/abs/2603.13375" project="https://infinitedance.github.io" code="https://github.com/MotrixLab/InfiniteDance" journal="arXiv 2603.13375" img="/highlights/research-infdance.webp" oimg="/highlights/research-infdance-ani.webp" tags="3D Human" >}}
+{{< research-card title="MonoArt: Progressive Structural Reasoning for Monocular Articulated 3D Reconstruction" authors="Haitian Li*, Haozhe Xie*, Junxiang Xu, Beichen Wen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19231" conf="ECCV 2026" project="https://lihaitian.com/MonoArt/" code="https://github.com/Quest4Science/MonoArt" gh-repo="Quest4Science/MonoArt" img="/highlights/research-monoart.webp" oimg="/highlights/research-monoart-ani.webp" tags="3D Object" >}}
+
+{{< research-card title="HSImul3R: Physics-in-the-Loop Reconstruction of Simulation-Ready Human–Scene Interactions" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2603.15612" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" conf="ECCV 2026" img="/highlights/research-hsimul3r.webp" oimg="/highlights/research-hsimul3r-ani.webp" tags="3D Human, Robotics" >}}
+
+{{< research-card title="InfiniteDance: Scalable 3D Dance Generation Towards in-the-wild Generalization" authors="Ronghui Li, Zhongyuan Hu, Siyao Li, Youliang Zhang, Haozhe Xie, Mingyuan Zhang, Jie Guo, Xiu Li, Ziwei Liu" pdf="https://arxiv.org/abs/2603.13375" project="https://infinitedance.github.io" code="https://github.com/MotrixLab/InfiniteDance" conf="ECCV 2026" img="/highlights/research-infdance.webp" oimg="/highlights/research-infdance-ani.webp" tags="3D Human" >}}
 
 {{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" gh-repo="hzxie/CityDreamer4D" journal="TPAMI 48(1): 312-328" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
 
@@ -118,7 +118,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Head of Singapore Office**<br>
-July 2026 - Present | [Dexmate Inc.](https://dexmate.ai) <br>
+July 2026 - Present | [Dexmate](https://dexmate.ai) <br>
 Working with [Dr. Tao Chen](https://taochenshh.github.io) and [Dr. Yuzhe Qin](https://yzqin.github.io).
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}

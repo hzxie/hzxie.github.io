@@ -10,14 +10,14 @@ sidebar: false
 comments: false
 ---
 
-{{< mapbox token="pk.eyJ1IjoiempoenhoeiIsImEiOiJja2J6eDRkYTEwdmwxMnNuNGo4bzJ2bGRtIn0.omT24EzG5Mi6lBAsUSgkaw" zoom="15" longitude="103.7842706" latitude="1.2979046" label="Dexmate Inc. · JTC LaunchPad@One-North" >}}
+{{< mapbox token="pk.eyJ1IjoiempoenhoeiIsImEiOiJja2J6eDRkYTEwdmwxMnNuNGo4bzJ2bGRtIn0.omT24EzG5Mi6lBAsUSgkaw" zoom="15" longitude="103.7842706" latitude="1.2979046" label="Dexmate · JTC LaunchPad@One-North" >}}
 
 {{% row class="contact-grid" %}}
 {{% column class="col-12 col-lg-4" %}}
 {{% widget title="Contact Info" %}}
 <div class="contact-location">
   <i class="fas fa-map-marker-alt"></i>
-  <span><strong>Dexmate Inc.</strong><br>JTC LaunchPad@One-North<br>Singapore 139954</span>
+  <span><strong>Dexmate Pte. Ltd.</strong><br>JTC LaunchPad@One-North<br>Singapore 139954</span>
 </div>
 {{% /widget %}}
 
