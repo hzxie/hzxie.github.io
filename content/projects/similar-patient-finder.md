@@ -60,10 +60,6 @@ The core of SPF is a composable algorithm pipeline. The user assembles a sequenc
 
 After the pipeline runs, t-SNE projects the (now lower-dimensional) data to 2D coordinates. The browser renders each patient as a dot on the scatter plot, colored by label, with cluster centers, nearest-neighbor edges, or the dendrogram overlaid depending on which algorithm was chosen.
 
-##### User & Project Management
-
-SPF includes a full user system: registration with email verification, login, password reset, and a project listing page. Each project is a folder under the user's upload directory containing the data files and a JSON config. The workbench also supports loading a **metaset** — a CSV of clinical attributes keyed by patient ID — so hovering over a dot on the scatter plot can surface per-patient clinical context.
-
 ##### Screenshots
 
 {{< gallery width="col-12" urls="/projects/Similar-Patient-Finder/SPF-01.webp,/projects/Similar-Patient-Finder/SPF-02.webp,/projects/Similar-Patient-Finder/SPF-03.webp" >}}

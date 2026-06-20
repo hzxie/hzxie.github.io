@@ -119,7 +119,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{% column class="col-sm-10 col-9" %}}
 **Head of Singapore Office**<br>
 July 2026 - Present | [Dexmate](https://dexmate.ai) <br>
-Working with [Dr. Tao Chen](https://taochenshh.github.io) and [Dr. Yuzhe Qin](https://yzqin.github.io).
+Leading Singapore R&D to develop general-purpose robotics models alongside [Dr. Yuzhe Qin](https://yzqin.github.io).
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}
 {{% /row %}}
@@ -128,7 +128,8 @@ Working with [Dr. Tao Chen](https://taochenshh.github.io) and [Dr. Yuzhe Qin](ht
 {{% column class="col-sm-10 col-9" %}}
 **Research Fellow**<br>
 Mar 2023 - June 2026 | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
-Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
+Supervised by [Prof. Ziwei Liu](https://liuziwei7.github.io/).
+Research on 3D generation and VLA models, represented by [CityDreamer](/projects/city-dreamer) and [DynamicVLA](/projects/dynamic-vla).
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
 {{% /row %}}
@@ -137,8 +138,8 @@ Working with [Prof. Ziwei Liu](https://liuziwei7.github.io/).
 {{% column class="col-sm-10 col-9" %}}
 **Senior Research Scientist**<br>
 Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
-Working with [Dr. Hong Shang](https://scholar.google.com/citations?user=qt4oEkAAAAAJ).
-Outstanding Contibutor (2022H1) & Excellent Individual (2022H2)
+Worked with [Dr. Hong Shang](https://people.ucas.ac.cn/~hongshang).
+Outstanding Contributor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
 {{% /row %}}

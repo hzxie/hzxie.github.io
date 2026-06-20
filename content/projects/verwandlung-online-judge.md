@@ -4,7 +4,7 @@ author: Haozhe Xie
 type: project
 date: 2015-04-30T18:45:00+00:00
 featureImg: "/projects/Verwandlung/Verwandlung-Thumbnail.webp"
-desc: "A cross-platform online judge system for competitive programming, with an asynchronous judging pipeline built on Spring MVC and ActiveMQ."
+desc: "Cross-platform online judge for competitive programming contests."
 readingTime: 3
 categories:
 - Application
@@ -16,7 +16,7 @@ tags:
 ---
 
 {{< badge-github repo="hzxie/voj" >}}
-{{< badge-link url="https://verwandlung.org" icon="fas fa-globe" label="Demo" value="verwandlung.org" >}}
+{{< badge-link url="https://verwandlung.org" icon="fas fa-globe" label="Live" value="verwandlung.org" >}}
 
 ##### Introduction
 
