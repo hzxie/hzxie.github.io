@@ -7,7 +7,7 @@ date: 2024-05-24T08:00:00+00:00
 sidebar: false
 featureImg: "/projects/GaussianCity/GaussianCity-Thumbnail.webp"
 desc: "Faster 3D city generation using Gaussian Splatting."
-readingTime: 30
+readingTime: 10
 categories:
 - Research
 tags:
@@ -27,7 +27,7 @@ S-Lab, Nanyang Technological University
 
 {{< badge-counter name="hzxie/GaussianCity" >}}
 {{< badge-arxiv id="2406.06526" >}}
-{{< badge-huggingface href="https://huggingface.co/spaces/hzxie/gaussian-city" label="Hugging Face" >}}
+{{< badge-huggingface url="https://huggingface.co/spaces/hzxie/gaussian-city" label="Hugging Face" >}}
 {{< badge-github repo="hzxie/GaussianCity" >}}
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -56,7 +56,7 @@ S-Lab, Nanyang Technological University
 - [Paper](https://arxiv.org/pdf/2406.06526)
 - [Poster](https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202025/33407.webp)
 - [Source Code](https://github.com/hzxie/GaussianCity)
-- [Hugging Face](https://huggingface.co/spaces/hzxie/gaussian-city/)
+- [Hugging Face](https://huggingface.co/spaces/hzxie/gaussian-city/) (Top 1 Space in [Week 11, 2025](https://huggingface.co/spaces?date=2025-W11))
 
 **Citation**
 
@@ -74,10 +74,6 @@ S-Lab, Nanyang Technological University
 
 {{% /column %}}
 {{% /row %}}
-
-##### Gallery
-
-{{< gallery width="col-md-6 col-lg-4" urls="/projects/GaussianCity/GC-Example-0.webp,/projects/GaussianCity/GC-Example-1.webp,/projects/GaussianCity/GC-Example-2.webp,/projects/GaussianCity/GC-Example-3.webp,/projects/GaussianCity/GC-Example-4.webp,/projects/GaussianCity/GC-Example-5.webp" >}}
 
 ##### Spotlight Video
 

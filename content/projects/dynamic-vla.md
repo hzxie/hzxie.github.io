@@ -22,10 +22,11 @@ tags:
 
 S-Lab, Nanyang Technological University
 
+<!-- {{< badge-link url="https://x.com/liuziwei7/status/2062412801403199700" icon="fas fa-award" label="CVPRW'26" value="Best Paper" gradient="135deg, #f5a623, #f76b1c" >}} -->
 {{< badge-counter name="hzxie/DynamicVLA" >}}
 {{< badge-arxiv id="2601.22153" >}}
 {{< badge-github repo="hzxie/DynamicVLA" >}}
-{{< badge-huggingface href="https://huggingface.co/datasets/hzxie/DOM" label="DOM Dataset" >}}
+{{< badge-huggingface url="https://huggingface.co/datasets/hzxie/DOM" label="DOM Dataset" >}}
 
 <br>
 

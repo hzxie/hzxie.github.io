@@ -27,7 +27,7 @@ S-Lab, Nanyang Technological University
 
 {{< badge-counter name="hzxie/CityDreamer" >}}
 {{< badge-arxiv id="2309.00610" >}}
-{{< badge-huggingface href="https://huggingface.co/spaces/hzxie/city-dreamer" label="Hugging Face" >}}
+{{< badge-huggingface url="https://huggingface.co/spaces/hzxie/city-dreamer" label="Hugging Face" >}}
 {{< badge-github repo="hzxie/City-Dreamer" >}}
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}

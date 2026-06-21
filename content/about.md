@@ -8,7 +8,8 @@ head: false
 sidebar: true
 comments: false
 hero:
-  kicker: "Head of Singapore Office · Dexmate"
+  # kicker: "Head of Singapore Office · Dexmate"
+  kicker: "Research Fellow · MMLab@NTU"
   name: "Haozhe Xie"
   nameNative: "谢浩哲"
   portrait:
@@ -43,15 +44,16 @@ hero:
 
 ##### Biography
 
-I am currently the Head of Singapore Office at [Dexmate](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+<!-- I am currently the Head of Singapore Office at [Dexmate](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023). -->
+I am currently working as a research fellow at [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University, working with [Prof. Ziwei Liu](https://liuziwei7.github.io/). Previously, I was a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) from 2021 to 2023.
 
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
 During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 
-<div class="about-opportunity">
+<!-- <div class="about-opportunity">
   <i class="fas fa-users"></i>
   <span><strong>We are actively building our Singapore team</strong> and are looking for researchers and engineers with strong backgrounds in robotics and 3D vision. Please feel free to reach out if you are interested.</span>
-</div>
+</div> -->
 
 ##### Featured Publications
 
@@ -59,7 +61,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-year "2026" >}}
 
-{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" gh-repo="hzxie/DynamicVLA" journal="arXiv 2601.22153" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
+{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" journal="arXiv 2601.22153" gh-repo="hzxie/DynamicVLA" badge="🏆 CVPRW'26 Best Paper" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
 
 {{< research-card title="Bridging Semantic and Kinematic Conditions with Diffusion-based Discrete Motion Tokenizer" authors="Chenyang Gu*, Mingyuan Zhang*, Haozhe Xie*, Zhongang Cai, Lei Yang, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19227" project="https://rheallyc.github.io/projects/motok" code="https://github.com/rheallyc/MoTok" journal="arXiv 2603.19227" img="/highlights/research-motok.webp" oimg="/highlights/research-motok-ani.webp" tags="3D Human" >}}
 
@@ -115,21 +117,21 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 ##### Research Experience
 
-{{% row class="about-experience" %}}
+<!-- {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Head of Singapore Office**<br>
 July 2026 - Present | [Dexmate](https://dexmate.ai) <br>
-Leading Singapore R&D to develop general-purpose robotics models alongside [Dr. Yuzhe Qin](https://yzqin.github.io).
+Leading Singapore R&D to develop general-purpose robotics models
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}
-{{% /row %}}
+{{% /row %}} -->
 
 {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Research Fellow**<br>
-Mar 2023 - June 2026 | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
+Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
 Supervised by [Prof. Ziwei Liu](https://liuziwei7.github.io/).
-Research on 3D generation and VLA models, represented by [CityDreamer](/projects/city-dreamer) and [DynamicVLA](/projects/dynamic-vla).
+Research on 3D generation and VLA models, represented by [CityDreamer](/project/city-dreamer) and [DynamicVLA](/project/dynamic-vla).
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
 {{% /row %}}

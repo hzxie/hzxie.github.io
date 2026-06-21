@@ -14,7 +14,7 @@ tags:
 
 ##### Introduction
 
-**Carbon Footprint Calculator** (碳足迹计算器) is a desktop application I built in March 2010 using Visual Basic 6.0 — my very first software project. The goal was to help people understand the environmental cost of everyday activities and encourage concrete steps to reduce CO₂ emissions.
+**Carbon Footprint Calculator** (碳足迹计算器) is a desktop application I built in March 2010 using Visual Basic 6.0 — an early project I built in middle school. The goal was to help people understand the environmental cost of everyday activities and encourage concrete steps to reduce CO₂ emissions.
 
 In 2010, the application won the **second prize** in the Visual Basic Programming Contest in Hangzhou (杭州市VB程序设计大赛).
 
