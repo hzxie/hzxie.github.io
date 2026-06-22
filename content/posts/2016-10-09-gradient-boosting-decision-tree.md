@@ -14,7 +14,7 @@ tags:
   - Decision Tree
 ---
 
-In the previous article, we've talked about [AdaBoost]({{<ref 2016-09-15-adaboost.md>}}) which combines output of weak learners into a weighted sum that represents the final output of the boosted classifier. If you know little about AdaBoost or additive model, we highly recommend you read the article first.
+In the previous article, we've talked about [AdaBoost](2016-09-15-adaboost.md) which combines output of weak learners into a weighted sum that represents the final output of the boosted classifier. If you know little about AdaBoost or additive model, we highly recommend you read the article first.
 
 Gradient boosting is a machine learning technique for regression and classification problems, which produces a prediction model in the form of an ensemble of weak prediction models, typically decision trees. It builds the model in a stage-wise fashion like other boosting methods do, and it generalizes them by allowing optimization of an arbitrary differentiable loss function.
 

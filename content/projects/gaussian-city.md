@@ -27,7 +27,7 @@ S-Lab, Nanyang Technological University
 
 {{< badge-counter name="hzxie/GaussianCity" >}}
 {{< badge-arxiv id="2406.06526" >}}
-{{< badge-huggingface url="https://huggingface.co/spaces/hzxie/gaussian-city" label="Hugging Face" >}}
+{{< badge-huggingface url="https://huggingface.co/spaces/hzxie/gaussian-city" label="Hugging Face Featured Space" >}}
 {{< badge-github repo="hzxie/GaussianCity" >}}
 {{% /column %}}
 {{% column class="col-lg-2 col-md-3 col-4" %}}
@@ -95,8 +95,8 @@ S-Lab, Nanyang Technological University
 
 ##### Related Works
 
-- [CityDreamer: Compositional Generative Model of Unbounded 3D Cities]({{<ref city-dreamer.md>}})
-- [CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities]({{<ref city-dreamer-4d.md>}})
+- [CityDreamer: Compositional Generative Model of Unbounded 3D Cities](city-dreamer.md)
+- [CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities](city-dreamer-4d.md)
 
 ##### Acknowledgments
 

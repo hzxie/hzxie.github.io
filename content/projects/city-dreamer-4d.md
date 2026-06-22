@@ -108,8 +108,8 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 ##### Related Works
 
-- [CityDreamer: Compositional Generative Model of Unbounded 3D Cities]({{<ref city-dreamer.md>}})
-- [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation]({{<ref gaussian-city.md>}})
+- [CityDreamer: Compositional Generative Model of Unbounded 3D Cities](city-dreamer.md)
+- [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation](gaussian-city.md)
 
 ##### Acknowledgments
 

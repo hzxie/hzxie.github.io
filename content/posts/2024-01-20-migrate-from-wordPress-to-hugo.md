@@ -19,7 +19,7 @@ I recently switched from WordPress to Hugo. This post outlines the reasons behin
 
 I began using WordPress in 2009 when static site generators were not prevalent, and WordPress was the go-to CMS for nearly everyone.
 However, since my blog had infrequent updates but high readership, I started reconsidering the use of WordPress. 
-[Five years ago]({{<ref 2019-06-01-accelerate-wordpress-with-cdn-and-cache-servers.md>}}), I decided to convert the WordPress site into static HTML and uploaded it to a CDN to accelerate access speed for users in mainland China.
+[Five years ago](2019-06-01-accelerate-wordpress-with-cdn-and-cache-servers.md), I decided to convert the WordPress site into static HTML and uploaded it to a CDN to accelerate access speed for users in mainland China.
 
 The database-driven CMS, with WordPress being the most well-known, does not offer any features that cannot be achieved with static HTMLs but with a slower loading speed.
 Moreover, functionalities such as comments and search can now be replaced by existing solutions, such as the widely-used Disqus.

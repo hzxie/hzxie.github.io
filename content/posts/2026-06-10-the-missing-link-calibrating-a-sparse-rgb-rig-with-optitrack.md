@@ -42,7 +42,7 @@ The OptiTrack system also comes with twelve **Prime x22** infrared cameras that 
 
 At each corner of the board, a **retroreflective OptiTrack marker** is attached. This makes the board visible to both systems at once: ArUco for the RGB cameras, and the four corner markers forming a rigid body for OptiTrack. One physical object, two independent observations. That's the core of the whole approach.
 
-![Calibration board](/2026/06/ArUco-Board.webp "(Left) ArUco Board (Right) AprilTag Detection")
+![Calibration board](/2026/06/ArUco-Board.webp "(Left) ArUco Board (Right) ArUco Detection")
 
 ### Synchronized Capture
 
@@ -102,7 +102,7 @@ while not motive.is_stream_dead():     # auto-stop when Motive stops
 
 **Don't trust the timestamps.** Each ZED frame comes with a hardware timestamp, and the natural plan is to match frames across systems by comparing those timestamps with the OptiTrack ones. This turned out to be wrong: the recorded ZED timestamps lag the true exposure moment by **about 0.29 seconds (roughly 18 OptiTrack frames)**, and the lag drifts slowly over a session. The timestamps are perfectly good for ordering ZED frames relative to each other, but as absolute times on the Motive clock they are off by far more than the calibration can tolerate. Matching on raw CSV timestamps alone would have silently shifted every board observation by 18 frames.
 
-The fix is to measure the offset optically instead of assuming it. A clock QR code, rendered on the Motive PC's own monitor with nanosecond text resolution, is visible in some of the ZED views. Decoding it from the recorded frames gives the true Motive-clock time at which each ZED frame was actually exposed. The monitor and the mocap system share the same machine, so there is no second clock in the loop. Since the offset is one constant plus a slow drift, a sparse sample (every 100th frame) is enough to fit it:
+The fix is to measure the offset optically instead of assuming it. A clock QR code, rendered on the Motive PC's own monitor with nanosecond text resolution, is visible in some of the ZED views. Decoding it from the recorded frames gives the true Motive-clock time at which each ZED frame was actually exposed. The monitor and the mocap system share the same machine, so there is no second clock in the loop. The eight ZED cameras are hardware-synchronized to one clock, so this single offset model covers all of them, even the ones that never see the monitor; OptiTrack itself can't see the QR screen at all, which is why the coarse start/stop alignment goes through NatNet instead. Since the offset is one constant plus a slow drift, a sparse sample (every 100th frame) is enough to fit it:
 
 ```python
 # 1. Decode the wall-clock QR (rendered on the Motive PC) from fixed
@@ -155,11 +155,11 @@ The pipeline uses each source to fix the other's weakness: the IR-based ArUco po
 
 #### Step 1 — Board Poses from the Infrared Cameras
 
-Every infrared image goes through ArUco detection, and for each frame the board pose is fitted jointly across all IR cameras that see it: detected corners are undistorted, every corner observed by at least two cameras is triangulated, a Procrustes fit against the known board geometry gives an initial pose, and a joint Levenberg–Marquardt refinement minimizes reprojection error across all observing cameras, dropping cameras whose residuals stay large.
+The IR camera poses come straight from the `.mcal` file, with one correction: Motive exports each camera's orientation in an OpenGL-style convention (+Y up, −Z forward), so each rotation is right-multiplied by a `diag(1, -1, -1)` flip — negating the Y and Z axes — before the extrinsics make sense to OpenCV. With that fixed, every infrared image goes through ArUco detection, and for each frame the board pose is fitted jointly across all IR cameras that see it: detected corners are undistorted, every corner observed by at least two cameras is triangulated[^2], a Procrustes fit[^3] against the known board geometry gives an initial pose, and a joint Levenberg–Marquardt refinement minimizes reprojection error across all observing cameras, dropping cameras whose residuals stay large.
 
-Initializing by triangulation rather than per-camera PnP is deliberate: a planar target seen from overhead cameras is exactly the geometry where PnP's two-fold planar ambiguity bites, and triangulation sidesteps it entirely.
+Initializing by triangulation rather than per-camera PnP is deliberate: a planar target seen from overhead cameras is exactly the geometry where PnP's two-fold planar ambiguity[^4] bites, and triangulation sidesteps it entirely.
 
-Each fitted pose is then **verified against the tracked markers**: every marker must lie close to one of the board's physical corners. Poses that disagree are rejected. This is what the four markers are really for. The surviving ~3,900 poses still carry the `.mcal` noise (the IR reprojection residual is around 7–8 px), which is fine: they are never used individually, only in aggregate, in the next step.
+Each fitted pose is then **verified against the tracked markers**: every marker must lie within 150 mm of one of the board's physical corners. Poses that disagree are rejected. This is what the four markers are really for. The surviving ~3,900 poses still carry the `.mcal` noise (the IR reprojection residual is around 7–8 px), which is fine: they are never used individually, only in aggregate, in the next step.
 
 
 #### Step 2 — Where Are the Markers, Exactly?
@@ -173,8 +173,8 @@ Once the marker offsets are known, the markers alone are enough: a simple Procru
 
 This step came out of data analysis rather than design, and it improved the results more than anything else. Binning the reprojection residuals against everything measurable exposed two clean structures:
 
-1. **Board motion.** Residuals grow with board speed, and much more steeply for some cameras than others. With the board stationary, *every* camera was accurate. So the calibration only uses frames where the board was effectively at rest. There are plenty: the board was set down at many spots around the room, and every camera sees it static at several distinct placements.
-2. **Field-of-view edges.** Detections far from the image center carry much larger errors, a mix of distortion-model limits and oblique viewing angles degrading corner localization. Tags beyond a radius from the principal point are dropped, which discards only a few percent of the detections but removes a heavy error tail.
+1. **Board motion.** Residuals grow with board speed, and much more steeply for some cameras than others. With the board stationary, *every* camera was accurate. So the calibration only uses frames where the board was effectively at rest (under 50 mm/s). There are plenty: the board was set down at many spots around the room, and every camera sees it static at several distinct placements.
+2. **Field-of-view edges.** Detections far from the image center carry much larger errors, a mix of distortion-model limits and oblique viewing angles degrading corner localization. Tags beyond a fixed radius from the principal point (700 px here) are dropped, which discards only a few percent of the detections but removes a heavy error tail.
 
 The general lesson: frames where the systems disagree don't have to be explained; they have to be excluded. The calibration needs accurate frames, not all frames.
 
@@ -190,7 +190,7 @@ Before any of this, 20% of frames are split off as a holdout set that the optimi
 
 Up to here, each frame's board pose comes from the four markers alone. The final stage re-estimates every frame's board pose from everything that observed that instant (the infrared cameras, the markers, and all eight ZED cameras), alternating with per-camera pose refits.
 
-One detail matters a lot: the marker term must stay dominant in this optimization. The Motive marker world is the ground truth that downstream users live in. With a weak anchor, the consensus drifts toward whatever the best-covered cameras prefer: training residuals improve while the cameras with the fewest observations get *worse* against the marker world. The marker offsets are also re-estimated each round, since the initial values inherited a small systematic bias from the `.mcal` calibration.
+One detail matters a lot: the marker term must stay dominant in this optimization (here it carries about 20× the weight of the infrared term). The Motive marker world is the ground truth that downstream users live in. With a weak anchor, the consensus drifts toward whatever the best-covered cameras prefer: training residuals improve while the cameras with the fewest observations get *worse* against the marker world. The marker offsets are also re-estimated each round, since the initial values inherited a small systematic bias from the `.mcal` calibration.
 
 The holdout stays clean throughout: a holdout frame's pose is never refined with its own ZED detections, and the final evaluation is always against poses derived purely from the tracked markers, the same world any consumer of this calibration will use.
 
@@ -199,18 +199,18 @@ The holdout stays clean throughout: a holdout frame's pose is never refined with
 
 Final reprojection errors, with the holdout set evaluated against board poses derived purely from the tracked markers:
 
-| Camera | Train median | Test median | Frames |
-|--------|--------------|-------------|--------|
-| zed0   | 1.56 px      | 2.25 px     | 180    |
-| zed1   | 2.87 px      | 3.39 px     | 627    |
-| zed2   | 1.58 px      | 1.77 px     | 687    |
-| zed3   | 2.75 px      | 3.11 px     | 1,010  |
-| zed4   | 1.27 px      | 1.36 px     | 188    |
-| zed5   | 2.07 px      | 3.08 px     | 1,428  |
-| zed6   | 3.38 px      | 4.19 px     | 1,293  |
-| zed7   | 3.00 px      | 4.88 px     | 444    |
+| Camera | Train median | Test median | Train frames |
+|--------|--------------|-------------|--------------|
+| zed0   | 1.45 px      | 2.10 px     | 180    |
+| zed1   | 2.29 px      | 2.72 px     | 627    |
+| zed2   | 1.74 px      | 1.85 px     | 687    |
+| zed3   | 1.98 px      | 2.96 px     | 1,009  |
+| zed4   | 1.16 px      | 1.15 px     | 188    |
+| zed5   | 1.81 px      | 2.91 px     | 1,428  |
+| zed6   | 2.07 px      | 3.24 px     | 1,100  |
+| zed7   | 2.97 px      | 4.27 px     | 440    |
 
-All eight cameras come in below 5 px on holdout, averaging around 3 px. At the typical 2.5–3 m board distance that corresponds to roughly a centimeter of 3D error. The test numbers run slightly above train, which is expected since the joint refinement adapts the training-frame poses; the holdout column is the one to trust.
+All eight cameras come in below 5 px on holdout, averaging under 3 px. At the typical 2.5–3 m board distance that corresponds to roughly a centimeter of 3D error. The test numbers run slightly above train, which is expected since the joint refinement adapts the training-frame poses; the holdout column is the one to trust.
 
 ![Visualization of Cameras](/2026/06/Camera-Poses.webp "Visualization of the ZED and OptiTrack Cameras")
 
@@ -244,4 +244,10 @@ The approach here sidesteps the co-visibility problem by using the OptiTrack inf
 The final output is a pose for each of the 8 ZED cameras in the OptiTrack world frame, which makes it possible to project any tracked 3D position onto the right pixel in any camera.
 
 
-[^1]: S. Garrido-Jurado, R. Muñoz-Salinas, F. J. Madrid-Cano, and R. Medina-Carnicer, "Automatic generation and detection of highly reliable fiducial markers under occlusion", *Pattern Recognition*, vol. 47, no. 6, pp. 2280–2292, 2014.
+[^1]: S. Garrido-Jurado, R. Muñoz-Salinas, F. J. Madrid-Cuevas, and M. J. Marín-Jiménez, "Automatic generation and detection of highly reliable fiducial markers under occlusion", *Pattern Recognition*, vol. 47, no. 6, pp. 2280–2292, 2014.
+
+[^2]: R. Hartley and A. Zisserman, *Multiple View Geometry in Computer Vision*, 2nd ed. Cambridge University Press, 2004.
+
+[^3]: S. Umeyama, "Least-squares estimation of transformation parameters between two point patterns", *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 13, no. 4, pp. 376–380, 1991.
+
+[^4]: G. Schweighofer and A. Pinz, "Robust pose estimation from a planar target", *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 28, no. 12, pp. 2024–2030, 2006.
