@@ -1,6 +1,6 @@
 ---
 title: Migrating from WordPress to Hugo
-slug: migrate-from-wordPress-to-hugo
+slug: migrate-from-wordpress-to-hugo
 author: Haozhe Xie
 type: post
 date: 2024-01-20T07:45:45+08:00
@@ -31,20 +31,20 @@ Many articles compare these three generators.
 Upon a brief review of these articles, I discovered that both Hexo and Hugo are suitable options, whereas Jekyll tends to slow down as website content grows.
 Personally, I opted for Hugo due to my preference for the Go language; my intuition suggested it would be faster than Hexo, which is based on JavaScript.
 
-### New Hugo Theme: Cirtus Glow
+### New Hugo Theme: Citrus Glow
 
 While using WordPress, I developed my own theme called Logger, which is available on [GitHub](https://github.com/hzxie/Logger). Upon transitioning to Hugo, **I rewrote this theme in Hugo and open-sourced it on [GitLab](https://gitlab.com/hzxie/citrus-glow)**.
 
 The new Hugo theme, namely Citrus Glow, appears nearly identical to the old one, but it now incorporates the latest Bootstrap 5. 
 Logger, written a decade ago, utilized Bootstrap 2 for compatibility with IE 7 (perhaps younger individuals might not be familiar with IE 7 😂).
 Bootstrap 5 (originating from Bootstrap 3) offers significantly improved experiences for mobile devices. 
-Additionally, Citrus Glow, I incorporated a design with a large number of rounded corners to align with the current mainstream aesthetic.
+Additionally, in Citrus Glow, I incorporated a design with a large number of rounded corners to align with the current mainstream aesthetic.
 
 In this post, I won't provide a detailed tutorial on creating a theme in Hugo. 
 I've compiled a list of articles I referred to while learning to write this theme.
 
-- [Hugo Offical Doc](https://gohugo.io/templates/): Directs to comprehensive documentation for Hugo. You can consult it just like flipping through a dictionary.
-- [Quick Start](https://retrolog.io/blog/creating-a-hugo-theme-from-scratch/): Offer a straightforward and quick tutorial for initiating the creation of a Hugo theme.
+- [Hugo Official Doc](https://gohugo.io/templates/): Directs to comprehensive documentation for Hugo. You can consult it just like flipping through a dictionary.
+- [Quick Start](https://retrolog.io/blog/creating-a-hugo-theme-from-scratch/): Offers a straightforward and quick tutorial for initiating the creation of a Hugo theme.
 - [Minify Static Files](https://discourse.gohugo.io/t/how-to-minify-css-from-static-on-build-time-also-merging-css-files-together/26419/3): The discussion on how to merge and minify static files (CSS and JS) for a faster loading speed. 
 - [Shortcode](https://gohugo.io/content-management/shortcodes/): The official guide for incorporating pre-defined content with shortcodes to enhance the content presented in Markdown pages.
 - [Sidebar](https://github.com/tomowang/hugo-theme-tailwind/blob/main/layouts/partials/block/sidebar_section.html): The GitHub source code shows how to display taxonomies (categories and tags) on the sidebar.
@@ -56,7 +56,7 @@ I've compiled a list of articles I referred to while learning to write this them
 
 #### Export WordPress Posts to Markdown
 
-The [Hugo official migration tutorial](https://gohugo.io/tools/migrations/) for Hugo recommends using "wordpress-to-hugo-exporter" to export posts from WordPress. 
+The [Hugo official migration tutorial](https://gohugo.io/tools/migrations/) recommends using "wordpress-to-hugo-exporter" to export posts from WordPress. 
 It's important to note that this plugin is not officially provided by Hugo.
 
 The command-line interface (CLI) version of the plugin effectively exports WordPress posts as Markdown, but it retains a considerable amount of HTML within the exported Markdown. 
@@ -65,93 +65,16 @@ To address this issue, I developed a Python script that employs regular expressi
 To be honest, the script is effective in about 95% of cases. 
 However, after running it, a quick review of the Markdown documents is still necessary, especially for LaTeX equations, to ensure that all areas are correctly processed.
 
-```python
-import logging
-import re
-import sys
+{{< gist user="hzxie" id="d2ebdbb5938f3d33ed13f2fc21f7bed9" file="wordpress_to_hugo_cleanup.py" >}}
+import re, sys
 
 with open(sys.argv[1]) as fp:
     markdown = fp.read()
 
-markdown = markdown.replace(
-    "https://static.infinitescript.com/wordpress/wp-content/uploads", ""
-)
-markdown = markdown.replace(
-    "https://infinitescript.com/wordpress/wp-content/uploads", ""
-)
-markdown = markdown.replace(" {}", "")
-markdown = markdown.replace("&nbsp;", " ")
-markdown = markdown.replace("&lt;", "<")
-
-# url -> slug
-attr_url = re.search(r"url: \/[0-9]{4}\/[0-9]{2}\/[A-Za-z0-9\-]+", markdown).group()
-assert attr_url is not None
-attr_slug = attr_url[attr_url.rfind("/") + 1 :]
-markdown = markdown.replace("%s/" % attr_url, "slug: %s" % attr_slug)
-
-# Tailing comments after heading
-markdown = re.sub(" \{[#A-Za-z0-9\-]*\.wp-block-heading\}", "", markdown)
-
-# <a>
-hyperlinks = re.findall(
-    r"<a [A-Za-z0-9= :#&_\"\/\.\-\?]+>[A-Za-z0-9@:_ \-\.\(\)\+]+</a>", markdown
-)
-for hl in hyperlinks:
-    href = re.search(r"href=\"[A-Za-z0-9= :#&_\/\.\-\?]+\"", hl).group()
-    text = re.search(r">[A-Za-z0-9@:_ \-\.\(\)\+]+</a>", hl).group()
-    markdown = markdown.replace(hl, "[%s](%s)" % (text[1:-4], href[6:-1]))
-
-# <figure>
-figures = re.findall(r"<figure [A-Za-z0-9= :#&_\"\/\.\-\?]+>", markdown)
-markdown = markdown.replace("</figure>", "")
-for f in figures:
-    markdown = markdown.replace(f, "")
-
-# Partial converted image
-md_images = re.findall(r"\[<img [A-Za-z0-9= ,:#&_\(\)\"\/\.\-\?]+>\]", markdown)
-for mi in md_images:
-    img_src = re.search(r"src=\"[A-Za-z0-9_\/\-\.]+\"", mi).group()
-    img_alt = img_src[img_src.rfind("/") + 1 : img_src.rfind(".")]
-    markdown = markdown.replace(mi, "![%s]" % img_alt)
-
-# <img>
-images = re.findall(r"<img [A-Za-z0-9= ,:#&_\(\)\"\/\.\-\?]+>", markdown)
-for i in images:
-    img_src = re.search(r"src=\"[A-Za-z0-9\/\-\.]+\"", i).group()
-    img_alt = img_src[img_src.rfind("/") + 1 : img_src.rfind(".")]
-    markdown = markdown.replace(i, "![%s](%s)" % (img_alt, img_src[5:-1]))
-
-# <pre>
-codes = re.findall(r"<pre [A-Za-z0-9:;= \"\-]+>", markdown)
-markdown = markdown.replace("</pre>", "\n```")
-for c in codes:
-    language = re.search(r"language=\"[A-Za-z]+\"", c)
-    if language is None:
-        language = "plain"
-        logging.warning("Unknown language: %s" % c)
-    else:
-        language = language.group()[10:-1]
-        language = "plain" if language in ["generic", "raw"] else language
-
-    markdown = markdown.replace(c, "```%s\n" % language)
-
-# LaTeX
-markdown = markdown.replace("\displaystyle", "")
-latex = re.findall(
-    r"<span class='MathJax_Preview'>[A-Za-z0-9&!_^=,;<> \[\]\|\\\(\)\{\}\+\-\*\/\.]+</span>",
-    markdown,
-)
-if latex:
-    for l in latex:
-        equation = l[32:-9]
-        markdown = markdown.replace(l, "$%s$" % equation.strip())
-    # markdown = markdown.replace("\n$", "\n$$").replace("$\n", "$$\n")
-
-# Dump
-with open(sys.argv[1], "w") as fp:
-    fp.write(markdown)
-
-```
+# strip leftover HTML, then rewrite <a>, <img>, <pre>,
+# <figure>, and LaTeX into clean Markdown
+...
+{{< /gist >}}
 
 #### Keep URLs Unchanged
 
@@ -185,7 +108,7 @@ server {
 
 Upon transitioning to Hugo, the loading time, as indicated by [Service Status](https://status.infinitescript.com), exhibited a notable decrease from 300 ms to 100 ms.
 
-![Infnite Script Service Status][1]
+![Infinite Script Service Status][1]
 
 For international access, the deployment is on GitHub Pages. In the case of China, it is deployed on UpYun.
 The deployment on GitHub and UpYun can be handled automatically with GitHub Actions after new push.
@@ -285,5 +208,11 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v3
 ```
+
+### Final Thoughts
+
+Migrating around 100 posts from a WordPress site I had run since 2009 took a weekend of scripting and a few more evenings of proofreading the converted Markdown. In hindsight, the effort paid off: the site now loads about three times faster, costs nothing to host on GitHub Pages and UpYun, and no longer needs database backups, plugin updates, or security patches. Writing in plain Markdown and letting Git track every revision also turns out to be far more pleasant than the WordPress editor ever was.
+
+So if you run a blog that is read often but updated rarely, Hugo is well worth a try. The migration is a one-time cost, while the speed and simplicity it brings are something you benefit from every single day afterwards.
 
  [1]: /2024/01/Infinite-Script-Service-Status.webp

@@ -12,24 +12,30 @@ tags:
   - PHP
   - Zend Framework
 ---
- 
+
 I've been getting into trouble for several hours with redirecting to the 404 page in Zend Framework 2.
 
-The question in StackOverflow: <a rel="noopener" href="http://stackoverflow.com/questions/21622849/use-the-same-error-handler-in-different-modules-in-zend-framework-2" target="_blank">http://stackoverflow.com/questions/21622849/use-the-same-error-handler-in-different-modules-in-zend-framework-2</a>
+> **Note:** Zend Framework 2 has been deprecated. Zend Framework was migrated to the [Laminas Project](https://getlaminas.org/) in 2020, where development continues today. The `notFoundAction()` technique below still applies in laminas-mvc.
 
-Before that, I'm using the following code:
+I asked about this on [Stack Overflow](https://stackoverflow.com/questions/21622849/use-the-same-error-handler-in-different-modules-in-zend-framework-2).
+
+### What Didn't Work
+
+Before that, I was using the following code:
 
 ```php
 $this->getResponse()->setStatusCode(404);
 return;
 ```
 
-It works fine.
+This sets the HTTP status code to 404, which looks fine at first. But it only changes the response header; it doesn't dispatch the error controller, so once I built a custom 404 page I found that it never rendered.
 
-However, after I create the 404 error page. I found it won't redirect you to the error page with the code above.
+### The Solution
 
-If you want to redirect to the 404 error page, you should use the following code:
+To actually render the 404 error page, return `notFoundAction()` instead:
 
 ```php
 return $this->notFoundAction();
 ```
+
+`notFoundAction()` is provided by `AbstractActionController`. It sets the 404 status and hands off to the configured error template, so your custom page is displayed.

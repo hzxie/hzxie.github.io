@@ -13,7 +13,7 @@ tags:
   - OptiTrack
 ---
 
-It has been a long time since I last wrote a blog post. Honestly, I almost stopped. In the age of LLMs, writing about technical topics feels pointless — whatever you want to know, an AI will explain it more clearly and faster than any blog. So why bother?
+It has been a long time since I last wrote a blog post. Honestly, I almost stopped. In the age of LLMs, writing about technical topics feels pointless. Whatever you want to know, an AI will explain it more clearly and faster than any blog. So why bother?
 
 What changed my mind was running into a problem where AI could tell me the theory perfectly well but couldn't tell me what actually went wrong when I tried it. That gap only gets filled by doing it: wiring two physical sensor systems together, watching them disagree, and working out why. That kind of experience doesn't live in training data yet. **Physical AI** is full of it.
 
@@ -153,23 +153,23 @@ The pipeline uses each source to fix the other's weakness: the IR-based ArUco po
 
 ![Calibration Pipeline](/2026/06/Calib-Pipeline.webp "Overview of the Calibration Pipeline")
 
-#### Step 1 — Board Poses from the Infrared Cameras
+#### Step 1: Board Poses from the Infrared Cameras
 
-The IR camera poses come straight from the `.mcal` file, with one correction: Motive exports each camera's orientation in an OpenGL-style convention (+Y up, −Z forward), so each rotation is right-multiplied by a `diag(1, -1, -1)` flip — negating the Y and Z axes — before the extrinsics make sense to OpenCV. With that fixed, every infrared image goes through ArUco detection, and for each frame the board pose is fitted jointly across all IR cameras that see it: detected corners are undistorted, every corner observed by at least two cameras is triangulated[^2], a Procrustes fit[^3] against the known board geometry gives an initial pose, and a joint Levenberg–Marquardt refinement minimizes reprojection error across all observing cameras, dropping cameras whose residuals stay large.
+The IR camera poses come straight from the `.mcal` file, with one correction: Motive exports each camera's orientation in an OpenGL-style convention (+Y up, −Z forward), so each rotation is right-multiplied by a `diag(1, -1, -1)` flip, negating the Y and Z axes, before the extrinsics make sense to OpenCV. With that fixed, every infrared image goes through ArUco detection, and for each frame the board pose is fitted jointly across all IR cameras that see it: detected corners are undistorted, every corner observed by at least two cameras is triangulated[^2], a Procrustes fit[^3] against the known board geometry gives an initial pose, and a joint Levenberg–Marquardt refinement minimizes reprojection error across all observing cameras, dropping cameras whose residuals stay large.
 
 Initializing by triangulation rather than per-camera PnP is deliberate: a planar target seen from overhead cameras is exactly the geometry where PnP's two-fold planar ambiguity[^4] bites, and triangulation sidesteps it entirely.
 
 Each fitted pose is then **verified against the tracked markers**: every marker must lie within 150 mm of one of the board's physical corners. Poses that disagree are rejected. This is what the four markers are really for. The surviving ~3,900 poses still carry the `.mcal` noise (the IR reprojection residual is around 7–8 px), which is fine: they are never used individually, only in aggregate, in the next step.
 
 
-#### Step 2 — Where Are the Markers, Exactly?
+#### Step 2: Where Are the Markers, Exactly?
 
 For each verified frame, the tracked marker positions are transformed into the board frame. Per frame they scatter by a couple of centimeters (the `.mcal` noise again), but the scatter is largely random, so the **median over ~3,900 poses pins each marker down to millimeter level**. The recovered positions pass the physical sanity check: four points at the four board corners, sitting about 2.5 cm above the surface, which matches the ball-tipped pins they're mounted on.
 
 Once the marker offsets are known, the markers alone are enough: a simple Procrustes fit of the four calibrated offsets to the four tracked positions yields the board pose for **every** frame, at the full OptiTrack frame rate, with sub-millimeter internal consistency, including frames where no infrared image was saved. The board pose is no longer limited by the `.mcal` quality at all.
 
 
-#### Step 3 — Keeping Only the Frames You Can Trust
+#### Step 3: Keeping Only the Frames You Can Trust
 
 This step came out of data analysis rather than design, and it improved the results more than anything else. Binning the reprojection residuals against everything measurable exposed two clean structures:
 
@@ -179,14 +179,14 @@ This step came out of data analysis rather than design, and it improved the resu
 The general lesson: frames where the systems disagree don't have to be explained; they have to be excluded. The calibration needs accurate frames, not all frames.
 
 
-#### Step 4 — Fitting Each Camera
+#### Step 4: Fitting Each Camera
 
 With a precise board pose per frame and a cleaned frame set, each ZED camera is fitted independently. Per-frame PnP gives candidate camera poses through the chain formula above; the median position cluster of those candidates provides a robust initialization, and a single robust least-squares solve (soft-L1 loss) over all board corners in all of the camera's frames optimizes the 6-DOF pose. Frames whose residual stays far above the camera's median are trimmed once, and the solve is repeated.
 
 Before any of this, 20% of frames are split off as a holdout set that the optimization never touches.
 
 
-#### Step 5 — Joint Refinement
+#### Step 5: Joint Refinement
 
 Up to here, each frame's board pose comes from the four markers alone. The final stage re-estimates every frame's board pose from everything that observed that instant (the infrared cameras, the markers, and all eight ZED cameras), alternating with per-camera pose refits.
 

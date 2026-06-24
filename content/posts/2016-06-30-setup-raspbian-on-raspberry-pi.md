@@ -4,104 +4,92 @@ slug: setup-raspbian-on-raspberry-pi
 author: Haozhe Xie
 type: post
 date: 2016-06-30T01:57:12+00:00
-readingTime: 8
+readingTime: 7
 featureImg: /2016/06/raspbian-thumbnail.webp
 categories:
   - Operating System
 tags:
-  - Raspberry Pi
+  - Linux
 ---
 
-This resource explains how to install the Raspbian operating system and set up a Raspberry Pi. You will need another computer with an SD (or MicroSD) card reader to install the image.
+This post explains how to install Raspberry Pi OS and set up a Raspberry Pi from scratch. You will need another computer with an SD (or MicroSD) card reader to write the image.
 
-### Install Raspbian
+> **Note:** This post has been **updated for Raspberry Pi OS and Raspberry Pi Imager**. Raspbian was renamed *Raspberry Pi OS* in 2020, and the old "download a `.zip`, unzip the `.img`, then flash it with Win32 Disk Imager" routine has been replaced by the official **Raspberry Pi Imager**, which downloads and writes the image in one step and can pre-configure SSH, Wi-Fi, and your user account before the first boot.
 
-#### Download the Image
+### Install Raspberry Pi OS
 
-Raspbian is the Raspberry Foundation’s official supported operating system and can be downloaded from the Raspberry Pi website [Downloads page][1].
+#### Write the Image with Raspberry Pi Imager
 
-After downloading the `.zip` file, unzip it to get the image file (`.img`) for writing to your SD card. And you can write this image to an SD card with the help of _Win32 Disk Imager_ in Windows.
+Raspberry Pi OS is the Raspberry Pi Foundation's officially supported operating system. The easiest way to install it is **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**, available for Windows, macOS, and Linux.
 
-#### Setup for HDMI Output
+Install and launch Imager, then:
 
-Once the write is complete, edit `config.txt` in `boot` partition as following for HDMI output.
+1. Click **Choose Device** and pick your Raspberry Pi model.
+2. Click **Choose OS** and select *Raspberry Pi OS* (the recommended build), or *Raspberry Pi OS Lite* if you want a headless, console-only system.
+3. Click **Choose Storage** and select your SD card.
+4. Click **Next**, and when prompted, open **Edit Settings** to pre-configure the install.
+
+That last step replaces a lot of the manual fiddling the old workflow required. Under **Edit Settings** you can set the hostname, create your user account (the default `pi` user no longer ships enabled), join a Wi-Fi network, set the locale and timezone, and **enable SSH**. For a headless Pi, this means you can boot straight into a working, network-connected machine with no monitor attached.
+
+Click **Write**, wait for Imager to download and flash the image, then move the card to your Pi. Connect power (plus a monitor, keyboard, and mouse if you are not going headless) and it will boot into Raspberry Pi OS.
+
+#### Troubleshooting: No HDMI Output
+
+Modern Raspberry Pi OS auto-detects displays, so you usually do not need to touch any video settings. If your monitor stays blank, you can force a safe HDMI mode by editing `config.txt` on the boot partition. On Raspberry Pi OS *Bookworm* and later this file lives at `/boot/firmware/config.txt` (it was `/boot/config.txt` on older releases):
 
 ```plain
 hdmi_safe=1
-hdmi_group=2
-hdmi_mode=16
-hdmi_drive=2
-config_hdmi_boost=4
-dtparam=audio=on
 ```
 
-Once you’ve stepped above, place the SD card into your Raspberry Pi, plug in the HDMI monitor, any keyboards and mice, and then the power cable. Your Raspberry Pi should begin to boot and you should be able to see Raspbian on your screen.
+`hdmi_safe=1` enables a conservative, widely compatible HDMI mode, which is enough for most "blank screen" cases. The older `hdmi_group`, `hdmi_mode`, and `config_hdmi_boost` tuning is legacy and is ignored on Raspberry Pi 4 and newer, which drive HDMI through the KMS display driver.
 
-### Setup the Pi
+### Set Up the Pi
 
-#### Basic Raspbian Setup
+#### raspi-config
 
-When you first turn on your Raspberry Pi with its fresh Raspbian image on the SD card, you will likely want to tweak the system settings. There's a tool called `raspi-config` which makes everything super-easy to set up. The tool must be run in a terminal with:
+Most settings can be tweaked from a single tool called `raspi-config`. If you did not configure everything in Imager, run it from a terminal:
 
 ```bash
 sudo raspi-config
 ```
 
-It has the following entries (this is the layout from raspi-config version 20160508, May 2016). It may be different from other Raspbian images:
+The current menu is organised into these sections:
 
-```plain
-Raspberry Pi Software Configuration Tool (raspi-config)
- 
-1 Expand Filesystem             Ensures that all of the SD card storage is av...
-2 Change User Password          Change password for the default user (pi)
-3 Boot Options                  Choose whether to boot into a desktop environ...
-4 Wait for Network at Boot      Choose whether to wait for network connection...
-5 Internationalisation Options  Set up language and regional settings to matc...
-6 Enable Camera                 Enable this Pi to work with the Raspberry Pi ...
-7 Add to Rastrack               Add this Pi to the online Raspberry Pi Map (R...
-8 Overclock                     Configure overclocking for your Pi
-9 Advanced Options              Configure advanced settings
-0 About raspi-config            Information about this configuration tool
- 
-                 <Select>                   <Finish>
-```
+- **System Options**: hostname, password, boot behaviour, auto-login, and network-at-boot.
+- **Display Options**: resolution, screen blanking, and underscan.
+- **Interface Options**: enable SSH, VNC, SPI, I2C, the camera, and other peripherals.
+- **Performance Options**: GPU memory split and, on supported boards, overclocking.
+- **Localisation Options**: locale, timezone, keyboard layout, and Wi-Fi country.
+- **Advanced Options**: expand the filesystem, switch the boot device, and other expert tweaks.
 
-#### Resize Flash Partitions
+To set your **timezone and language**, go to *Localisation Options*. You no longer need to expand the filesystem by hand: Raspberry Pi OS resizes the root partition to fill the card automatically on the first boot. (If you ever need to do it manually, it lives under *Advanced Options → Expand Filesystem*.)
 
-The first option on the blue dialog that follows is titled Expand Filesystem, with the description "Ensures that all of the SD card storage is available to the OS".
+Use the arrow keys to move, *Tab* to jump to `<Select>` / `<Finish>`, and *Enter* to confirm.
 
-#### Setup Timezone and Language
+### Extend SD Card Life with tmpfs
 
-You can set up a timezone in the 5th option titled `Internationalisation Options`.
+SD cards have a finite number of write cycles. If you plan to run a Raspberry Pi 24/7, you can reduce wear by keeping frequently-written, disposable files in RAM instead of on the card.
 
-### Setup tmpfs for Longer Life of SD card
+`tmpfs` mounts a filesystem in RAM. To use it, add entries to `/etc/fstab` for the directories you want held in memory, then reboot so each mount is in place before services start writing. The kernel only consumes as much RAM as the files actually need, not the full size of the mount.
 
-SD cards are said to have a finite life. If you are planning on running a Raspberry Pi 24x7x365, there are some steps that you can take with GNU/Linux to extend the life of the card: here are some ideas.
-
-`tmpfs` can write to RAM instead of the local disk (in this case, the SD card). Using it is simple. All that needs to be done is add an entry to the /etc/fstab file (to mount the folder you wish to have written to RAM) and reboot (so that each mount is cleanly mounted before services start writing files).
-
-The kernel will do the rest for you by managing the writes to the RAM on this virtual filesystem. The really neat part about this is that the kernel will only use the amount of RAM required for writing files, not the entire size of the mount.
-
-There are a variety of locations that GNU/Linux likes to make frequent writes. This is a list of entries below that I use as a starting point that should fit most distributions.
+These are the locations Linux writes to most often, and a reasonable starting point for most setups:
 
 ```plain
 tmpfs    /tmp        tmpfs    defaults,noatime,nosuid,size=100m            0 0
 tmpfs    /var/tmp    tmpfs    defaults,noatime,nosuid,size=30m             0 0
 tmpfs    /var/log    tmpfs    defaults,noatime,nosuid,mode=0755,size=100m  0 0
-tmpfs    /run        tmpfs    defaults,noatime,nosuid,mode=0755,size=2m    0 0
 tmpfs    /var/spool/mqueue    tmpfs    defaults,noatime,nosuid,mode=0700,gid=12,size=30m    0 0
 ```
 
-As you can see I make use of the "size=" parameter to avoid using up huge amounts of RAM in case something tries to save a huge amount of data. The "noatime" and "nosuid" parameters are also recommended for security and performance, and "mode=" along with "gid=" matches the permissions and group of the original filesystem to what was located on the SD card originally.
+The `size=` parameter caps RAM usage so a runaway process cannot exhaust memory. `noatime` and `nosuid` improve performance and security, while `mode=` and `gid=` reproduce the permissions and group of the original directory.
 
-One additional point to keep in mind is that anything mounted with tmpfs will be lost on a reboot. So, logs in /var/log in the example above will be wiped out if the computer is shut down or rebooted. So you will not want to save any files with tmpfs that need to be persistent among reboots.
+Keep one caveat in mind: anything stored on a `tmpfs` mount is **lost on reboot**. In the example above, `/var/log` is wiped every time the Pi restarts, so do not put anything you need to keep across reboots on a tmpfs mount. If you want RAM-backed logs that still survive a reboot, [log2ram](https://github.com/azlux/log2ram) buffers `/var/log` in RAM and periodically syncs it back to the card.
 
-I'm actively using these settings and so far having great results. Hope you can enjoy your Raspberry Pi.
+On recent Raspberry Pi OS releases, `/run` (and often `/tmp`) are already mounted as tmpfs by default, so you can drop those lines if they are present. With these settings in place, your SD card should last considerably longer. Enjoy your Raspberry Pi.
 
 ### References
 
-  * https://www.raspberrypi.org/documentation/installation/installing-images/
-  * http://victorchee.github.io/blog/raspberry-pi-setting/
-  * http://www.zdnet.com/article/raspberry-pi-extending-the-life-of-the-sd-card/
-
- [1]: https://www.raspberrypi.org/downloads/
+- [Getting started (Raspberry Pi Documentation)](https://www.raspberrypi.com/documentation/computers/getting-started.html)
+- [Raspberry Pi Imager (Raspberry Pi Software)](https://www.raspberrypi.com/software/)
+- [Configuration with raspi-config (Raspberry Pi Documentation)](https://www.raspberrypi.com/documentation/computers/configuration.html)
+- [log2ram (GitHub)](https://github.com/azlux/log2ram)

@@ -18,7 +18,7 @@ If you are or want to be an open-source developer, you must try GitHub. It is a 
 
 #### Generate SSH Key
 
-If you have created your account at [GitHub][1] and now you want to work with it from your terminal.
+Suppose you have created your account at [GitHub][1] and now want to work with it from your terminal.
 
 Before you start installing Github, you should set up ssh keys:
 
@@ -80,7 +80,7 @@ Click "Add SSH Key", and paste your SSH key.
 ssh -vT git@github.com
 ```
 
-**If you got an error: Agent admitted failure to sign**,  =simply running `ssh-add` to load your keys into the SSH agent will fix this issue.
+**If you got an error: Agent admitted failure to sign**, simply running `ssh-add` to load your keys into the SSH agent will fix this issue.
 
 ```plain
 ssh-add
@@ -108,14 +108,16 @@ sudo apt-get install git
 git clone git@github.com:username/projectname.git
 ```
 
-### To configure git
+#### Configuring Git
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your@email.com"
 ```
 
-#### To do a script/config, make, perform some changes to the code, ...
+#### Committing and Pushing Changes
+
+After making some changes to the code, stage them, commit, and push to the remote:
 
 ```bash
 git add new_or_existing_file.c
@@ -123,7 +125,9 @@ git commit
 git push origin master
 ```
 
-#### Occasionally you will want to sync up your fork to the main project branch and pull down any official changes by doing git pull upstream master which is the equivalent of manually doing:
+#### Syncing Your Fork with Upstream
+
+Occasionally you will want to sync up your fork with the main project and pull down any official changes. Running `git pull upstream master` is the equivalent of manually doing:
 
 ```bash
 git fetch upstream

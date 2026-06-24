@@ -14,23 +14,13 @@ tags:
 
 ### What's HTTP?
 
-HTTP stands for Hypertext Transfer Protocol. It's the network protocol used to deliver virtually all files and other data (collectively called resources) on the World Wide Web, whether they're HTML files, image files, query results, or anything else. Usually, HTTP takes place through TCP/IP sockets (and this tutorial ignores other possibilities).
+HTTP stands for Hypertext Transfer Protocol. It's the network protocol used to deliver virtually all files and other data (collectively called resources) on the World Wide Web, whether they're HTML files, image files, query results, or anything else.
 
-A browser is an HTTP client because it sends requests to an HTTP server (Web server), which then sends responses back to the client. The standard (and default) port for HTTP servers to listen on is 80, though they can use any port.
+HTTP allows communication between a wide variety of hosts and clients, and supports a mixture of network configurations. To make this possible, it assumes very little about a particular system and keeps no state between message exchanges; this is why HTTP is called a **stateless** protocol. Communication usually takes place over TCP/IP sockets, though any reliable transport can be used. The standard (and default) port is 80, but a server can listen on any port.
 
-Although I'll mention some details related to headers, it's best to instead consult the RFC ([RFC 2616][1]) for in-depth coverage. I will be pointing to specific parts of the RFC throughout the article.
+A browser is an HTTP client: it sends requests to an HTTP server (a Web server), which sends responses back. Communication happens through a **request/response pair**, where the client initiates a request message and the server services it with a response message. We'll keep returning to this fundamental message pair throughout the article.
 
-### HTTP Basics
-
-HTTP allows for communication between a variety of hosts and clients, and supports a mixture of network configurations.
-
-To make this possible, it assumes very little about a particular system, and does not keep state between different message exchanges.
-
-This makes HTTP a stateless protocol. The communication usually takes place over TCP/IP, but any reliable transport can be used. The default port for TCP/IP is 80, but other ports can also be used.
-
-Communication between a host and a client occurs, via a **request/response pair**. The client initiates an HTTP request message, which is serviced through a HTTP response message in return. We will look at this fundamental message-pair in the next section.
-
-The current version of the protocol is HTTP/1.1, which adds a few extra features to the previous 1.0 version. The most important of these, in my opinion, includes persistent connections, chucked transfer-coding and fine-grained caching headers.
+> **Note:** This article describes **HTTP/1.1**, still the best version to learn the protocol's fundamentals on. Since it was written, **HTTP/2** (2015) and **HTTP/3** (2022) have been standardized, and the spec moved from the original RFC 2616 to [RFC 9110–9112](https://www.rfc-editor.org/rfc/rfc9110) (2022). The verbs, status codes, headers, and caching rules below carry over to every version. HTTP/1.1 itself added persistent connections, chunked transfer-coding, and fine-grained caching headers over HTTP/1.0.
 
 ### HTTP Actions
 
@@ -57,8 +47,6 @@ With URLs and verbs, the client can initiate requests to the server. In return, 
 
 #### 1xx: Informational Messages
 
-All HTTP/1.1 clients are required to accept the Transfer-Encoding header.
-
 This class of codes was introduced in HTTP/1.1 and is purely provisional. The server can send a Expect: 100-continue message, telling the client to continue sending the remainder of the request, or ignore if it has already sent it. HTTP/1.0 clients are supposed to ignore this header.
 
 #### 2xx: Successful
@@ -74,9 +62,10 @@ This tells the client that the request was successfully processed. **The most co
 
 This requires the client to take additional action. The most common use-case is to jump to a different URL in order to fetch the resource.
 
-  * 301 Moved Permanently: the resource is now located at a new URL.
-  * 303 See Other: the resource is temporarily located at a new URL. The Location response header contains the temporary URL.
-  * 304 Not Modified: the server has determined that the resource has not changed and the client should use its cached copy. This relies on the fact that the client is sending ETag (Enttity Tag) information that is a hash of the content. The server compares this with its own computed ETag to check for modifications.
+  * 301 Moved Permanently: the resource now has a new permanent URL, given in the Location header.
+  * 302 Found: the resource is temporarily at a different URL, given in the Location header. This is the classic "redirect" code.
+  * 303 See Other: the response to the request can be found at another URL and should be retrieved with a GET. It's typically used to redirect to a result page after a POST.
+  * 304 Not Modified: the server has determined that the resource has not changed and the client should use its cached copy. This relies on the fact that the client is sending ETag (Entity Tag) information that is a hash of the content. The server compares this with its own computed ETag to check for modifications.
 
 #### 4xx: Client Error
 
@@ -85,7 +74,7 @@ These codes are used when the server thinks that the client is at fault, either 
   * 400 Bad Request: the request was malformed.
   * 401 Unauthorized: request requires authentication. The client can repeat the request with the Authorization header. If the client already included the Authorization header, then the credentials were wrong.
   * 403 Forbidden: server has denied access to the resource.
-  * 404 indicates that the resource is invalid and does not exist on the server.
+  * 404 Not Found: the resource is invalid and does not exist on the server.
   * 405 Method Not Allowed: invalid HTTP verb used in the request line, or the server does not support that verb.
   * 409 Conflict: the server could not complete the request because the client is trying to modify a resource that is newer than the client's time-stamp. Conflicts arise mostly for PUT requests during collaborative edits on a resource.
 
@@ -109,14 +98,118 @@ message = <start-line>
 <message-header> = Field-Name ':' Field-Value
 ```
 
-It's mandatory to place a new line between the message headers and the body. The message can contain one or more headers, which are broadly classified into:
+It's mandatory to place a new line between the message headers and the body. The message body may carry the complete entity data, or it may arrive piecemeal if chunked encoding (Transfer-Encoding: chunked) is used. All HTTP/1.1 clients are required to accept the Transfer-Encoding header.
 
-  * _[general headers][2]_: that are applicable for both request and response messages.
-  * _[request specific headers][3]_.
-  * _[response specific headers][4]_.
-  * _[entity headers][5]_.
+A message can contain one or more headers, which fall into four groups:
 
-The message body may contain the complete entity data, or it may be piecemeal if the chunked encoding (Transfer-Encoding: chunked) is used. All HTTP/1.1 clients are required to accept the Transfer-Encoding header.
+  * **general headers**: apply to both request and response messages.
+  * **request headers**: appear only in requests.
+  * **response headers**: appear only in responses.
+  * **entity headers**: describe the message body (the entity).
+
+We'll look at request and response messages first, then at the headers shared between them.
+
+#### Request Messages
+
+The request message has the same general structure as above, except for the request line which looks like this:
+
+```plain
+Request-Line = Method SP URI SP HTTP-Version CRLF
+Method = "OPTIONS"
+       | "HEAD"
+       | "GET"
+       | "POST"
+       | "PUT"
+       | "DELETE"
+       | "TRACE"
+```
+
+SP is the space separator between the tokens. HTTP-Version is specified as "HTTP/1.1" and then followed by a new line. Thus, a typical request message might look like this:
+
+```plain
+GET /2014/07/http-protocol/ HTTP/1.1
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Encoding: gzip,deflate,br
+Accept-Language: zh,en;q=0.8,zh-CN;q=0.6
+Connection: keep-alive
+Cache-Control: no-cache
+Pragma: no-cache
+Host: www.haozhexie.com
+Referer: https://www.haozhexie.com/blog/
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36
+```
+
+Note the request line followed by many request headers. The **Host** header is mandatory for HTTP/1.1 clients. **GET** requests do not have a message body, but **POST** requests can contain the post data in the body.
+
+The request headers act as modifiers of the request message. The complete list of known request headers is not too long and is provided below. Unknown headers are treated as entity-header fields.
+
+```plain
+request-header = Accept
+               | Accept-Charset
+               | Accept-Encoding
+               | Accept-Language
+               | Authorization
+               | Expect
+               | From
+               | Host
+               | If-Match
+               | If-Modified-Since
+               | If-None-Match
+               | If-Range
+               | If-Unmodified-Since
+               | Max-Forwards
+               | Proxy-Authorization
+               | Range
+               | Referer
+               | TE
+               | User-Agent
+```
+
+The _`Accept`_ prefixed headers indicate the acceptable media types, languages, and character sets for the client. `From`, `Host`, `Referer` and `User-Agent` identify details about the client that initiated the request. The `If-` prefixed headers are used to make a request more conditional, and the server returns the resource only if the condition matches. Otherwise, it returns a `304 Not Modified`. The condition can be based on a timestamp or an ETag (a hash of the entity).
+
+#### Response Messages
+
+The response message starts with a status line instead of a request line:
+
+```plain
+Status-Line = HTTP-Version SP Status-Code SP Reason-Phrase CRLF
+```
+
+A typical response message might look like this:
+
+```plain
+HTTP/1.1 200 OK
+Cache-Control: no-cache, must-revalidate, max-age=0
+Connection: keep-alive
+Content-Encoding: gzip
+Content-Length: 11738
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 15 Jul 2014 15:33:23 GMT
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Keep-Alive: timeout=3, max=120
+Pragma: no-cache
+Server: nginx
+Vary: User-Agent,Accept-Encoding
+```
+
+The response headers are also fairly limited, and the full set is given below:
+
+```plain
+response-header = Accept-Ranges
+                | Age
+                | ETag
+                | Location
+                | Proxy-Authenticate
+                | Retry-After
+                | Server
+                | Vary
+                | WWW-Authenticate
+```
+
+  * `Age` is the time in seconds since the message was generated on the server.
+  * `ETag` is an opaque validator for the entity, often derived from a hash of the content, and is used to check for modifications.
+  * `Location` is used when sending a redirection and contains the new URL.
+  * `Server` identifies the server generating the message.
 
 #### General Headers
 
@@ -151,132 +244,11 @@ entity-header = Allow
               | Last-Modified
 ```
 
-#### Request Headers
+### Caching
 
-##### Request Format
+The browser cache helps pages load more quickly. The first time you load a web page, it is loaded straight from the web server; the browser then saves a copy of the page and all its images in a file on your machine. The next time you visit that page, your browser opens it from your hard drive rather than the server.
 
-The request message has the same general structure as above, except for the request line which looks like this:
-
-```plain
-Request-Line = Method SP URI SP HTTP-Version CRLF
-Method = "OPTIONS"
-       | "HEAD"
-       | "GET"
-       | "POST"
-       | "PUT"
-       | "DELETE"
-       | "TRACE"
-```
-
-SP is the space separator between the tokens. HTTP-Version is specified as "HTTP/1.1" and then followed by a new line. Thus, a typical request message might look like this:
-
-```plain
-GET /2014/07/http-protocol/ HTTP/1.1
-Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
-Accept-Encoding: gzip,deflate,sdch
-Accept-Language: zh,en;q=0.8,zh-CN;q=0.6
-Connection: keep-alive
-Cache-Control: no-cache
-Pragma: no-cache
-Host: www.infinitescript.com
-Referer: http://www.infinitescript.com/blog/
-User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/36.0.1985.125 Chrome/36.0.1985.125 Safari/537.36
-```
-
-Note the request line followed by many request headers. The **Host** header is mandatory for HTTP/1.1 clients. **GET** requests do not have a message body, but **POST** requests can contain the post data in the body.
-
-The request headers act as modifiers of the request message. The complete list of known request headers is not too long and is provided below. Unknown headers are treated as entity-header fields.
-
-```plain
-request-header = Accept
-               | Accept-Charset
-               | Accept-Encoding
-               | Accept-Language
-               | Authorization
-               | Expect
-               | From
-               | Host
-               | If-Match
-               | If-Modified-Since
-               | If-None-Match
-               | If-Range
-               | If-Unmodified-Since
-               | Max-Forwards
-               | Proxy-Authorization
-               | Range
-               | Referer
-               | TE
-               | User-Agent
-```
-
-The _`Accept`_ prefixed headers indicate the acceptable media types, languages, and character sets for the client. `From`, `Host`, `Referer` and `User-Agent` identify details about the client that initiated the request. The `If-` prefixed headers are used to make a request more conditional, and the server returns the resource only if the condition matches. Otherwise, it returns a `304 Not Modified`. The condition can be based on a timestamp or an ETag (a hash of the entity).
-
-#### Response Headers
-
-##### Response Format
-
-```plain
-Status-Line = HTTP-Version SP Status-Code SP Reason-Phrase CRLF
-```
-
-A typical request message might look like this:
-
-```plain
-HTTP/1.1 200 OK
-Cache-Control: no-cache, must-revalidate, max-age=0
-Connection: Keep-Alive
-Content-Encoding: gzip
-Content-Length: 11738
-Content-Type: text/html; charset=UTF-8
-Date: Tue, 15 July 2014 15:33:23 GMT
-Expires: Wed, 11 Jan 1984 05:00:00 GMT
-Keep-Alive: timeout=3, max=120
-Link: &amp;lt;http://www.infinitescript.com/?p=53&amp;gt;; rel=shortlink
-Pragma: no-cache
-Server: Apache
-Vary: User-Agent,Accept-Encoding
-X-Pingback: http://www.infinitescript.com/xmlrpc.php
-X-Powered-By: PHP/5.4.28
-```
-
-The response headers are also fairly limited, and the full set is given below:
-
-```plain
-response-header = Accept-Ranges
-                | Age
-                | ETag
-                | Location
-                | Proxy-Authenticate
-                | Retry-After
-                | Server
-                | Vary
-                | WWW-Authenticate
-```
-
-  * `Age` is the time in seconds since the message was generated on the server.
-  * `ETag` is the MD5 hash of the entity and is used to check for modifications.
-  * `Location` is used when sending a redirection and contains the new URL.
-  * `Server` identifies the server generating the message.
-
-It's been a lot of theory up to this point, so I won't blame you for your drowsy eyes.
-
-### Tools to View HTTP Traffic
-
-There are a number of tools available to monitor HTTP communication. Here, we list some of the more popular tools.
-
-#### Firebug
-
-![Firebug][6] 
-
-#### Chrome/Webkit inspector
-
-![Chrome-Inspector][7] 
-
-### Cache in Browsers
-
-The most common reason for this is that the page is in your web browser cache. The browser cache is a tool in all web browsers to help pages load more quickly. The first time you load a web page, it is loaded straight from the web server. Then, the browser saves a copy of the page and all the images in a file on your machine. The next time you go to that page, your browser opens the page from your hard drive rather than the server.
-
-Sometimes, the cache will affect the web page displayed. At this time, you can clear the cache in browsers by pressing Ctrl + F5. After you press, there will be two more fields in the HTTP request header: Pragma: no-cache and Cache-Control: no-cache.
+Sometimes a stale cache shows an outdated page. When that happens, you can bypass the cache and force a fresh fetch by pressing Ctrl + F5, which adds two fields to the request headers: Pragma: no-cache and Cache-Control: no-cache. Which resources get cached, and for how long, is governed by a handful of headers.
 
 #### Cache-Control/Pragma
 
@@ -286,31 +258,31 @@ This field is a command to control the cache in browsers and proxy servers. Here
   * Private: Content will be cached in the primary cache.
   * no-cache: All content won't be cached.
   * no-store: All content won't be cached in Internet Temporary Files.
-  * must-revalidation/proxy-revalidation: If the cache becomes invalid, it must be revalidated in servers or proxies.
+  * must-revalidation/proxy-revalidation: If the cache becomes invalid, it must be revalidated in servers or proxies.
   * max-age=xxx: Cache will become invalid in xxx seconds. It has higher priority than Last-Modified.
 
 Cache-Control can be supported in most browsers. It has higher priority, which means the field will cover other fields like Expires.
 
-Pragma is similar to Cache-Control, it tells the servers that do not use cache.
+Pragma is similar to Cache-Control; it tells the servers not to use the cache.
 
 #### Expires
 
-The common format of Expires is Expires: Tue, 15 Tue 2014 15:23:33 GMT. When this time is exceeded, the cache will become invalid.
+The common format of Expires is Expires: Tue, 15 Jul 2014 15:23:33 GMT. When this time is exceeded, the cache will become invalid.
 
 If the cache is invalid, the browsers can not use this cache. They must send requests to the servers.
 
-#### Last-Modified/Etag
+#### Last-Modified/ETag
 
-The field Last-Modified is used in the server to indicate when the resource was modified recently. For static resources, it will contain this field automatically. For dynamic resources, such as Servlet, you can get this using getLastModified() method.
+The field Last-Modified is used in the server to indicate when the resource was modified recently. For static resources, it will contain this field automatically. For dynamic resources, such as a Servlet, you can supply it through the getLastModified() method.
 
-Usually, the response headers will contain Last-Modified field, telling the browser when the resources were modified, such as Last-Modified: Tue, 15 Tue 2014 15:23:33 GMT. When the browsers get this resource again, the request headers will contain If-Modified-Since: Tue, 15 Tue 2014 15:23:33 GMT. If the resource is not modified since then, the server will return an HTTP response with a 304 status code with an empty response body(no data will be transferred).
+Usually, the response headers will contain Last-Modified field, telling the browser when the resources were modified, such as Last-Modified: Tue, 15 Jul 2014 15:23:33 GMT. When the browsers get this resource again, the request headers will contain If-Modified-Since: Tue, 15 Jul 2014 15:23:33 GMT. If the resource is not modified since then, the server will return an HTTP response with a 304 status code with an empty response body (no data will be transferred).
 
-ETag is used in servers to allocate a unique identified number for every page. This identified number is used for browsers to tell whether the web page is the latest. But it will take up a lot of resources.
+ETag serves the same purpose with finer granularity: the server assigns each resource an opaque identifier, and the browser sends it back in an If-None-Match header to ask whether its copy is still current. It is more precise than a timestamp, but computing it costs the server some extra work.
 
- [1]: http://www.w3.org/Protocols/rfc2616/rfc2616
- [2]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.5
- [3]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec5.html#sec5.3
- [4]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.2
- [5]: http://www.w3.org/Protocols/rfc2616/rfc2616-sec7.html#sec7.1
- [6]: /2014/07/Firebug.webp
- [7]: /2014/07/Chrome-Inspector.webp
+### Tools to View HTTP Traffic
+
+Several tools let you inspect HTTP traffic directly:
+
+  * **Browser DevTools.** Every modern browser ships a Network panel (press F12 in Chrome, Firefox, or Edge) that shows each request and response with its headers, status code, timing, and payload. This replaced add-ons like Firebug, which was discontinued in 2017 and folded into Firefox's built-in tools.
+  * **`curl`.** Running `curl -v https://www.haozhexie.com` prints the full request and response headers from the command line, which is handy for scripting and debugging APIs.
+  * **Proxy tools** such as Wireshark, mitmproxy, or Charles capture and inspect traffic across all applications, not just the browser.

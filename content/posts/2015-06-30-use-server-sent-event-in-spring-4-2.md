@@ -1,11 +1,13 @@
 ---
-title: Use Server-Sent Event in Spring 4.2
-slug: use-server-sent-event-in-spring-4-2
+title: Use Server-Sent Events in Spring MVC
+slug: use-server-sent-events-in-spring-mvc
+aliases:
+  - /2015/06/use-server-sent-event-in-spring-4-2/
 author: Haozhe Xie
 type: post
 date: 2015-06-30T02:55:32+00:00
 featureImg: /2015/06/spring-sse-thumbnail.webp
-readingTime: 8
+readingTime: 7
 categories:
   - Web Development
 tags:
@@ -13,211 +15,146 @@ tags:
   - Spring MVC
 ---
 
-Today, the Spring Framework was released to 4.2 RC2. In Spring 4.2, better application events and Server-Sent Event(SSE) are supported.
+Server-Sent Events (SSE) let a server push a continuous stream of updates to the browser over a single long-lived HTTP connection. Spring has supported them since version 4.2 through the `SseEmitter` class, and the API has been stable ever since. This post is a practical how-to: we start with a bare `SseEmitter`, then build the setup I actually use in production, streaming events from a message queue to the browser.
 
-In this article, I'll introduce you to the two new features.
+> **Note:** This post has been updated for current Spring (5.x/6.x), with or without Spring Boot. `SseEmitter` is a plain Spring MVC feature and needs no extra dependency. It was originally written against the Spring 4.2 RC2 milestone build before it reached Maven Central, so the original walked through configuring a milestone repository and enabling async support by hand; neither is needed now.
 
-### What's Server-Sent Event
+### What are Server-Sent Events?
 
-Server-sent events (SSE) is a technology where a browser receives automatic updates from a server via an HTTP connection. The Server-Sent Events EventSource API is standardized as part of HTML5 by the W3C.
+Server-Sent Events are a [W3C/WHATWG standard](https://html.spec.whatwg.org/multipage/server-sent-events.html) describing how a server keeps sending data to a client after the initial connection is established. The response uses the `text/event-stream` content type, and the browser consumes it through the `EventSource` JavaScript API. Unlike WebSockets, the channel is one-way (server to client only), which makes it a natural fit for notifications, progress updates, and live feeds.
 
-Server-sent event is a standard describing how servers can initiate data transmission toward clients once an initial client connection has been established. They are commonly used to send message updates or continuous data streams to a browser client and are designed to enhance native, cross-browser streaming through a JavaScript API called EventSource, through which a client requests a particular URL in order to receive an event stream.
+Every modern browser supports SSE. The notable exception was Internet Explorer, which never implemented `EventSource`; since IE is now end-of-life, this rarely matters in practice. If you must support a legacy client, Spring's [WebSocket messaging with SockJS fallback](https://docs.spring.io/spring-framework/reference/web/websocket/fallback.html) is the usual alternative.
 
-#### Web browser support for Server-Sent Events
+### Streaming from a Spring controller
 
-| Browser           | Supported | Notes                     |
-| ----------------- | --------- | ------------------------- |
-| Internet Explorer | No        |                      |
-| Mozilla Firefox   | Yes       | Starting with Firefox 6.0 |
-| Google Chrome     | Yes       | Starting with Chrome 6    |
-| Opera             | Yes       | Starting with Opera 11    |
-| Safari            | Yes       | Starting with Safari 5.0  | 
-
-### Setup Maven
-
-Since Spring 4.2 hasn't been released to the Maven central repository, we need to set up our own repository.
-
-```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
- xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-    <properties>
-        <spring.version>4.2.0.RC2</spring.version>
-    </properties>
-    <repositories>
-        <repository>
-            <id>Springframework Milestone</id>
-            <url>http://repo.spring.io/milestone</url>
-        </repository>
-    </repositories>
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-core</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-web</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-webmvc</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
-        ...
-    </dependencies>
-    ...
-</project>
-```
-
-### Use Server-Sent Event in Spring Controller
-
-First of all, let me introduce you to the basic usage of Server-Sent Event.  
-The Spring provide us a SseEmitter class with can return an HTTP response whose content type is `text/event-stream`.
-
-Before we start, we need to add `sync-support` for Spring. To do this, you can edit the `web.xml` as following.
-
-```xml
-<servlet>
-    <servlet-name>dispatcher</servlet-name>
-    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-    <load-on-startup>1</load-on-startup>
-    <async-supported>true</async-supported>
-</servlet>
-```
-
-Then, we can add a method in the Spring Controller.
+A controller method returns an `SseEmitter` instead of a normal response body. Spring keeps the request open and streams whatever you write to the emitter, formatted as SSE events.
 
 ```java
-@RequestMapping("/getRealTimeMessage.action")
-public SseEmitter getRealTimeMessageAction(
-        HttpServletRequest request) {
+@GetMapping(path = "/messages", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+public SseEmitter getRealTimeMessages() {
     SseEmitter sseEmitter = new SseEmitter();
-    // You can send message here
-    sseEmitter.send("Message #1");
+    // Save the emitter somewhere so another thread can reach it later.
     return sseEmitter;
 }
+```
 
-// Do something with sseEmitter
-// You can also send message in another method
+The point is that you return the emitter rather than sending everything inline: once the controller returns, the request thread is freed, but the connection stays open. You then push data from wherever it actually originates, typically another thread:
+
+```java
+// In some other thread, when you have something to send:
+sseEmitter.send("Message #1");
 sseEmitter.send("Message #2");
 
-// Complete Send Message
+// When there is nothing more to send, close the stream:
 sseEmitter.complete();
 ```
 
-### Use Server-Sent Event with Message Queue
+`SseEmitter` is part of Spring MVC (`spring-webmvc`), so you do not need Spring Boot for any of this. The only environment difference is async support: a classic `web.xml` deployment has to enable it on the dispatcher servlet (`<async-supported>true</async-supported>`), whereas Spring Boot registers the servlet for you with async already on. That, plus an embedded server and managed dependency versions, is all Boot buys you here; the streaming code is identical either way.
 
-In a [project](https://github.com/zjhzxhz/voj), I used [ActiveMQ](http://activemq.apache.org) to communicate with another process. When I receive a message from the message queue, `onMessage()` method will be triggered. I want to push the message to the browser using Server-Sent Event. In this section, I'll tell you how to do it.
+### Pushing events from a message queue
 
-First of all, let's take a quick glance at `onMessage()` method.
+That "another thread" is the interesting part of any real application. In a [project of mine](https://github.com/hzxie/voj) I use [ActiveMQ](https://activemq.apache.org) to talk to a separate judging process. When a result lands on the queue, ActiveMQ invokes my `onMessage()` listener, and I want to push that result to whichever browser is waiting for it. The catch is that the code receiving the message (a JMS listener) is nowhere near the code holding the `SseEmitter` (the controller). Spring's application events connect the two without coupling them.
+
+The flow is: **JMS message → publish an event → an `@EventListener` catches it → write to the matching `SseEmitter`.**
+
+The JMS listener does not touch the emitter at all. It just publishes a plain event through `ApplicationEventPublisher`:
 
 ```java
 @Component
 public class MessageReceiver implements MessageListener {
-    /* (non-Javadoc)
-     * @see javax.jms.MessageListener#onMessage(javax.jms.Message)
-     */
+    @Override
     public void onMessage(Message message) {
-        if ( message instanceof MapMessage ) {
-            final MapMessage mapMessage = (MapMessage) message;
-
+        if (message instanceof MapMessage mapMessage) {
             try {
-                String event = mapMessage.getString("event");
-                Long submissionId = mapMessage.getLong("submissionId");
-
-                eventPublisher.publish(new SubmissionEvent(this, submissionId, "Message"))
+                long submissionId = mapMessage.getLong("submissionId");
+                eventPublisher.publishEvent(new SubmissionEvent(submissionId, "Message"));
             } catch (JMSException ex) {
                 LOGGER.catching(ex);
             }
         }
     }
 
-    /**
-     * New feature in Spring 4.2.
-     */
     @Autowired
     private ApplicationEventPublisher eventPublisher;
 }
 ```
 
-Here's the definition of `SubmissionEvent`.
+The event itself is just a record. Notice it does *not* extend `ApplicationEvent`: since Spring 4.2, `publishEvent` accepts any object and wraps non-event payloads automatically, so a plain value type is enough.
 
 ```java
-public class SubmissionEvent extends ApplicationEvent {
-    public SubmissionEvent(Object source, long submissionId, String message) {
-        super(source);
-        this.submissionId = submissionId;
-        this.message = message;
-    }
-
-    // getters and setters
-
-    private final long submissionId;
-
-    private final String message;
-}
+public record SubmissionEvent(long submissionId, String message) {}
 ```
 
-As you see, I used `ApplicationEventPublisher` in the class to publish an event. This event will be caught by a listener.
+On the receiving end, a bean with an `@EventListener` method picks up that event by its parameter type, looks up the emitter registered for the submission, and sends the message:
 
 ```java
 @Component
-public class ApplicationEventListener {
+public class SubmissionEventListener {
     @EventListener
-    public void submissionEventHandler(SubmissionEvent event) throws IOException {
-        long submissionId = event.getSubmissionId();
-        String message = event.getMessage();
-        SseEmitter sseEmitter = sseEmitters.get(submissionId);
-
-        if ( sseEmitter == null ) {
-            LOGGER.warn(String.format("CANNOT get the SseEmitter for submission #%d.", submissionId));
+    public void onSubmissionEvent(SubmissionEvent event) throws IOException {
+        SseEmitter emitter = emitters.get(event.submissionId());
+        if (emitter == null) {
+            LOGGER.warn("No SseEmitter for submission #{}.", event.submissionId());
             return;
         }
-        sseEmitter.send(message);
+        emitter.send(event.message());
     }
 
-    public void addSseEmitters(long submissionId, SseEmitter sseEmitter) {
-        sseEmitters.put(submissionId, sseEmitter);
+    public void register(long submissionId, SseEmitter emitter) {
+        emitters.put(submissionId, emitter);
     }
 
-    /**
-     * The list of the objects of SseEmitter.
-     * The key of the map stands for submissionId.
-     * The value of the map is the corresponding SseEmitter object.
-     */
-    private static Map<Long, SseEmitter> sseEmitters = new Hashtable<Long, SseEmitter>();
+    public void remove(long submissionId) {
+        emitters.remove(submissionId);
+    }
+
+    // submissionId -> the emitter streaming to that submission's browser
+    private final Map<Long, SseEmitter> emitters = new ConcurrentHashMap<>();
 }
 ```
 
-At last, register the `SseEmitter` to `ApplicationEventListener` in controller.
+Finally, the controller creates an `SseEmitter`, registers it under the submission's id, and returns it:
 
 ```java
-@RequestMapping("/getRealTimeMessage.action")
-public SseEmitter getRealTimeMessageAction(
-        @RequestParam(value = "submissionId", required = true) long submissionId,
-        HttpServletRequest request) throws IOException {
-    Submission submission = submissionService.getSubmission(submissionId);
-
-    if ( submission == null ) {
+@GetMapping(path = "/messages", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+public SseEmitter getRealTimeMessages(@RequestParam long submissionId) {
+    if (submissionService.getSubmission(submissionId) == null) {
         throw new ResourceNotFoundException();
     }
-    SseEmitter sseEmitter = new SseEmitter();
-    applicationEventListener.addSseEmitters(submissionId, sseEmitter);
-    return sseEmitter;
+
+    SseEmitter emitter = new SseEmitter();
+    // Always clean up, or the map leaks an emitter per disconnected client.
+    emitter.onCompletion(() -> listener.remove(submissionId));
+    emitter.onTimeout(() -> listener.remove(submissionId));
+    emitter.onError(e -> listener.remove(submissionId));
+    listener.register(submissionId, emitter);
+    return emitter;
 }
 ```
 
-### Try it out!
+Those `onCompletion` / `onTimeout` / `onError` callbacks are easy to forget and important to get right. When a browser closes the tab or the connection times out, the emitter is finished, but its entry stays in the map; without removing it, every disconnected client leaks an `SseEmitter`. (`ConcurrentHashMap` gives the thread-safe access this needs, since the listener thread and request threads touch the map concurrently.)
 
-![Sever-Sent-Even][1] 
+### Consuming the stream in the browser
 
-### Reference
+On the browser side there is no library to install. Open an `EventSource` against the endpoint and handle each message as it arrives:
 
-  * http://stackoverflow.com/questions/31229015/sse-implementation-in-spring-rest
-  * https://spring.io/blog/2015/02/11/better-application-events-in-spring-framework-4-2
-  * http://docs.spring.io/spring/docs/4.2.0.RC2/spring-framework-reference/htmlsingle/#mvc-ann-async-http-streaming
-  * https://en.wikipedia.org/wiki/Server-sent_events
+```javascript
+const source = new EventSource("/messages?submissionId=42");
+source.onmessage = (event) => {
+    console.log("Received:", event.data);
+};
+```
 
- [1]: /2015/07/Sever-Sent-Event.webp
+Each `send(...)` on the server fires one `onmessage` on the client, in order, until the server calls `complete()`. The result looks like this:
+
+![Server-Sent Events streaming to the browser](/2015/07/Sever-Sent-Event.webp)
+
+### Conclusion
+
+`SseEmitter` paired with application events gives you a clean, push-based pipeline: the component that produces data (a JMS listener, a scheduled job, anything) publishes an event and stays ignorant of HTTP, while a small listener fans those events out to the connected clients. The one thing to stay disciplined about is emitter lifecycle. The full working example lives in the [VOJ project](https://github.com/hzxie/voj) on GitHub.
+
+### References
+
+  * [Web MVC asynchronous requests and SSE (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html)
+  * [Better application events in Spring Framework 4.2 (Spring Blog)](https://spring.io/blog/2015/02/11/better-application-events-in-spring-framework-4-2)
+  * [Using server-sent events (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)

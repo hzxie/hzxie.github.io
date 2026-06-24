@@ -16,7 +16,7 @@ tags:
 
 ##### Introduction
 
-**DataNinja** is a full-stack machine learning workbench designed for object detection tasks. It provides a browser-based interface to manage datasets, configure and train detection models, evaluate results, and — most distinctively — push trained models to embedded hardware in a single workflow.
+**DataNinja** is a full-stack machine learning workbench designed for object detection tasks. It provides a browser-based interface to manage datasets, configure and train detection models, evaluate results, and, most distinctively, push trained models to embedded hardware in a single workflow.
 
 The motivation behind the project was to bridge the gap between the server side (where GPUs live and models are trained) and the edge side (where inference actually runs, often on low-power embedded SoCs or FPGAs). Most open-source ML tools at the time handled one or the other; DataNinja treats them as a single, connected pipeline.
 
@@ -24,7 +24,7 @@ The motivation behind the project was to bridge the gap between the server side 
 
 The system has two independent components that communicate over HTTP.
 
-**Web** is the user-facing Flask application. It manages datasets, exposes an algorithm library, schedules training and testing jobs, and displays real-time resource usage (GPU utilization, memory, CPU load, and the number of running and pending tasks). When a user submits a training job, the web layer enqueues the task rather than blocking — an internal scheduler dispatches jobs to available GPU workers, keeping the interface responsive and making it easy to queue multiple runs.
+**Web** is the user-facing Flask application. It manages datasets, exposes an algorithm library, schedules training and testing jobs, and displays real-time resource usage (GPU utilization, memory, CPU load, and the number of running and pending tasks). When a user submits a training job, the web layer enqueues the task rather than blocking; an internal scheduler dispatches jobs to available GPU workers, keeping the interface responsive and making it easy to queue multiple runs.
 
 **Embedded Worker** is a collection of Docker images, each targeting a specific hardware platform. A worker exposes a lightweight HTTP dispatcher: the main server sends a POST request with dataset path, training hyperparameters, and target platform; the worker runs the full training-and-conversion pipeline and streams logs back.
 

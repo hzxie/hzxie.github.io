@@ -4,86 +4,89 @@ author: Haozhe Xie
 type: post
 date: 2014-09-28T06:31:41+00:00
 slug: difference-between-process-and-thread
-readingTime: 13
+readingTime: 9
 featureImg: /2014/09/process-thread-thumbnail.webp
 dsq_thread_id:
   - 4753978153
 categories:
   - Operating System
+tags:
+  - Concurrency
 ---
 
-### Process
+Processes and threads are both units of execution managed by the operating system, and they are easy to mix up. The short version: a process is a running instance of a program with its own memory, while a thread is a lighter-weight unit of execution that lives inside a process and shares that memory with its siblings. This post looks at each in turn, then summarizes how the two differ.
 
-#### What's Process?
+## Process
 
-In computing, a process is an instance of a computer program that is being executed. It contains the program code and its current activity. Depending on the operating system (OS), a process may be made up of multiple threads of execution that execute instructions concurrently.
+### What Is a Process?
 
-#### Process states
+A process is an instance of a computer program that is being executed. It holds the program code together with its current activity. Depending on the operating system (OS), a single process may be made up of multiple threads of execution that run instructions concurrently.
 
-An operating system kernel that allows multi-tasking needs processes to have certain states. Names for these states are not standardized, but they have similar functionality.
+### Process States
 
-![Process-States][1] 
+An operating system kernel that supports multitasking needs its processes to carry a state. The names of these states are not standardized across systems, but their meanings are broadly similar.
 
-#### Orphan Process and Zombie Process
+![Process States](/2014/09/Process-States.webp)
 
-##### Orphan process
+### Orphan and Zombie Processes
 
-An orphan process is a computer process whose parent process has finished or terminated, though it remains running itself.
+#### Orphan Process
 
-In a Unix-like operating system, any orphaned process will be immediately adopted by the special init system process. This operation is called re-parenting and occurs automatically. Even though technically the process has the "init" process as its parent, it is still called an orphan process since the process that originally created it no longer exists.
+An orphan process is a process whose parent has finished or terminated, though it remains running itself.
 
-A process can be orphaned unintentionally, such as when the parent process terminates or crashes. The process group mechanism in most Unix-like operation systems can be used to help protect against accidental orphaning, where in coordination with the user's shell will try to terminate all the child processes with the SIGHUP process signal, rather than letting them continue to run as orphans.
+In a Unix-like operating system, any orphaned process is immediately adopted by the special `init` system process. This operation, called re-parenting, happens automatically. Even though the process now technically has `init` as its parent, it is still called an orphan because the process that originally created it no longer exists.
 
-##### Zombie Process
+A process can be orphaned unintentionally, such as when the parent terminates or crashes. The process group mechanism in most Unix-like systems helps guard against accidental orphaning: in coordination with the user's shell, it tries to terminate all child processes with the `SIGHUP` signal rather than letting them keep running as orphans.
 
-On Unix and Unix-like computer operating systems, a zombie process or defunct process is a process that has completed execution (via the exit system call) but still has an entry in the process table: it is a process in the "Terminated state". This occurs for child processes, where the entry is still needed to allow the parent process to read its child's exit status: once the exit status is read via the wait system call, the zombie's entry is removed from the process table and it is said to be "reaped". A child process always first becomes a zombie before being removed from the resource table. In most cases, under normal system operation zombies are immediately waited on by their parent and then reaped by the system – processes that stay zombies for a long time are generally an error and cause a resource leak.
+#### Zombie Process
 
-The term zombie process derives from the common definition of zombie — an undead person. In the term's metaphor, the child process has "died" but has not yet been "reaped". Also, unlike normal processes, the kill command has no effect on a zombie process.
+On Unix and Unix-like operating systems, a zombie process (or defunct process) is a process that has completed execution (via the `exit` system call) but still has an entry in the process table; it is a process in the "terminated" state. This occurs for child processes, where the entry is kept so that the parent can read the child's exit status. Once that status is read via the `wait` system call, the zombie's entry is removed from the process table and it is said to be "reaped". A child process always becomes a zombie first before being removed from the table. Under normal operation, zombies are waited on by their parent and reaped almost immediately; processes that stay zombies for a long time usually indicate a bug and a resource leak.
 
-#### Inter-Process Communication(IPC)
+The term derives from the common idea of a zombie, an undead person: the child process has "died" but has not yet been "reaped". Unlike normal processes, the `kill` command has no effect on a zombie.
 
-Interprocess communication (IPC) is a set of programming interfaces that allow a programmer to coordinate activities among different program processes that can run concurrently in an operating system. This allows a program to handle many user requests at the same time. Since even a single user request may result in multiple processes running in the operating system on the user's behalf, the processes need to communicate with each other. The IPC interfaces make this possible. Each IPC method has its own advantages and limitations so it is not unusual for a single program to use all of the IPC methods.
+### Inter-Process Communication (IPC)
 
-IPC methods include pipes and named pipes; message queueing; semaphores; shared memory; and sockets.
+Inter-process communication (IPC) is a set of programming interfaces that let a programmer coordinate activities among different processes that run concurrently in an operating system. This allows a program to handle many user requests at the same time. Since even a single user request may spawn multiple processes on the user's behalf, those processes need to communicate, and the IPC interfaces make that possible. Each IPC method has its own advantages and limitations, so it is not unusual for a single program to use several of them.
 
-### Thread
+IPC methods include pipes and named pipes, message queues, semaphores, shared memory, and sockets.
 
-#### What's Thread?
+## Thread
 
-In computer science, a thread of execution is the smallest sequence of programmed instructions that can be managed independently by a scheduler (typically as part of an operating system). The implementation of threads and processes differs from one operating system to another, but in most cases, a thread is a component of a process. Multiple threads can exist within the same process and share resources such as memory. In particular, the threads of a process share the latter's instructions (its code) and its context (the values that its variables reference at any given moment).
+### What Is a Thread?
 
-#### Multithreading
+A thread of execution is the smallest sequence of programmed instructions that can be managed independently by a scheduler (typically part of an operating system). The implementation of threads and processes differs from one OS to another, but in most cases a thread is a component of a process. Multiple threads can exist within the same process and share resources such as memory. In particular, the threads of a process share its instructions (the code) and its context (the values its variables reference at any given moment).
 
-Multithreading is mainly found in multitasking operating systems. Multithreading is a widespread programming and execution model that allows multiple threads to exist within the context of a single process. These threads share the process's resources but are able to execute independently. The threaded programming model provides developers with a useful abstraction of concurrent execution. Multithreading can also be applied to a single process to enable parallel execution on a multiprocessing system.
+### Multithreading
 
-On a single processor, multithreading is generally implemented by time-division multiplexing (as in multitasking): the processor (CPU) switches between different hardware threads. This context switching generally happens frequently enough that the user perceives the threads or tasks as running at the same time. On a multiprocessor or multi-core system, threads can be truly concurrent, with every processor or core executing a separate thread simultaneously. The operating system uses hardware threads to implement multi-processing. Hardware threads are different from the software threads mentioned earlier. Software threads are a pure software construct. The CPU has no notion of software threads and is unaware of their existence.
+Multithreading is a widespread programming and execution model that allows multiple threads to exist within the context of a single process. These threads share the process's resources but execute independently, giving developers a useful abstraction of concurrent execution. Multithreading can also be applied to a single process to enable parallel execution on a multiprocessing system.
 
-#### Drawbacks of Thread
+On a single processor, multithreading is generally implemented by time-division multiplexing (as in multitasking): the CPU switches between different threads. This context switching usually happens often enough that the user perceives the threads as running at the same time. On a multiprocessor or multi-core system, threads can be truly concurrent, with each core executing a separate thread simultaneously. Note that the hardware threads the OS uses to implement multiprocessing are distinct from the software threads described above; software threads are a pure software construct, and the CPU has no notion of their existence.
 
-  * **Synchronization:** Since threads share the same address space, the programmer must be careful to avoid race conditions and other non-intuitive behaviors. In order for data to be correctly manipulated, threads will often need to rendezvous in time in order to process the data in the correct order. Threads may also require mutually exclusive operations (often implemented using semaphores) in order to prevent common data from being simultaneously modified or read while in the process of being modified. Careless use of such primitives can lead to deadlocks.
-  * **Thread crashes Process:** An illegal operation performed by a thread crashes the entire process and so, one misbehaving thread can disrupt the processing of all the other threads in the application.
+### Drawbacks of Threads
 
-#### User-level Thread and Kernel-level Thread
+  * **Synchronization:** Because threads share the same address space, the programmer must be careful to avoid race conditions and other non-intuitive behavior. To manipulate data correctly, threads often need to coordinate in time so that operations happen in the right order, and they may require mutually exclusive operations (often implemented with semaphores) to prevent shared data from being modified and read simultaneously. Careless use of such primitives can lead to deadlocks.
+  * **A crashing thread takes down the process:** An illegal operation performed by one thread crashes the entire process, so a single misbehaving thread can disrupt every other thread in the application.
 
-There are two distinct models of thread controls, and they are user-level threads and kernel-level threads. The thread function library to implement user-level threads usually runs on top of the system in user mode. Thus, these threads within a process are invisible to the operating system. User-level threads have extremely low overhead and can achieve high performance in computation. However, using the blocking system calls like read(), the entire process would block. Also, the scheduling control by the thread runtime system may cause some threads to gain exclusive access to the CPU and prevent other threads from obtaining the CPU. Finally, access to multiple processors is not guaranteed since the operating system is not aware of the existence of these types of threads.
+### User-Level vs. Kernel-Level Threads
 
-On the other hand, kernel-level threads will guarantee multiple processor access but the computing performance is lower than user-level threads due to the load on the system. The synchronization and sharing of resources among threads are still less expensive than a multiple-process model, but more expensive than user-level threads. The thread function library available today is often implemented as a hybrid model, as having advantages from both user-level and kernel-level threads. The design consideration of thread packages today consists of how to minimize the system overhead while providing access to multiple processors.
+There are two distinct models of thread control: user-level threads and kernel-level threads. The thread library that implements user-level threads typically runs on top of the system in user mode, so these threads are invisible to the operating system. They have extremely low overhead and can achieve high performance for computation. However, a blocking system call such as `read()` blocks the entire process, and scheduling controlled by the thread runtime may let some threads monopolize the CPU and starve others. Access to multiple processors is also not guaranteed, since the OS is unaware that these threads exist.
 
-### How threads differ from processes
+Kernel-level threads, on the other hand, do guarantee access to multiple processors, but their computing performance is lower than user-level threads because of the added load on the system. Synchronizing and sharing resources among kernel-level threads is still cheaper than a multi-process model, though more expensive than with user-level threads. Many thread libraries today are implemented as a hybrid model that draws advantages from both, and the key design consideration is how to minimize system overhead while still providing access to multiple processors.
 
-  * processes are typically independent, while threads exist as subsets of a process
-  * processes carry considerably more state information than threads, whereas multiple threads within a process share process state as well as memory and other resources
-  * processes have separate address spaces, whereas threads share their address space
-  * processes interact only through system-provided inter-process communication mechanisms
-  * context switching between threads in the same process is typically faster than context switching between processes.
+## Process vs. Thread
 
-### Reference
+| Aspect | Process | Thread |
+| --- | --- | --- |
+| Independence | Typically independent | Exists as a subset of a process |
+| State | Carries considerably more state information | Shares process state, memory, and other resources with sibling threads |
+| Address space | Has its own separate address space | Shares the process's address space |
+| Communication | Interacts only through OS-provided IPC mechanisms | Communicates directly via shared memory |
+| Context switching | Slower, since more state must be saved and restored | Faster between threads in the same process |
 
-  * http://en.wikipedia.org/wiki/Process_(computing)
-  * http://en.wikipedia.org/wiki/Orphan_process
-  * http://en.wikipedia.org/wiki/Zombie_process
-  * http://en.wikipedia.org/wiki/Inter-process_communication
-  * http://en.wikipedia.org/wiki/Thread_(computing)
-  * http://wwwold.ece.utep.edu/research/webfuzzy/docs/kk-thesis/kk-thesis-html/node35.html
+## References
 
- [1]: /2014/09/Process-States.webp
+  * [Process (computing) (Wikipedia)](https://en.wikipedia.org/wiki/Process_%28computing%29)
+  * [Orphan process (Wikipedia)](https://en.wikipedia.org/wiki/Orphan_process)
+  * [Zombie process (Wikipedia)](https://en.wikipedia.org/wiki/Zombie_process)
+  * [Inter-process communication (Wikipedia)](https://en.wikipedia.org/wiki/Inter-process_communication)
+  * [Thread (computing) (Wikipedia)](https://en.wikipedia.org/wiki/Thread_%28computing%29)

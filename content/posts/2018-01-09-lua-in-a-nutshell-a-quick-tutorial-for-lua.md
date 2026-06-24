@@ -12,13 +12,13 @@ tags:
   - Lua
 ---
 
-I'm reading source code written with Torch these days. [Torch](http://torch.ch/) is a well-known deep learning framework written by Lua.
+I'm reading source code written with Torch these days. [Torch](http://torch.ch/) is a well-known deep learning framework written in Lua.
 
-So I summarize the grammar of it and provide a quick tutorial here.
+So I summarize its grammar and provide a quick tutorial here.
 
-### Run
+### Getting Started
 
-As we know, Lua is a C-like language. Therefore, it is case-sensitive.
+Like many languages, Lua is case-sensitive.
 
 The following code outputs "Hello World" with Lua. Note that the semicolon at the end of a line is optional, like JavaScript.
 
@@ -26,7 +26,7 @@ The following code outputs "Hello World" with Lua. Note that the semicolon at th
 print('Hello World')
 ```
 
-You can use the interrupter of Lua in the command line:
+You can use the interpreter of Lua in the command line:
 
 ```plain
 ➜  ~ lua
@@ -42,7 +42,7 @@ Also, you can run a Lua script with a file in the command line:
 lua hello.lua
 ```
 
-### Grammar
+### Basics
 
 #### Comment
 
@@ -57,7 +57,7 @@ lua hello.lua
 
 #### Variables
 
-The numbers in Lua are all doubles with 64 bits. And you can use the&nbsp;<g class="gr_ gr\_4 gr-alert gr\_gramm gr\_inline\_cards gr\_run\_anim Grammar only-ins replaceWithoutSep" id="4" data-gr-id="4">following</g> expressions:
+The numbers in Lua are all doubles with 64 bits. And you can use the following expressions:
 
 ```lua
 num = 1024
@@ -98,7 +98,7 @@ The `NULL` in C is represented with `nil` in Lua. When you try to get values fro
 v = UndefinedVariable
 ```
 
-`false` and `nil` represent false for a boolean value in Lua. Other values including `` represent true for a boolean value.
+`false` and `nil` represent false for a boolean value in Lua. Other values, including `0` and `''`, represent true for a boolean value.
 
 By the way, all variables are global variables unless declared explicitly:
 
@@ -114,9 +114,9 @@ local localVar = 'local variable'
 ```lua
 if age == 40 and sex == 'Male' then
     print('40-year-old man is a flower (:')
-elseif age &gt; 60 and sex ~= 'Female' then
+elseif age > 60 and sex ~= 'Female' then
     print('The elder')
-elseif age &lt; 20 then
+elseif age < 20 then
     print('Too young, too naive!')
 else
     local age = io.read()
@@ -135,7 +135,7 @@ Besides `if-else` statements, we also present some other grammar of Lua:
 ```lua
 sum = 0
 num = 1
-while num &lt;= 100 do
+while num <= 100 do
     sum = sum + num
     num = num + 1
 end
@@ -179,7 +179,7 @@ sum = 2
 repeat
    sum = sum ^ 2 -- Equivalent to sum = sum * sum
    print(sum)
-until sum &gt;1000
+until sum >1000
 ```
 
 ### Functions
@@ -188,7 +188,7 @@ until sum &gt;1000
 
 ```lua
 function fib(n)
-  if n &lt; 2 then return 1 end
+  if n < 2 then return 1 end
   return fib(n - 2) + fib(n - 1)
 end
 ```
@@ -205,8 +205,8 @@ function newCounter()
 end
   
 c1 = newCounter()
-print(c1())  --&gt; 1
-print(c1())  --&gt; 2
+print(c1())  --> 1
+print(c1())  --> 2
 ```
 
 And here's another example:
@@ -218,8 +218,8 @@ end
   
 power2 = myPower(2)
 power3 = myPower(3)
-print(power2(4)) --&gt; 4^2
-print(power3(5)) --&gt; 5^3
+print(power2(4)) --> 4^2
+print(power3(5)) --> 5^3
 ```
 
 #### The Return Values of Functions
@@ -230,7 +230,7 @@ Like Python, you can assign multiple values in one statement, for example:
 a, b, c = 1, 2, 3, 4
 ```
 
-Please note that the fourth value will be ignored since there're only three variables.
+Please note that the fourth value will be ignored since there are only three variables.
 
 The functions in Lua can return multiple values:
 
@@ -343,7 +343,7 @@ And we are about to add them together. However, we cannot add them together with
 ```lua
 fractionOperations={}
 function fractionOperations.__add(f1, f2)
-    ret = {}
+    local ret = {}
     ret.numerator = f1.numerator * f2.denominator + f2.numerator * f1.denominator
     ret.denominator = f1.denominator * f2.denominator
     return ret
@@ -359,24 +359,24 @@ And now, you can add them together as follows:
 frac = fraction1 + fraction2
 ```
 
-The `__add` metamethod corresponds to the operator `+`. Other metamethods are listed as following:
+The `__add` metamethod corresponds to the operator `+`. Other metamethods are listed as follows:
 
 ```lua
-__add(a, b)               -&gt; Corresponds to a + b
-__sub(a, b)               -&gt; Corresponds to a - b
-__mul(a, b)               -&gt; Corresponds to a * b
-__div(a, b)               -&gt; Corresponds to a / b
-__mod(a, b)               -&gt; Corresponds to a % b
-__pow(a, b)               -&gt; Corresponds to a ^ b
-__unm(a)                  -&gt; Corresponds to -a
-__concat(a, b)            -&gt; Corresponds to a .. b
-__len(a)                  -&gt; Corresponds to #a
-__eq(a, b)                -&gt; Corresponds to a == b
-__lt(a, b)                -&gt; Corresponds to a &lt; b
-__le(a, b)                -&gt; Corresponds to a &lt;= b
-__index(a, b)             -&gt; Corresponds to a.b
-__newindex(a, b, c)       -&gt; Corresponds to a.b = c
-__call(a, ...)            -&gt; Corresponds to a(...)
+__add(a, b)               -> Corresponds to a + b
+__sub(a, b)               -> Corresponds to a - b
+__mul(a, b)               -> Corresponds to a * b
+__div(a, b)               -> Corresponds to a / b
+__mod(a, b)               -> Corresponds to a % b
+__pow(a, b)               -> Corresponds to a ^ b
+__unm(a)                  -> Corresponds to -a
+__concat(a, b)            -> Corresponds to a .. b
+__len(a)                  -> Corresponds to #a
+__eq(a, b)                -> Corresponds to a == b
+__lt(a, b)                -> Corresponds to a < b
+__le(a, b)                -> Corresponds to a <= b
+__index(a, b)             -> Corresponds to a.b
+__newindex(a, b, c)       -> Corresponds to a.b = c
+__call(a, ...)            -> Corresponds to a(...)
 ```
 
 ### Object-oriented Programming
@@ -426,7 +426,7 @@ someone = Person:new{name="Someone", handsome=false}
 print(someone:toString())
 ```
 
-The following code gives an example of inherit in Lua:
+The following code gives an example of inheritance in Lua:
 
 ```lua
 Student = Person:new()
@@ -452,7 +452,7 @@ For example, we have a Lua script named `hello.lua` with the following content:
 print("Hello, World!")
 ```
 
-Once we use `require("hello")`, you will get "Hello, World" on your screen. Please note that the script will be executed ONLY once no matter how many times you `require` this script.
+Once we use `require("hello")`, you will get "Hello, World!" on your screen. Please note that the script will be executed ONLY once no matter how many times you `require` this script.
 
 If you want the script to be executed every time, you can use `dofile` function instead. And if you want to load a Lua script without being executed, you can use `loadfile` function.
 

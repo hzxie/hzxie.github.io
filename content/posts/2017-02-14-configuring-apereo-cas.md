@@ -1,279 +1,219 @@
 ---
-title: Configuring Apereo CAS
+title: Single Sign-On with Apereo CAS
 slug: configuring-apereo-cas
 author: Haozhe Xie
 type: post
 date: 2017-02-14T14:04:16+00:00
-readingTime: 7
+readingTime: 8
 featureImg: /2017/02/apereo-cas-thumbnail.webp
 categories:
   - Web Development
 tags:
   - Java
-  - Spring MVC
-  - Spring MVC
+  - Single Sign-On
 ---
-This tutorial is designed to help a new CAS user to set up the Apereo CAS server and client to their applications. The code of this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/apereo-cas-webapp).
+This tutorial walks a newcomer through standing up an [Apereo CAS](https://www.apereo.org/projects/cas) server for single sign-on and wiring a Java web application to it as a client. The complete CAS 7.1 server is available as a companion WAR overlay on [GitLab](https://gitlab.com/hzxie/apereo-cas-webapp).
+
+> **Note:** This post has been rewritten for Apereo CAS 7.x. It was originally written for CAS 4.x, which you set up by copying the server source and hand-editing a pile of XML files (`deployerConfigContext.xml`, `ticketGrantingTicketCookieGenerator.xml`, …). CAS has changed completely since: the `org.jasig.cas` packages became `org.apereo.cas`, and the server is now built as a **Spring Boot WAR overlay** configured through a single `cas.properties` file.
 
 ### What's CAS?
 
-Enterprise Single Sign-On - CAS provides a friendly open source community that actively supports and contributes to the project. While the project is rooted in higher-ed open source, it has grown to an international audience spanning Fortune 500 companies and small special-purpose installations.
+CAS (Central Authentication Service) is an enterprise single sign-on server. A user logs in once, at the CAS server, and every application that trusts that server lets them in without asking for credentials again. The project started in higher education and is now used everywhere from small installations to Fortune 500 companies.
 
-CAS provides enterprise single sign-on service for the Web:
+What you get out of the box:
 
-  * An open and well-documented protocol
-  * An open-source Java server component
-  * Pluggable authentication support (LDAP, database, X.509, 2-factor)
-  * Support for multiple protocols (CAS, SAML, OAuth, OpenID)
-  * A library of clients for Java, .Net, PHP, Perl, Apache, uPortal, and others
-  * Integrates with uPortal, BlueSocket, TikiWiki, Mule, Liferay, Moodle, and others
-  * Community documentation and implementation support
-  * An extensive community of adopters
+  * An open, well-documented protocol (the CAS protocol), plus support for SAML, OAuth, and OpenID Connect
+  * A Java server component you deploy yourself
+  * Pluggable authentication: LDAP, database (JDBC), X.509, multi-factor, and more
+  * Client libraries for Java, .NET, PHP, Apache, and others
 
-### Setup Aperro CAS Server
+### How CAS single sign-on works
 
-#### Download Source Code
+Before configuring anything, it helps to know the round trip you are setting up:
 
-Before start, you need to download the source code from the [Git repo](https://gitlab.com/hzxie/apereo-cas-webapp). In this tutorial, we are about to use the 4.x release.
+  1. A user hits a protected page in your application. The CAS **client** sees there is no session and redirects the browser to the CAS server's `/login` page.
+  2. The user authenticates at the CAS server. The server stores a *Ticket-Granting Ticket* (TGT) in a cookie so it won't ask again, and redirects the browser back to your app with a one-time *Service Ticket* (`?ticket=ST-...`) in the URL.
+  3. The client takes that Service Ticket, calls the CAS server *behind the scenes* to validate it, and, if valid, establishes a local session.
 
-### Create Maven Project
+Everything below is just teaching each side how to play its part: the server (who can log in, which apps are allowed) and the client (how to hand off to the server and validate tickets).
 
-After the download completes, uncompress the source code and copy `cas-server-webapp/src/main/webapp` and `cas-server-webapp/src/main/resources` to `webapp` and `resources` folder of the new created Maven project respectively.
+### Setting up the CAS server
 
-### Setup Maven Dependencies
+Modern CAS is **not** an application you download and unzip. You generate a thin Gradle project, the *WAR overlay*, that pulls CAS in as a dependency and lets you layer your own configuration and modules on top. This keeps your customizations cleanly separated from the upstream code, so upgrades are mostly a version bump.
 
-Setup Maven dependencies in `pom.xml` as following:
+#### 1. Generate the WAR overlay
 
-```xml
-<properties>
-    <spring.version>4.2.3.RELEASE</spring.version>
-    <cas-server.version>4.1.10</cas-server.version>
-    <cs.dir>${project.parent.basedir}</cs.dir>
-</properties>
-<repositories>
-    <repository>
-        <id>codelds</id>
-        <url>https://code.lds.org/nexus/content/groups/main-repo</url>
-    </repository>
-</repositories>
-<dependencies>
-    <dependency>
-        <groupId>org.jasig.cas</groupId>
-        <artifactId>cas-server-webapp-support</artifactId>
-        <version>${cas-server.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.jasig.cas</groupId>
-        <artifactId>cas-server-support-jdbc</artifactId>
-        <version>${cas-server.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-core</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-beans</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-context</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-tx</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-web</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-webmvc</artifactId>
-        <version>${spring.version}</version>
-    </dependency>
-    <dependency>
-        <groupId>com.ryantenney.metrics</groupId>
-        <artifactId>metrics-spring</artifactId>
-        <version>3.0.1</version>
-    </dependency>
-    <dependency>
-        <groupId>com.oracle</groupId>
-        <artifactId>ojdbc7</artifactId>
-        <version>12.1.0.2</version>
-    </dependency>
-    <!-- JSTL Tags -->
-    <dependency>
-        <groupId>jstl</groupId>
-        <artifactId>jstl</artifactId>
-        <version>1.2</version>
-    </dependency>
-    <dependency>
-        <groupId>taglibs</groupId>
-        <artifactId>standard</artifactId>
-        <version>1.1.2</version>
-    </dependency>
-    <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>jsp-api</artifactId>
-        <version>2.0</version>
-        <scope>provided</scope>
-    </dependency>
-    <dependency>
-        <groupId>org.jasig.cas</groupId>
-        <artifactId>cas-server-security-filter</artifactId>
-        <version>2.0.4</version>
-    </dependency>
-    <dependency>
-        <groupId>com.alibaba</groupId>
-        <artifactId>druid</artifactId>
-        <version>1.0.22</version>
-    </dependency>
-    <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>servlet-api</artifactId>
-        <version>2.5</version>
-        <scope>provided</scope>
-    </dependency>
-</dependencies>
+Grab the official template (or generate one from the [CAS Initializr](https://github.com/apereo/cas-overlay-template)) and check out the branch matching the CAS version you want:
+
+```bash
+git clone --branch 7.1 https://github.com/apereo/cas-overlay-template.git cas
+cd cas
 ```
 
-### HTTP Support
+#### 2. Add the modules you need
 
-**We strongly recommend you use HTTPS in the production environment!** But in the development environment, you may want to use HTTP. You need to edit `WEB-INF/spring-configuration/ticketGrantingTicketCookieGenerator.xml` as following:
+CAS ships as dozens of optional modules; the base overlay includes almost nothing on purpose. Declare the features you want in `build.gradle`. For database login and file-based service registration we need two:
 
-```plain
-<bean id="ticketGrantingTicketCookieGenerator"
-    class="org.jasig.cas.web.support.CookieRetrievingCookieGenerator"
-          c:casCookieValueManager-ref="cookieValueManager"
-          p:cookieSecure="false"  <!-- Edit this value -->
-          p:cookieMaxAge="-1"
-          p:cookieName="TGC"
-          p:cookiePath=""/>
+```gradle
+dependencies {
+    // Authenticate users against a relational database
+    implementation "org.apereo.cas:cas-server-support-jdbc"
+    // Register trusted applications as JSON files
+    implementation "org.apereo.cas:cas-server-support-json-service-registry"
+    // JDBC driver for your database (MySQL shown here)
+    runtimeOnly "com.mysql:mysql-connector-j"
+}
 ```
 
-And `WEB-INF/deployerConfigContext.xml`:
+You don't pin versions; the CAS BOM keeps every module in lockstep with the CAS version from step 1.
 
-```xml
-<bean id="proxyAuthenticationHandler"
-    class="org.jasig.cas.authentication.handler.support.HttpBasedServiceCredentialsAuthenticationHandler"
-    p:requireSecure="false" <!-- Add this attribute -->
-    p:httpClient-ref="supportsTrustStoreSslSocketFactoryHttpClient" />
+#### 3. Authenticate against a database
+
+CAS configuration lives in `etc/cas/config/cas.properties`. Suppose users are stored in a `users` table:
+
+| Column   | Type         |
+| -------- | ------------ |
+| username | VARCHAR(255) |
+| password | VARCHAR(255) |
+
+Tell CAS how to reach the database and how to verify a password:
+
+```properties
+# Where the users live
+cas.authn.jdbc.query[0].url=jdbc:mysql://localhost:3306/cas?useSSL=false
+cas.authn.jdbc.query[0].user=cas
+cas.authn.jdbc.query[0].password=changeit
+cas.authn.jdbc.query[0].driver-class=com.mysql.cj.jdbc.Driver
+cas.authn.jdbc.query[0].dialect=org.hibernate.dialect.MySQLDialect
+
+# The query receives the username and must return the password column
+cas.authn.jdbc.query[0].sql=SELECT * FROM users WHERE username = ?
+cas.authn.jdbc.query[0].field-password=password
+
+# How the stored password was hashed
+cas.authn.jdbc.query[0].password-encoder.type=BCRYPT
 ```
 
-### Database Configuration
+A couple of things worth calling out. The `[0]` is an index: CAS lets you chain several authentication sources, and this is just the first. And note `password-encoder.type=BCRYPT`: the original version of this post used `MD5`, which is no longer safe for storing passwords. Hash new passwords with BCrypt (or PBKDF2/SCrypt) and let CAS compare against that.
 
-The structure of the user table (named `users`) is listed below:
+#### 4. Register your applications
 
-| Field Name | Field Type |
-| ---------- | ---------- |
-| username   | VARCHAR2   |
-| password   | VARCHAR2   | 
+CAS will only issue tickets to applications it has been told to trust. With the JSON service registry, each trusted app is a file under `etc/cas/services/`. The file name follows the convention `serviceName-id.json`, e.g. `MyApplication-10000001.json`:
 
-To add database support, you need to edit `WEB-INF/deployerConfigContext.xml`. Just change the following lines
-
-```xml
-<bean id="primaryAuthenticationHandler"
-      class="org.jasig.cas.authentication.AcceptUsersAuthenticationHandler">
-    <property name="users">
-        <map>
-            <entry key="casuser" value="Mellon"/>
-        </map>
-    </property>
+```json
+{
+  "@class": "org.apereo.cas.services.CasRegisteredService",
+  "serviceId": "^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?/.*",
+  "name": "MyApplication",
+  "id": 10000001,
+  "description": "Local development application",
+  "evaluationOrder": 10
+}
 ```
 
-to
+`serviceId` is a regex matched against the URL the app asks CAS to redirect back to. The pattern above accepts anything running on `localhost`. **In production, lock this down to your real `https://` hosts.** `evaluationOrder` decides which definition wins when several patterns match.
 
-```xml
-<!-- Replace driverClassName to MySQL Connector if you're using MySQL -->
-<!-- Replace url, username, password to yours -->
-<bean id="dataSource" class="com.alibaba.druid.pool.DruidDataSource"
-    init-method="init" destroy-method="close">
-    <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
-    <property name="url" value="jdbc:oracle:thin:@localhost:1521/xe" />
-    <property name="username" value="Your-Username" />
-    <property name="password" value="Your-Password" />
-</bean>
-<bean id="MD5PasswordEncoder" class="org.jasig.cas.authentication.handler.DefaultPasswordEncoder">
-    <constructor-arg index="0" value="MD5" />
-</bean>
-<bean id="primaryAuthenticationHandler"
-      class="org.jasig.cas.adaptors.jdbc.QueryDatabaseAuthenticationHandler">
-    <property name="dataSource" ref="dataSource" />
-    <property name="passwordEncoder" ref="MD5PasswordEncoder"/>
-    <property name="sql" value="select password from users where username = ?" />
-</bean>
+Point CAS at the directory in `cas.properties`:
+
+```properties
+cas.service-registry.json.location=file:/etc/cas/services
 ```
 
-Finally, we need to set up the applications that authenticate via this CAS server. Replace the following lines in `WEB-INF/deployerConfigContext.xml`:
+#### 5. Build and run
 
-```xml
-<bean id="serviceRegistryDao" class="org.jasig.cas.services.JsonServiceRegistryDao"
-    c:configDirectory="${service.registry.config.location:classpath:services}" />
+Copy your config into place and start the embedded server:
+
+```bash
+./gradlew copyCasConfiguration   # copies etc/ to /etc/cas
+./gradlew createKeystore         # self-signed cert for HTTPS (password: changeit)
+./gradlew run                    # or: ./gradlew clean build && java -jar build/libs/cas.war
 ```
 
-to
+CAS comes up at **`https://localhost:8443/cas`**. Because the certificate is self-signed, your browser will warn you the first time; accept it for local development. Modern CAS assumes HTTPS throughout; if you genuinely need the ticket-granting cookie to survive a plain-HTTP service during development, set `cas.tgc.secure=false`, but don't carry that into production.
 
-```xml
-<bean id="serviceRegistryDao" class="org.jasig.cas.services.InMemoryServiceRegistryDaoImpl"
-    p:registeredServices-ref="registeredServicesList" />
-<util:list id="registeredServicesList">
-    <bean class="org.jasig.cas.services.RegexRegisteredService">
-        <property name="id" value="10000001"/>
-        <property name="name" value="Your Service Name"/>
-        <property name="description" value="Your Service Description"/>
-        <property name="serviceId" value="^(http?|https?|imaps?)://((127\.0\.0\.1)|(localhost))(:[\d]+)?/.*"/>
-        <property name="evaluationOrder" value="10000001"/>
-    </bean>
-</util:list>
-```
+### Connecting a client application
 
-### Setup Aperro CAS Client
-
-It's easier to set up CAS clients in the application. First of all, you need to add the dependency to `pom.xml`:
+The server is useless until an app talks to it. The [Java CAS Client](https://github.com/apereo/java-cas-client) is a small set of servlet filters that handle the redirect-and-validate dance for you. Add it to your application's `pom.xml`:
 
 ```xml
 <dependency>
-    <groupId>org.jasig.cas.client</groupId>
+    <groupId>org.apereo.cas.client</groupId>
     <artifactId>cas-client-core</artifactId>
-    <version>3.4.1</version>
+    <version>4.0.2</version> <!-- check Maven Central for the latest 4.x -->
 </dependency>
 ```
 
-Then, add the following lines in `web.xml`:
+> The group ID changed from `org.jasig.cas.client` (used in the original post) to `org.apereo.cas.client`, and the 4.x line targets Java 17. If you already use Spring Security or [pac4j](https://www.pac4j.org/docs/clients/cas.html) in your app, both have first-class CAS support and may be a better fit than wiring filters by hand.
+
+Then declare the filters in `web.xml`. The minimum useful chain is two filters: one that redirects unauthenticated users to CAS, and one that validates the ticket CAS sends back. **Order matters**: the validation filter must come before the authentication filter:
 
 ```xml
+<!-- 1. Validates the Service Ticket that CAS appends to the callback URL -->
 <filter>
-    <filter-name>CAS Authentication Filter</filter-name>
-    <filter-class>org.jasig.cas.client.authentication.AuthenticationFilter</filter-class>
+    <filter-name>CAS Validation Filter</filter-name>
+    <filter-class>org.apereo.cas.client.validation.Cas30ProxyReceivingTicketValidationFilter</filter-class>
     <init-param>
-        <param-name>casServerLoginUrl</param-name>
-        <param-value>http://localhost/cas/login</param-value>
-    </init-param>
-    <init-param>
-        <param-name>casServerLogoutUrl</param-name>
-        <param-value>http://localhost/cas/logout</param-value>
+        <param-name>casServerUrlPrefix</param-name>
+        <param-value>https://localhost:8443/cas</param-value>
     </init-param>
     <init-param>
         <param-name>serverName</param-name>
-        <param-value>localhost</param-value>
+        <param-value>http://localhost:8080</param-value>
     </init-param>
 </filter>
+
+<!-- 2. Redirects users without a session to the CAS login page -->
+<filter>
+    <filter-name>CAS Authentication Filter</filter-name>
+    <filter-class>org.apereo.cas.client.authentication.AuthenticationFilter</filter-class>
+    <init-param>
+        <param-name>casServerLoginUrl</param-name>
+        <param-value>https://localhost:8443/cas/login</param-value>
+    </init-param>
+    <init-param>
+        <param-name>serverName</param-name>
+        <param-value>http://localhost:8080</param-value>
+    </init-param>
+</filter>
+
+<!-- 3. Exposes the authenticated user via request.getRemoteUser() -->
+<filter>
+    <filter-name>CAS HttpServletRequest Wrapper Filter</filter-name>
+    <filter-class>org.apereo.cas.client.util.HttpServletRequestWrapperFilter</filter-class>
+</filter>
+
+<filter-mapping>
+    <filter-name>CAS Validation Filter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
 <filter-mapping>
     <filter-name>CAS Authentication Filter</filter-name>
     <url-pattern>/*</url-pattern>
 </filter-mapping>
+<filter-mapping>
+    <filter-name>CAS HttpServletRequest Wrapper Filter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
 ```
+
+Two values do all the work here: `casServerUrlPrefix`/`casServerLoginUrl` point at the server you started above, and `serverName` is **your application's** own base URL; it's what CAS redirects back to, and it must match a `serviceId` pattern you registered in step 4.
+
+### Verifying the flow
+
+With both sides running, you can walk the round trip end to end:
+
+  1. Visit any page in your application. Because you have no session, the authentication filter bounces you to `https://localhost:8443/cas/login`.
+  2. Log in with a user from your database. CAS validates the password, drops its TGT cookie, and redirects back to your app with `?ticket=ST-...`.
+  3. The validation filter exchanges that ticket with the CAS server, your session is established, and the `ticket` parameter disappears from the URL.
+  4. From now on, `request.getRemoteUser()` returns the logged-in username, and any *other* app trusting the same server will let the user straight in, no second login. That's the single sign-on payoff.
+
+If a login loops back to the CAS page instead of returning, it almost always means your app's `serverName` doesn't match a registered `serviceId`; revisit step 4.
 
 ### References
 
-  * http://blog.csdn.net/heavenick/article/details/51916663
-  * http://blog.csdn.net/heavenick/article/details/51923361
-  * https://my.oschina.net/yxzterry/blog/746189
-  * https://www.apereo.org/projects/cas
-  * https://github.com/apereo/java-cas-client
+  * [Apereo CAS documentation](https://apereo.github.io/cas/)
+  * [WAR Overlay installation](https://apereo.github.io/cas/development/installation/WAR-Overlay-Installation.html)
+  * [Database authentication](https://apereo.github.io/cas/development/authentication/Database-Authentication-Query.html)
+  * [JSON service registry](https://apereo.github.io/cas/development/services/JSON-Service-Management.html)
+  * [CAS overlay template](https://github.com/apereo/cas-overlay-template)
+  * [Java CAS Client](https://github.com/apereo/java-cas-client)

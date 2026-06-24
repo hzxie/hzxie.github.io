@@ -2,7 +2,7 @@
 title: "Always Moving: 6D Poses for a Wearable Fisheye Rig"
 author: Haozhe Xie
 type: post
-date: 2026-07-01T23:20:00+09:00
+date: 2026-07-02T23:20:00+09:00
 readingTime: 14
 featureImg: /2026/07/homie-pose-thumbnail.webp
 latex: true
@@ -47,8 +47,8 @@ And the part that kills it for *our* goal:
 |------|-------------------------------|------|
 | front_left  | 4.3% | only the first and last ~20% |
 | front_right | 4.6% | only the first and last ~20% |
-| back_left   | ~0% (max 2 tags) | — |
-| back_right  | ~0% (max 2 tags) | — |
+| back_left   | ~0% (max 2 tags) | never |
+| back_right  | ~0% (max 2 tags) | never |
 
 The board is visible only at the start and end and **nowhere across the middle of the take**. That's the natural behavior of glancing at a reference, doing the task, glancing again. A vision trajectory would be pinned at both ends and left to drift unobserved across the entire task in between. That middle is exactly the part we care about, and exactly the part with no anchor to validate against.
 

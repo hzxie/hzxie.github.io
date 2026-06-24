@@ -12,38 +12,26 @@ tags:
   - Java
   - Spring MVC
   - Unit Testing
-  - Spring MVC
 ---
-In this post, we described how to use JUnit 5 to test your Spring MVC application with Maven.
+In this post, we describe how to use JUnit 5 to test your Spring MVC application with Maven. Before diving into the `pom.xml`, it helps to know that JUnit 5 is not a single library but three sub-projects: the **Platform** (the foundation that discovers and launches tests), **Jupiter** (the new programming and extension model you actually write tests against), and **Vintage** (a backward-compatible engine that still runs your old JUnit 3/4 tests). This split is what makes the Maven coordinates below, and the `SpringExtension` we plug in later, much less mysterious.
+
+> **Note:** This post has been **updated for Spring 5+**, where JUnit 5 support is built into `spring-test`. It was originally written for the early JUnit 5.1 days, when you needed a pile of workarounds (the `spring-test-junit5` bridge, the JitPack repository, and a custom Surefire provider), none of which are necessary anymore.
 
 ### Setup Maven Dependencies
 
-We can get the required dependencies by declaring the `junit-jupiter-api` (version 5.x) dependency in our `pom.xml` file. 
-This dependency provides the public API for writing tests and extensions.
+We can get the required dependencies by declaring the `junit-jupiter` (version 5.x) aggregator dependency in our `pom.xml` file. 
+This single artifact transitively pulls in `junit-jupiter-api` (the public API for writing tests), `junit-jupiter-engine` (the test engine), and `junit-jupiter-params` (parameterized tests).
 
 ```xml
 <dependency>
     <groupId>org.junit.jupiter</groupId>
-    <artifactId>junit-jupiter-engine</artifactId>
-    <version>5.1.0</version>
+    <artifactId>junit-jupiter</artifactId>
+    <version>5.10.2</version>
     <scope>test</scope>
 </dependency>
 ```
 
-If we are using an IDE that is bundled with an older JUnit 5 version, it throws an exception when we try to run our unit tests by using our IDE. We can fix this problem by adding the following dependency to our POM file:
-
-```xml
-<dependency>
-    <groupId>org.junit.platform</groupId>
-    <artifactId>junit-platform-launcher</artifactId>
-    <version>1.1.0</version>
-    <scope>test</scope>
-</dependency>
-```
-
-The `junit-platform-launcher` provides a public API for configuring and launching tests. The API is typically used by IDEs and build tools.
-
-To test the Spring application, we need to add the following dependencies:
+To test the Spring application, we only need `spring-test`. Since Spring 5, it ships the `SpringExtension` for JUnit 5 out of the box, so no extra bridge library is required:
 
 ```xml
 <dependency>
@@ -52,51 +40,21 @@ To test the Spring application, we need to add the following dependencies:
     <version>${spring.version}</version>
     <scope>test</scope>
 </dependency>
-<dependency>
-    <groupId>com.github.sbrannen</groupId>
-    <artifactId>spring-test-junit5</artifactId>
-    <version>1.0.3</version>
-    <scope>test</scope>
-</dependency>
 ```
 
-The `spring-test-junit5` doesn't exist in the Maven Central Repository but `jitpack.io`. So we need to add the following repository to `pom.xml`:
-
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-```
+Both dependencies use `<scope>test</scope>`, which keeps them off your application's runtime classpath; they are available only when compiling and running tests, never shipped with the deployed app.
 
 After we have declared the required dependencies, we need to configure the `Maven Surefire Plugin`. Let’s find out how we can do it.
 
 ### Configure Maven Surefire Plugin
 
-We have to declare the `maven-surefire-plugin` (version 2.19.1) in our `pom.xml` file and configure the dependencies of this plugin. 
-**Please note that the latest version (2.20.1) doesn't work well with JUnit 5**.
-
-We have to declare the following plugin in `plugins` section in `pom.xml`:
+Surefire is the Maven plugin that runs your unit tests during the `test` phase of the build (i.e. when you call `mvn test`). It has native JUnit 5 support since version 2.22.0, so we no longer need to add the `junit-platform-surefire-provider` or any extra plugin dependencies. We just declare a recent version of the plugin:
 
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-surefire-plugin</artifactId>
-    <version>2.19.1</version>
-    <dependencies>
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-surefire-provider</artifactId>
-            <version>1.1.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>5.1.0</version>
-        </dependency>
-    </dependencies>
+    <version>3.2.5</version>
 </plugin>
 ```
 
@@ -109,10 +67,9 @@ Before we can write unit tests that use JUnit 5, we have to know these two thing
   * The src/test/java directory contains the source code of our unit tests.
   * The src/test/resources directory contains the resources of our unit tests.
 
-Let’s create a new test class and add one test method to create a class. A simple test case can be written as follows:
+Let’s create a new test class and add a test method to it. A simple test case can be written as follows:
 
 ```java
-import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -132,6 +89,9 @@ import java.util.Date;
 @Transactional
 @ContextConfiguration({ "classpath:test-spring-context.xml" })
 public class SampleTest {
+    @Autowired
+    private EmailValidationMapper emailValidationMapper;
+ 
     @BeforeAll
     public static void setUp() {
         // Do something before all tests
@@ -156,16 +116,27 @@ public class SampleTest {
         };
         Assertions.assertThrows(org.springframework.dao.DataIntegrityViolationException.class, e);
     }
- 
-    @Autowired
-    private EmailValidationMapper emailValidationMapper;
 }
 ```
 
+There is a lot going on in this small class, so let’s unpack what makes it a *Spring-aware* JUnit 5 test. The three class-level annotations are what wire Spring into the test:
+
+  * **`@ExtendWith(SpringExtension.class)`** is the bridge between the two frameworks. It tells JUnit 5 to start a Spring `TestContext`, which loads your beans and enables dependency injection inside the test. This single annotation replaces JUnit 4’s `@RunWith(SpringJUnit4ClassRunner.class)`.
+  * **`@ContextConfiguration({ "classpath:test-spring-context.xml" })`** points Spring at the configuration that defines the beans for the test, here an XML context on the classpath. You can pass `@Configuration` classes instead of XML if you prefer.
+  * **`@Transactional`** wraps each test method in a transaction that is *rolled back* once the test finishes. This keeps tests isolated: `testDatabaseQuery()` can hit the database without polluting it for the next test.
+
+With that context in place, `@Autowired` injects a Spring bean (the `EmailValidationMapper`) straight into the test, exactly as it would in production code.
+
+The remaining annotations are pure JUnit 5. Note that they all live under `org.junit.jupiter.api.*` now, rather than JUnit 4’s `org.junit.*`:
+
+  * **`@BeforeAll` / `@AfterAll`** run once, before and after the *entire* class, and because they run at the class level, they must be `static`. When you instead need setup that runs around *every* test method, use **`@BeforeEach` / `@AfterEach`** (the renamed JUnit 4 `@Before` / `@After`).
+  * **`@Test`** marks a test method, and assertions are static methods on the `Assertions` class. `testAdd()` uses `assertEquals(expected, actual)`, while `testDatabaseQuery()` uses `assertThrows(...)`, a JUnit 5 addition that takes the expected exception type plus an `Executable` lambda and fails unless that lambda throws it. This is much cleaner than JUnit 4’s `@Test(expected = ...)` attribute, which could not assert *which* statement threw.
+
+Run `mvn test` and Surefire will discover and execute both methods.
+
 ### References
 
-  * https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/
-  * https://stackoverflow.com/questions/41747849/junit-5-and-spring-framework-4-3-x
-  * https://stackoverflow.com/questions/40268446/junit-5-how-to-assert-an-exception-is-thrown/42189160
-  * https://stackoverflow.com/questions/36970384/surefire-is-not-picking-up-junit-5-tests
-  * https://junit.org/junit5/docs/5.1.0/api/org/junit/jupiter/api/BeforeAll.html
+  * [JUnit 5 Tutorial: Running Unit Tests With Maven](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/)
+  * [Testing with JUnit Jupiter (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension)
+  * [Using JUnit 5 Platform (Maven Surefire Plugin)](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html)
+  * [JUnit 5 User Guide](https://docs.junit.org/current/user-guide/)

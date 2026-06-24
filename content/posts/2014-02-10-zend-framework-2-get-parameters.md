@@ -13,7 +13,9 @@ tags:
   - Zend Framework
 ---
 
-The easiest way to do that would be to use the [Params plugin][1], introduced in beta5. It has utility methods to make it easy to access different types of parameters. As always, reading [the tests][2] can prove valuable to understand how something is supposed to be used.
+The easiest way to read request parameters in a Zend Framework 2 controller is the [Params plugin][1], introduced in beta5. It has utility methods to make it easy to access different types of parameters. As always, reading [the tests][2] can prove valuable to understand how something is supposed to be used.
+
+> **Note:** Zend Framework 2 has been deprecated. The project moved to the Linux Foundation in 2019 and lives on as [Laminas](https://getlaminas.org/); the `Zend\` namespace became `Laminas\`, so the plugin shown here is now `Laminas\Mvc\Controller\Plugin\Params` (in the `laminas/laminas-mvc` package). The API is unchanged, so the examples below still apply after that rename.
 
 ### Get a single value
 
@@ -60,16 +62,16 @@ array(
 If you check the [source code][3] for the Params plugin, you will see that it's just a thin wrapper around other controllers to allow for more consistent parameter retrieval. If you for some reason want/need to access them directly, you can see in the source code how it's done.
 
 ```php
-$this->getRequest()->getRequest('name', 'default');
-$this->getEvent()->getRouteMatch()->getParam('name', 'default');
+$this->getRequest()->getQuery('name', 'default'); // From GET
+$this->getEvent()->getRouteMatch()->getParam('name', 'default'); // From RouteMatch
 ```
 
 **NOTE:** You could have used the superglobals $\_GET, $\_POST, etc., but that is discouraged.
 
 **References**
 
-  * <a rel="noopener" href="http://stackoverflow.com/questions/12077126/how-to-access-route-post-get-etc-parameters-in-zend-framework-2" target="_blank">http://stackoverflow.com/questions/12077126/how-to-access-route-post-get-etc-parameters-in-zend-framework-2</a>
+  * [How to access route, post, get etc. parameters in Zend Framework 2 (Stack Overflow)](https://stackoverflow.com/questions/12077126/how-to-access-route-post-get-etc-parameters-in-zend-framework-2)
 
- [1]: https://github.com/zendframework/zf2/blob/master/library/Zend/Mvc/Controller/Plugin/Params.php
- [2]: https://github.com/zendframework/zf2/blob/master/tests/ZendTest/Mvc/Controller/Plugin/ParamsTest.php
- [3]: https://github.com/zendframework/zendframework/tree/release-2.4/library/Zend/Mvc/Controller/Plugin/Params.php
+ [1]: https://github.com/laminas/laminas-mvc/blob/master/src/Controller/Plugin/Params.php
+ [2]: https://github.com/laminas/laminas-mvc/blob/master/test/Controller/Plugin/ParamsTest.php
+ [3]: https://docs.laminas.dev/laminas-mvc/plugins/

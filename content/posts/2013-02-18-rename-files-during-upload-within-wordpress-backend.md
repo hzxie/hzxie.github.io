@@ -15,9 +15,13 @@ tags:
 
 The passage is telling you how to rename the file name automatically by WordPress (without using any plugins).
 
+### A Word of Warning
+
 **Warning**: To apply this hack, you'll have to edit one of WordPress's core files. Keep in mind that it is never recommended. This hack should be redone if you upgrade WordPress.
 
-open the wp-admin/includes/files.php file, and go to line 324 (approximately here). You'll see the following:
+### Editing the Upload Handler
+
+Open the wp-admin/includes/files.php file, and go to line 324 (approximately here). You'll see the following:
 
 ```php
 $filename = wp_unique_filename( $uploads['path'], $file['name'], $unique_filename_callback );
@@ -36,4 +40,20 @@ if ($time) {
 $filename = $time_filename . dechex(mt_rand(65536, 1048575)) . "." . $ext;
 ```
 
-And the file you upload will automatically be renamed as 20130218180064x268c.ext.
+### The Result
+
+And the file you upload will automatically be renamed as 20130218180059a1b2c.ext.
+
+### A Modern Alternative
+
+Editing a core file is fragile, since the change is lost on every WordPress upgrade. On modern WordPress you can do the same thing without touching core by hooking into `wp_handle_upload_prefilter` from your theme's `functions.php` (or a small plugin):
+
+```php
+add_filter('wp_handle_upload_prefilter', function ($file) {
+    $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $file['name'] = date('YmdHis') . dechex(mt_rand(65536, 1048575)) . '.' . $ext;
+    return $file;
+});
+```
+
+This runs before the file is moved into place, so the rest of the upload pipeline picks up the new name automatically.

@@ -1,6 +1,8 @@
 baseURL: 'https://www.infinitescript.com/'
 locale: 'en-us'
 enableRobotsTXT: true
+buildFuture: true
+capitalizeListTitles: false
 title: 'Infinite Script'
 theme: 'citrus-glow'
 pagination:
@@ -8,7 +10,15 @@ pagination:
 markup:
   goldmark:
     extensions:
-      latex: true
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['$$', '$$']
+            - ['\[', '\]']
+          inline:
+            - ['$', '$']
+            - ['\(', '\)']
     renderer:
       unsafe: true
   highlight:

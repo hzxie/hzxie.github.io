@@ -17,6 +17,8 @@ tags:
 
 In this tutorial I will describe the required steps for setting up a _pseudo-distributed, single-node_ Hadoop cluster backed by the Hadoop Distributed File System, running on Ubuntu Linux.
 
+> **Note:** This walkthrough targets **Hadoop 1.1.2** (2013) on Ubuntu 13.04, both long past end-of-life. Hadoop 1.x predates YARN, so the JobTracker/TaskTracker daemons, the `conf/` layout, and config keys such as `fs.default.name` and `mapred.job.tracker` no longer apply to current releases (3.x uses `etc/hadoop/`, `fs.defaultFS`, and different web-UI ports). It is kept here as a historical reference; if you are setting up Hadoop today, follow the official [Single Node Cluster](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html) guide instead.
+
 **This tutorial has been tested with the following software versions:**
 
 Ubuntu 13.04
@@ -29,7 +31,7 @@ Apache Hadoop 1.1.2 (Released on February 15th, 2013)
 
 Hadoop requires a working Java 1.5+ (aka Java 5) installation. In this tutorial, I will describe the installation of Java 1.7.0 Update 21.
 
-You can get a Java Development Kit(JDK) on the [oracle][1]. Then decompress it to `/usr/lib/jvm/jdk1.7.0_21` (You can decompress it to any other place)
+You can get a Java Development Kit (JDK) from [Oracle][1]. Then decompress it to `/usr/lib/jvm/jdk1.7.0_21` (you can decompress it to any other place).
 
 After installation, you should set environment variables as follows:
 
@@ -56,7 +58,7 @@ Java HotSpot(TM) Server VM (build 23.21-b01, mixed mode)
 
 #### Configuring SSH
 
-Hadoop requires SSH access to manage its nodes, i.e. remote machines plus your local machine if you want to use Hadoop on it (which is what we want to do in this short tutorial). For our single-node setup of Hadoop, we, therefore, need to configure SSH access to localhost for the user, you use in the system.
+Hadoop requires SSH access to manage its nodes, i.e. remote machines plus your local machine if you want to use Hadoop on it (which is what we want to do in this short tutorial). For our single-node setup of Hadoop, we, therefore, need to configure SSH access to localhost for the user you use on the system.
 
 I assume that you have SSH up and running on your machine and configured it to allow SSH public key authentication. If not, there are [several online guides][2] available.
 
@@ -75,19 +77,7 @@ The key's randomart image is:
 [...snipp...]
 ```
 
-**If you got a message said "Connect to host localhost port 22: Connection refused", you should do as following:**
-
-First, you're supposed to download three files:
-
-  * <https://launchpad.net/ubuntu/lucid/i386/openssh-client/1:5.3p1-3ubuntu3>
-
-  * <https://launchpad.net/ubuntu/lucid/i386/openssh-server/1:5.3p1-3ubuntu3>
-
-  * <https://launchpad.net/ubuntu/lucid/i386/ssh/1:5.3p1-3ubuntu3>
-
-Then, install them on your computer.
-
-The second line will create an RSA key pair with an empty password. Generally, using an empty password is not recommended, but in this case it is needed to unlock the key without your interaction (you don’t want to enter the passphrase every time Hadoop interacts with its nodes).
+This command creates an RSA key pair with an empty password. Generally, using an empty password is not recommended, but in this case it is needed to unlock the key without your interaction (you don’t want to enter the passphrase every time Hadoop interacts with its nodes).
 
 Second, you have to enable SSH access to your local machine with this newly created key.
 
@@ -108,6 +98,7 @@ Welcome to Ubuntu 13.04 (GNU/Linux 3.8.0-25-generic i686)
 
 If the SSH connect should fail, these general tips might help:
 
+  * If you get `Connect to host localhost port 22: Connection refused`, the SSH server is not installed or running. Install and start it with `sudo apt install openssh-server`.
   * Enable debugging with `ssh -vvv localhost` and investigate the error in detail.
   * Check the SSH server configuration in `/etc/ssh/sshd_config`, in particular, the options `PubkeyAuthentication` (which should be set to `yes`) and `AllowUsers` (if this option is active, add the `hduser` user to it). If you made any changes to the SSH server configuration file, you can force a configuration to reload with `sudo /etc/init.d/ssh reload`.
 
@@ -128,14 +119,14 @@ export HADOOP_PREFIX=/opt/hadoop
 Before we continue let us briefly learn a bit more about Hadoop’s distributed file system.
 
 > The Hadoop Distributed File System (HDFS) is a distributed file system designed to run on commodity hardware. It has many similarities with existing distributed file systems. However, the differences from other distributed file systems are significant. HDFS is highly fault-tolerant and is designed to be deployed on low-cost hardware. HDFS provides high throughput access to application data and is suitable for applications that have large data sets. HDFS relaxes a few POSIX requirements to enable streaming access to file system data. HDFS was originally built as infrastructure for the Apache Nutch web search engine project. HDFS is part of the Apache Hadoop project, which is part of the Apache Lucene project.
-> The Hadoop Distributed File System: Architecture and Design
-> - http://hadoop.apache.org/hdfs/docs/current/hdfs_design.html
+>
+> — [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)
 
 #### Configuration
 
 Our goal in this tutorial is a single-node setup of Hadoop. More information of what we do in this section is available on the [Hadoop Wiki][4].
 
-hadoop-env.sh
+**`conf/hadoop-env.sh`**
 
 The only required environment variable we have to configure for Hadoop in this tutorial is `JAVA_HOME`. Open **`conf/hadoop-env.sh`** in the editor of your choice (if you used the installation path in this tutorial, the full path is `/opt/hadoop/conf/hadoop-env.sh`) and set the `JAVA_HOME` environment variable to the Oracle JDK7 directory.
 
@@ -156,9 +147,9 @@ $ sudo chown user:user /app/hadoop/tmp
 $ sudo chmod 750 /app/hadoop/tmp
 ```
 
-If you forget to set the required ownerships and permissions, you will see a `java.io.IOException`when you try to format the name node in the next section).
+If you forget to set the required ownerships and permissions, you will see a `java.io.IOException` when you try to format the name node in the next section.
 
-Add the following snippets between the  `...`  tags in the respective configuration XML file.
+Add the following snippets between the `<configuration> ... </configuration>` tags in the respective configuration XML file.
 
 In file `conf/core-site.xml`:
 
@@ -208,10 +199,10 @@ The first step to starting up your Hadoop installation is formatting the Hadoop 
 
 **Do not format a running Hadoop filesystem as you will lose all the data currently in the cluster (in HDFS)!**
 
-To format the filesystem (which simply initializes the directory specified by the `dfs.name.dir`variable), run the command:
+To format the filesystem (which simply initializes the directory specified by the `dfs.name.dir` variable), run the command:
 
 ```plain
-hzxie@XieHaozhe-Think:~$ /opt/hadoop/bin/hadoop namenode -format
+$ /opt/hadoop/bin/hadoop namenode -format
 ```
 
 The output will look like this:
@@ -251,7 +242,7 @@ SHUTDOWN_MSG: Shutting down NameNode at XieHaozhe-Think/127.0.1.1
 Run the command:
 
 ```bash
-hzxie@XieHaozhe-Think:~$ /opt/hadoop/bin/start-all.sh
+$ /opt/hadoop/bin/start-all.sh
 ```
 
 This will startup a Namenode, Datanode, Jobtracker, and Tasktracker on your machine.
@@ -283,7 +274,7 @@ hzxie@XieHaozhe-Think:/opt/hadoop/bin$ jps
 Run the command
 
 ```bash
-hzxie@XieHaozhe-Think:~$ /opt/hadoop/bin/stop-all.sh
+$ /opt/hadoop/bin/stop-all.sh
 ```
 
 to stop all the daemons running on your machine.
@@ -309,14 +300,19 @@ Hadoop comes with several web interfaces which are by default (see `conf/hadoop-
 
 These web interfaces provide concise information about what’s happening in your Hadoop cluster. You might want to give them a try.
 
+### Conclusion
+
+You now have a working single-node, pseudo-distributed Hadoop cluster running on HDFS. The natural next step is to run an actual MapReduce job against it; the classic WordCount example is a good place to start. Keep in mind that everything above targets the Hadoop 1.x line, so on a current 3.x release the daemons, ports, and configuration keys all differ (see the official guide below).
+
 **References**
 
-  * <http://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-single-node-cluster/>
+  * [Running Hadoop On Ubuntu Linux: Single-Node Cluster (Michael G. Noll)](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-single-node-cluster/)
+  * [Hadoop: Setting up a Single Node Cluster (Apache Hadoop docs)](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
  [1]: http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
  [2]: http://ubuntuguide.org/
  [3]: http://www.apache.org/dyn/closer.cgi/hadoop/core
  [4]: http://wiki.apache.org/hadoop/GettingStartedWithHadoop
- [5]: http://hadoop.apache.org/hdfs/docs/current/hdfs_design.html
+ [5]: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html
  [6]: http://hadoop.apache.org/core/docs/current/api/overview-summary.html
  [7]: http://wiki.apache.org/hadoop/HowToDebugMapReducePrograms

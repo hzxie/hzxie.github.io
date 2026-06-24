@@ -18,22 +18,24 @@ A solid unit test suite is essential for ongoing development in large projects, 
 
 The Zend Framework 2 API uses PHPUnit, and so does this tutorial application. A detailed explanation of unit testing is beyond the scope of this tutorial, so we will only provide sample tests for the components in the pages that follow. This tutorial assumes that you already have PHPUnit installed.
 
-Setting up the Tests Directory
+> **Note:** This tutorial targets Zend Framework 2, which has since reached end of life and been succeeded by [Laminas](https://getlaminas.org/). It is kept here as a historical walkthrough; for new projects, follow the official [Laminas unit-testing guide](https://docs.laminas.dev/tutorials/unit-testing/) instead.
 
-Start by creating a directory called test in `zf2-tutorial\module\Application` with the following subdirectories:
+### Setting up the Tests Directory
+
+Start by creating a directory called `test` in `zf2-tutorial/module/Application` with the following subdirectories:
 
 ```plain
 zf2-tutorial/
-/module
-/Application
-/test
-/ApplicationTest
-/Model
+└── module/
+    └── Application/
+        └── test/
+            └── ApplicationTest/
+                └── Model/
 ```
 
 The structure of the test directory matches exactly with that of the module’s source files, and it will allow you to keep your tests well-organized and easy to find.
 
-Bootstrapping Your Tests
+### Bootstrapping Your Tests
 
 Next, create a file called `phpunit.xml` under `zf2-tutorial/module/Application/test`:
 
@@ -49,7 +51,7 @@ Next, create a file called `phpunit.xml` under `zf2-tutorial/module/Application/
 </phpunit>
 ```
 
-A file called `ServiceManagerGrabber.php`, put it under `zf-tutorial/module/Application/test`:
+Create a file called `ServiceManagerGrabber.php` and put it under `zf2-tutorial/module/Application/test`:
 
 ```php
 namespace ApplicationTest;
@@ -78,19 +80,16 @@ class ServiceManagerGrabber
         $serviceManager = new ServiceManager(
             new ServiceManagerConfig($smConfig)
         );
-        $serviceManager - gt;
-        setService("ApplicationConfig", $configuration);
+        $serviceManager->setService("ApplicationConfig", $configuration);
 
-        $serviceManager - gt;
-        get("ModuleManager") - gt;
-        loadModules();
+        $serviceManager->get("ModuleManager")->loadModules();
 
         return $serviceManager;
     }
 }
 ```
 
-A file called `Bootstrap.php`, also under `zf-tutorial/module/Application/test`
+Create a file called `Bootstrap.php`, also under `zf2-tutorial/module/Application/test`.
 
 ```php
 namespace ApplicationTest;
@@ -212,7 +211,7 @@ Bootstrap::chroot();
 
 ### Create Your Unit Testing Cases
 
-Next, create `UserTableTest.php` under `zf-tutorial/module/Application/test/ApplicationTest/Model` with the following contents:
+Next, create `UserTableTest.php` under `zf2-tutorial/module/Application/test/ApplicationTest/Model` with the following contents:
 
 ```php
 namespace Application\Model;
@@ -240,7 +239,7 @@ class UserTableTest extends PHPUnit_Framework_TestCase {
         $expectedUser->exchangeArray(array(
         'uid' => 1001,
         'username' => 'zjhzxhz',
-        'email' => '[email protected]',
+        'email' => 'zjhzxhz@example.com',
         ));
 
         $actualUser = $this->userTable->getUserUsingUid(1001);
@@ -252,20 +251,20 @@ class UserTableTest extends PHPUnit_Framework_TestCase {
 ### Testing
 
 ```plain
-hzxie@XieHaozhe-PC:~/Development/PHP/CourseOcean/module/CourseOcean/tests$ phpunit
+hzxie@XieHaozhe-PC:~/Development/PHP/zf2-tutorial/module/Application/test$ phpunit
 PHPUnit 4.5.0 by Sebastian Bergmann and contributors.
 
-Configuration read from /home/hzxie/Development/PHP/CourseOcean/module/CourseOcean/tests/phpunit.xml
+Configuration read from /home/hzxie/Development/PHP/zf2-tutorial/module/Application/test/phpunit.xml
 
-....
+.
 
 Time: 52 ms, Memory: 7.25Mb
 
-OK (4 tests, 16 assertions)
+OK (1 test, 1 assertion)
 ```
 
-### Reference
+### References
 
-  * http://framework.zend.com/manual/2.0/en/user-guide/unit-testing.html#bootstrapping-your-tests
-  * https://samsonasik.wordpress.com/2013/11/19/zendframework-2-centralize-phpunit-test/
-  * https://phpunit.de/
+  * [Unit Testing a laminas-mvc Application (Laminas Docs)](https://docs.laminas.dev/tutorials/unit-testing/)
+  * [Zend Framework 2: Centralize PHPUnit Test (Abdul Malik Ikhsan's Blog)](https://samsonasik.wordpress.com/2013/11/19/zendframework-2-centralize-phpunit-test/)
+  * [PHPUnit](https://phpunit.de/)

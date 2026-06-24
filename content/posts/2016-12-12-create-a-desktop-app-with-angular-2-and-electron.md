@@ -4,13 +4,12 @@ slug: create-a-desktop-app-with-angular-2-and-electron
 author: Haozhe Xie
 type: post
 date: 2016-12-12T03:30:53+00:00
-readingTime: 16
+readingTime: 12
 featureImg: /2016/12/angular2-electron-thumbnail.webp
 categories:
   - Web Development
 tags:
-  - Angular
-  - Electron
+  - JavaScript
 ---
 
 Last week, I took part in the Google Developer Day held in Beijing. The Angular team introduced their new Angular 2. Angular is a development platform for building mobile and desktop web applications.
@@ -22,6 +21,8 @@ This tutorial shows how to configure and use Angular 2 web components with the E
 As recommended by the Angular team, TypeScript will be used throughout this tutorial. TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. Any browser. Any host. Any OS. Open-source.
 
 You will get a link to the finished working example on GitHub at the end of the article.
+
+> **Note:** This tutorial targets Angular 2 with the 2016 toolchain, `typings`, `SystemJS`, and Electron 1.x. Both `typings` and the manual `SystemJS` setup have since been deprecated; for a new project today you'd reach for the Angular CLI and a bundler instead. The integration concepts below still hold, so the post is kept as a historical walkthrough.
 
 ### Prerequisites
 
@@ -67,14 +68,14 @@ The type definition files used by this project are managed by the "typings" Type
 npm install -g typings
 ```
 
-The type definitions are committed to source control, as the \`typings.json\` file and the \`typings\` subdirectory. To get the latest type definitions, delete that file and subdirectory and replace them by running the following commands:
+The type definitions are committed to source control, as the `typings.json` file and the `typings` subdirectory. To get the latest type definitions, delete that file and subdirectory and replace them by running the following commands:
 
 ```bash
 typings install dt~electron/github-electron --save --global
 typings install dt~node --save --global
 ```
 
-After that, a directory named \`typings\` and a file named \`typings.json\` are created.
+After that, a directory named `typings` and a file named `typings.json` are created.
 
 #### TypeScript
 
@@ -103,54 +104,7 @@ Please note the exclude option. This setting greatly improves performance when u
 
 #### The Electron Shell with TypeScript
 
-Now comes the fun part. The normal code for creating the shell for an Electron application in JavaScript normally looks something like this:
-
-```js
-const electron = require('electron');
-// Module to control application life.
-const app = electron.app; 
- 
-// Module to create native browser window.
-const BrowserWindow = electron.BrowserWindow; 
- 
-// Keep a global reference of the window object,
-// if you don't, the window will be closed automatically
-// when the JavaScript object is garbage collected.
-var mainWindow = null;
-// Quit when all windows are closed.
-app.on('window-all-closed', function() {
-    // On OS X it is common for applications and their
-    // menu barto stay active until the user quits
-    // explicitly with Cmd + Q
-    if (process.platform != 'darwin') {
-        app.quit();
-    }
-});
- 
-// This method will be called when Electron has finished
-// initialization and is ready to create browser windows.
-app.on('ready', function() {
-    // Create the browser window.
-    mainWindow = new BrowserWindow({width: 800, height: 600});
- 
-    // and load the index.html of the app.
-    mainWindow.loadURL('file://' + __dirname + '/index.html');
- 
-    // Open the DevTools.
-    mainWindow.webContents.openDevTools();
- 
-    // Emitted when the window is closed.
-    mainWindow.on('closed', function() {
-        // Dereference the window object, usually you
-        // would store windows in an array if your
-        // app supports multi windows, this is the time
-        // when you should delete the corresponding element.
-        mainWindow = null;
-    });
-});
-```
-
-The trick we want to perform is to create a TypeScript class that does essentially the same thing but uses TypeScript syntax.
+Now comes the fun part. Instead of the usual JavaScript main process from Electron's quickstart, we'll write the shell as a TypeScript file, same `ready` / `window-all-closed` lifecycle, just with types and arrow functions. Create `main.ts`:
 
 ```typescript
 /// <reference path="typings/index.d.ts" />
@@ -158,7 +112,7 @@ import electron = require("electron");
 let app = electron.app;
 let BrowserWindow = electron.BrowserWindow;
  
-// Global reference to the main window, so the garbage collector doesn't close it.
+// Keep a global ref so the garbage collector doesn't close it.
 let mainWindow : Electron.BrowserWindow;
  
 // Opens the main window, with a native menu bar.
@@ -174,9 +128,8 @@ function createWindow() {
  
     // Emitted when the window is closed.
     mainWindow.on("closed", () => {
-        // Dereference the window object, usually you would store windows
-        // in an array if your app supports multi windows, this is the time
-        // when you should delete the corresponding element.
+        // Dereference the window object. (With multi-window apps,
+        // delete the matching array entry here instead.)
         mainWindow = null;
     });
 }
@@ -186,16 +139,16 @@ app.on("ready", () => {
     createWindow();
 });
  
-// On OS X it is common for applications and their menu bar to stay active until the user quits explicitly
-// with Cmd + Q.
+// On OS X, apps and their menu bar stay active until the
+// user quits explicitly with Cmd + Q.
 app.on("window-all-closed", () => {
     if (process.platform !== "darwin") {
         app.quit()
     }
 });
  
-// On OS X it's common to re-create a window in the app when the dock icon is clicked and there are no other
-// windows open.
+// On OS X, re-create a window when the dock icon is clicked
+// and no other windows are open.
 app.on("activate", () => {
     if (mainWindow === null) {
         createWindow();
@@ -203,7 +156,7 @@ app.on("activate", () => {
 });
 ```
 
-Finally, created an HTML file named \`index.html\` containing the following contents:
+Finally, create an HTML file named `index.html` containing the following contents:
 
 ```html
 <!DOCTYPE html>
@@ -234,27 +187,17 @@ and you should see something like the following:
 
 ### Setup Electron with Angular 2
 
-First of all, you need to add dependencies of Angular to `package.json`:
+Building on the `package.json` from the Electron setup, update the `start` script so it runs the TypeScript watch compiler alongside Electron (via `concurrently`), and add the Angular runtime and its peer libraries as dependencies. Merge these keys into your existing `package.json`:
 
 ```json
 {
-    "name": "App-Name",
-    "version": "1.0.0",
-    "main": "main.ts",
     "scripts": {
         "start": "tsc && concurrently \"npm run tsc:w\" \"electron main.js\"",
-        "clean": "rm -Rf *.log *.js *.map app/*.js app/*.map",
-        "tsc:w": "tsc -w",
-        "typings": "typings",
-        "postinstall": "typings install"
+        "clean": "rm -Rf *.log *.js *.map app/*.js app/*.map"
     },
-    "author": "Your Name",
-    "license": "GPL-2.0",
     "devDependencies": {
         "concurrently": "^3.0.0",
-        "electron-packager": "^8.4.0",
-        "typescript": "~2.1.4",
-        "typings": "^2.0.0"
+        "electron-packager": "^8.4.0"
     },
     "dependencies": {
         "@angular/common": "^2.3.0",
@@ -264,7 +207,6 @@ First of all, you need to add dependencies of Angular to `package.json`:
         "@angular/material": "2.0.0-alpha.11-3",
         "@angular/platform-browser": "^2.3.0",
         "@angular/platform-browser-dynamic": "^2.3.0",
-        "electron": "^1.4.12",
         "reflect-metadata": "^0.1.8",
         "rxjs": "5.0.0-rc.4",
         "systemjs": "^0.19.41",
@@ -287,7 +229,7 @@ typings install dt~jasmine --save --global
 
 ```
 
-Next, create a file named `system.config.ts`:
+Next, create a file named `systemjs.config.ts` (it compiles to the `systemjs.config.js` that `index.html` loads below):
 
 ```typescript
 /** Type declaration for ambient System. */
@@ -316,7 +258,7 @@ System.config({
         // other libraries
         'rxjs': 'npm:rxjs',
     },
-    // packages tells the System loader how to load when no filename and/or no extension
+    // packages: how to load when no filename/extension is given
     packages: {
         app: {
             main: './main.js',
@@ -333,40 +275,31 @@ System.config({
 });
 ```
 
-Modify `index.html` and include javascript for Angular:
+Update `index.html` to pull in the Angular libraries, configure SystemJS, and bootstrap the app. Add the following inside `<head>`:
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Angular 2 with Electron</title>
-    <!-- 1. Load libraries -->
-    <!-- Polyfill(s) for older browsers -->
-    <script type="text/javascript" src="node_modules/core-js/client/shim.min.js"></script>
-    <script type="text/javascript" src="node_modules/zone.js/dist/zone.js"></script>
-    <script type="text/javascript" src="node_modules/reflect-metadata/Reflect.js"></script>
-    <script type="text/javascript" src="node_modules/systemjs/dist/system.src.js"></script>
-    <!-- 2. Configure SystemJS -->
-    <script type="text/javascript" src="systemjs.config.js"></script>
-    <script type="text/javascript">
-        System.import('app').catch(function(err){ console.error(err); });
-    </script>
-</head>
-<!-- 3. Display the application -->
-<body>
-    <my-app>Loading...</my-app>
-    <!-- All of the Node.js APIs are available in this renderer process. -->
-    We are using node <script>document.write(process.versions.node)</script>,
-    Chromium <script>document.write(process.versions.chrome)</script>,
-    and Electron <script>document.write(process.versions.electron)</script>.
-</body>
-</html>
+<!-- 1. Load libraries -->
+<!-- Polyfill(s) for older browsers -->
+<script src="node_modules/core-js/client/shim.min.js"></script>
+<script src="node_modules/zone.js/dist/zone.js"></script>
+<script src="node_modules/reflect-metadata/Reflect.js"></script>
+<script src="node_modules/systemjs/dist/system.src.js"></script>
+<!-- 2. Configure SystemJS -->
+<script src="systemjs.config.js"></script>
+<script>
+    System.import('app').catch(function(err){ console.error(err); });
+</script>
+```
+
+Then swap the static `<h1>Hello World!</h1>` in `<body>` for the Angular root element:
+
+```html
+<my-app>Loading...</my-app>
 ```
 
 #### Simple Angular 2 application
 
-This step does not differ from <a rel="noopener noreferrer" href="https://angular.io/docs/ts/latest/quickstart.html" target="_blank">Step 2: Our first Angular component</a> chapter of the 5 min quickstart. Please check the original article for more details on implementation.
+This step is the standard Angular component setup and isn't Electron-specific; it mirrors the "first component" chapter of the [official Angular](https://angular.dev/) quickstart.
 
 Create an app subfolder in the project root directory to hold the following files:
 
@@ -413,20 +346,45 @@ platform.bootstrapModule(AppModule);
 npm start
 ```
 
-The **start** command compiles your TypeScript code and launches Electron instance with your application getting loaded automatically.
+The **start** command compiles your TypeScript code and launches an Electron instance with your application loaded automatically.
 
 ![Electron-Angular-2][3] 
 
 Also, note that the start command runs the TypeScript compiler in watch mode. Every time you change your code it should be enough just reloading Electron via "View ⟶ Reload" or with Cmd-R (Ctrl-R on Windows).
 
-### FAQ
+### Talking to the OS from Angular
 
-**Question**: How to deal with the error message: "Duplicate identifier 'PropertyKey'"?  
-**Answer**:  
-Try the following solutions:
+So far the app only renders HTML, nothing you couldn't do in a plain browser. The reason to wrap Angular in Electron is that the same component code can reach Node.js and native OS APIs. Let's prove it by wiring a button to a native dialog.
 
-  1. <g class="gr_ gr\_8 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="8" data-gr-id="8">remove </g>`"@types/core-js": "0.9.34"`<g class="gr_ gr\_8 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="8" data-gr-id="8">,</g> <g class="gr_ gr\_7 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="7" data-gr-id="7">from </g>`devDependencies`<g class="gr_ gr\_7 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="7" data-gr-id="7"> </g><g class="gr_ gr\_9 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="9" data-gr-id="9"></g><g class="gr_ gr\_7 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="7" data-gr-id="7">in</g> `package.json`<g class="gr_ gr\_9 gr-alert gr\_gramm gr\_inline\_cards gr\_disable\_anim_appear Style multiReplace" id="9" data-gr-id="9">.</g>
-  2. Add the following lines to `tsconfig.json`:
+Update `app/app.component.ts`:
+
+```typescript
+import { Component } from '@angular/core';
+ 
+// Electron exposes Node.js in the renderer, so require() works here.
+const { dialog } = require('electron').remote;
+ 
+@Component({
+  selector: 'my-app',
+  template: `
+    <h1>My First Angular 2 App with Electron</h1>
+    <button (click)="sayHello()">Show native dialog</button>
+  `
+})
+export class AppComponent {
+  sayHello() {
+    dialog.showMessageBox({ message: 'Hello from Node + Electron!' });
+  }
+}
+```
+
+Reload the window and click the button; a real OS dialog pops up, driven straight from an Angular event handler. That round-trip from web UI to native API is the whole point of building on Electron rather than shipping a web page.
+
+> In Electron 1.x, `nodeIntegration` is enabled by default, so `require('electron')` works in the renderer out of the box. Newer Electron versions disable it; there you'd expose APIs through a preload script and the context bridge instead.
+
+### Troubleshooting
+
+If the compiler reports a `Duplicate identifier 'PropertyKey'` error, remove `"@types/core-js": "0.9.34"` from `devDependencies` in `package.json`, and make sure `tsconfig.json` excludes the generated type folders so the definitions aren't loaded twice:
 
 ```json
 "exclude": [
@@ -435,16 +393,19 @@ Try the following solutions:
 ]
 ```
 
+### Conclusion
+
+You now have an Angular 2 application running inside Electron, with TypeScript recompiling on save and a component that calls native OS APIs. From here you can package the app for distribution with `electron-packager` (already in your `devDependencies`), or grow the UI into something real. The source code below builds this same skeleton into a small note-taking app.
+
 ### Source Code
 
 The source code for this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/paper-note).
 
 ### References
 
-  * https://angular.io/
-  * https://www.typescriptlang.org/
-  * http://denisvuyka.github.io/2016/07/08/angular2-electron.html
-  * http://blog.dmbcllc.com/typescript-and-electron-the-right-way/
+  * [Angular](https://angular.dev/)
+  * [TypeScript](https://www.typescriptlang.org/)
+  * [Electron](https://www.electronjs.org/)
 
  [1]: /2016/12/Google-Developer-Day-2016-Beijing.webp
  [2]: /2016/12/Electron-Quick-Start.webp

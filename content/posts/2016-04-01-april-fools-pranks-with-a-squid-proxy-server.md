@@ -20,6 +20,8 @@ This is a HowTo for setting up Upside-Down-Ternet on Ubuntu. Basically, when a u
 
 The process uses a transparent proxy, web server, and script to flip the images. Web traffic is routed to the proxy, instead of the default gateway, which is intercepted by the proxy which then downloads and modifies the images and then serves them back to the client browser.
 
+In this guide the OpenWrt router stays the gateway, but because it's too underpowered to process the images, it transparently forwards all HTTP traffic to a separate Ubuntu machine that runs Squid, Nginx, and the flip script.
+
 ### Setting up the Proxy
 
 The proxy used in this guide is Squid v3.3.8. The IP of this server is 192.168.113.253.
@@ -57,6 +59,8 @@ redirect_rewrites_host_header off
 redirect_children 200
 ```
 
+Note: In later Squid releases, `redirect_program`, `redirect_children`, and `redirect_rewrites_host_header` were renamed to `url_rewrite_program`, `url_rewrite_children`, and `url_rewrite_host_header`. Use those names if you're on a newer version than 3.3.8.
+
 ### Setting up the Web Server
 
 In this section, Nginx will be installed on your computer. You can install Apache if you'd like to.
@@ -69,10 +73,10 @@ sudo apt-get install nginx
 
 #### Configuration
 
-As the Squid runs with the user `proxy`. So Nginx should also run with the same user in order to serve the images. So we need to change the first line in the file located in `/etc/nginx/nginx.conf.`
+Since Squid runs with the user `proxy`, Nginx should also run with the same user in order to serve the images. So we need to change the first line in the file located in `/etc/nginx/nginx.conf`.
 
 ```plain
-user proxy
+user proxy;
 ```
 
 As Nginx is going to provide modified images, a directory where those images are stored needs to be created. Create a directory where the images are to be stored and set the correct directory permissions:
@@ -80,12 +84,12 @@ As Nginx is going to provide modified images, a directory where those images are
 ```bash
 sudo mkdir /usr/share/nginx/html/april-fool
 sudo chown proxy:proxy /usr/share/nginx/html/april-fool
-sudo chmod 775/usr/share/nginx/html/april-fool
+sudo chmod 775 /usr/share/nginx/html/april-fool
 ```
 
 Restart Nginx after you complete the steps above.
 
-### Image Script
+### Setting up the Image Script
 
 Install libwww-perl and imagemagick with the following command:
 
@@ -108,24 +112,24 @@ use IO::Handle;
 use LWP::Simple;
 use POSIX strftime;
 
-$$debug = 0;                                       # Debug mode - create log file
-$$ourIP = "192.168.113.253";                       # Our IP address
-$$baseDir = "/usr/share/nginx/html/april-fool";    # Needs be writable by 'proxy'
-$$baseURL = "http://".$ourIP."/april-fool";        # Location on websever
-$$mogrify = "/usr/bin/mogrify";                    # Path to mogrify
+$debug = 0;                                       # Debug mode - create log file
+$ourIP = "192.168.113.253";                       # Our IP address
+$baseDir = "/usr/share/nginx/html/april-fool";    # Needs be writable by 'proxy'
+$baseURL = "http://".$ourIP."/april-fool";        # Location on websever
+$mogrify = "/usr/bin/mogrify";                    # Path to mogrify
 
-$$|=1;
-$$flip = 0;
-$$count = 0;
-$$pid = $$;
+$|=1;
+$flip = 0;
+$count = 0;
+$pid = $$;
 
-if ($debug == 1) { open (DEBUG, '&amp;gt;&amp;gt;/tmp/flipImages-debug.log'); }
+if ($debug == 1) { open (DEBUG, '>>/tmp/flipImages-debug.log'); }
 autoflush DEBUG 1;
 
 print DEBUG "########################################################################\n";
 print DEBUG strftime ("%d%b%Y-%H:%M:%S\t Server: $baseURL/\n",localtime(time()));
 print DEBUG "########################################################################\n";
-while (&amp;lt;&amp;gt;) {
+while (<>) {
    chomp $_;
    if ($_ =~ /(.*\.(gif|png|bmp|tiff|ico|jpg|jpeg))/i) {                         # Image format(s)
       $url = $1;                                                                 # Get URL
@@ -174,9 +178,9 @@ After editing this file, restart the Squid server with the following command:
 sudo service squid3 restart
 ```
 
-### Networking Setup
+### Setting up Routing on the Proxy Machine
 
-Run the following commands to turn your computer into a gateway and redirect traffic to the proxy:
+The OpenWrt router is the clients' gateway, but it's too underpowered to download and flip the images itself, so it forwards all HTTP traffic to this Ubuntu machine. Run the following commands on the Ubuntu machine so it forwards that traffic and hands it to Squid:
 
 ```bash
 #delete all rules
@@ -195,9 +199,9 @@ sudo iptables -t nat -A POSTROUTING -j MASQUERADE
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 3128
 ```
 
-### Setup the Route Running OpenWRT
+### Setting up Routing on the OpenWrt Router
 
-This router is in the subnet 192.168.1.0/24, having an IP 192.168.113.x. What we need to do in this section is to redirect all HTTP traffic to the Squid server. So we need to set up iptables in this router.
+The router is the gateway for the 192.168.1.0/24 LAN, reachable at 192.168.1.1. Because it isn't powerful enough to flip the images itself, all we do here is redirect the clients' HTTP traffic to the Squid server at 192.168.113.253. So we need to set up iptables on the router.
 
 The router is running OpenWrt Chaos Calmer 15.05.1.
 
@@ -227,7 +231,7 @@ Finally, restart the firewall on the router:
 
 That's it, you're done, enjoy. Here's the screenshot XD.
 
-![Fliped-Image][1] 
+![Flipped image][1] 
 
 ### Cleaning Up
 
@@ -241,7 +245,7 @@ This will clear the /usr/share/nginx/html/april-fool/ directory every 10 minutes
 
 ### Reference
 
-  * http://www.ex-parrot.com/pete/upside-down-ternet.html
-  * https://help.ubuntu.com/community/Upside-Down-TernetHowTo
+  * [Pete's original Upside-Down-Ternet](http://www.ex-parrot.com/pete/upside-down-ternet.html)
+  * [Ubuntu Community: Upside-Down-Ternet HowTo](https://help.ubuntu.com/community/Upside-Down-TernetHowTo)
 
  [1]: /2016/04/Fliped-Images.webp

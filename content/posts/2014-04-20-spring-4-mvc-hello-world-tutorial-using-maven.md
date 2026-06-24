@@ -4,7 +4,7 @@ slug: spring-4-mvc-hello-world-tutorial-using-maven
 author: Haozhe Xie
 type: post
 date: 2014-04-20T02:10:48+00:00
-readingTime: 7
+readingTime: 6
 featureImg: /2014/04/spring-maven-thumbnail.webp
 categories:
   - Web Development
@@ -13,93 +13,113 @@ tags:
   - Spring MVC
 ---
 
-In this tutorial, you will learn how to develop a Spring 4 MVC Hello world example. We hope this tutorial will give you a quick start with Spring MVC development using the latest Spring 4 Release.
+In this tutorial we build the smallest useful Spring MVC application: a controller that reads a request parameter and renders it in a JSP view. It is the classic "Hello World", but the wiring it shows (a `DispatcherServlet`, a bean configuration, and a view resolver) is the same wiring every larger Spring MVC application is built on.
+
+> **Note:** This tutorial has been **updated for Spring Framework 7**. It was originally written in 2014 for Spring 4 and the `javax.*` servlet API; the configuration below now uses the `jakarta.*` namespace, drops the Eclipse-specific setup for a plain Maven command, and runs on Jakarta EE 11 (Tomcat 11+). We keep XML configuration and `web.xml` so every piece of the wiring stays visible. The same beans map one-to-one onto a `@Configuration` class if you prefer Java config.
 
 **Technologies used:**
 
-  * Spring 4.0.4.RELEASE
-  * JDK 1.8
-  * Tomcat 7.0.53
-  * Maven 3.2.1
-  * Eclipse Java EE IDE ( Eclipse Kepler)
+  * Spring Framework 7.0.8
+  * Java 17
+  * Tomcat 11 (Jakarta EE 11, Servlet 6.1)
+  * Maven 3.9
 
-### Maven Project Setup In Eclipse
+### Creating the Project
 
-Let us start with the creation of a Maven web project in Eclipse. A maven web project archetype will create all the necessary folder structures required for a web project. We assume that you have installed the Maven plugins for Eclipse.
+Spring MVC needs no IDE-specific tooling: a plain Maven web project is enough. Generate one with the webapp archetype:
 
-File -> New -> Other -> Maven -> Maven Project
+```bash
+mvn archetype:generate \
+    -DarchetypeGroupId=org.apache.maven.archetypes \
+    -DarchetypeArtifactId=maven-archetype-webapp \
+    -DarchetypeVersion=1.5 \
+    -DgroupId=com.happystudio \
+    -DartifactId=spring \
+    -Dversion=1.0.0-SNAPSHOT
+```
 
-![Choose-Maven-Project][1] 
+This lays out the standard web project: a `pom.xml`, `src/main/webapp/WEB-INF/web.xml`, and an `index.jsp`. Import it into any IDE (IntelliJ IDEA, Eclipse, VS Code) as a Maven project, or stay on the command line; the rest of this tutorial only touches files, not menus.
 
-Click Next and Click Next again ( If you wish to change the default Workspace location, you may do so). On the next screen, you should pick the maven web app archetype. Refer to the screen below.
+### Maven Dependencies
 
-![Choose-Webapp][2] 
-
-Click Next and provide the following values:
-
-GroupId :com.happystudio ( you can change this according to your package structure)  
-Artifact Id: spring  
-Version: 0.0.1-SNAPSHOT  
-Click Finish to complete the Project Setup.
-
-Once the project was created, you may get this error in index.jsp:
-
-**The superclass "javax.servlet.http.HttpServlet" was not found on the Java Build Path**
-
-You can solve it by Adding Apache Tomcat to your Java Build Path.  
-Reference: [http://stackoverflow.com/questions/22756153/httpservlet-was-not-found](http://stackoverflow.com/questions/22756153/httpservlet-was-not-found)
-
-### Spring Configuration
-
-We now need to add the spring framework libraries as dependencies in Maven (pom.xml).  For the sake of ease, we are going to define a maven variable to hold the spring framework version. If we need to change to a different spring release only this variable needs to be changed.
-
-#### Dependencies – pom.xml
+Replace the generated dependency list with the following `pom.xml`:
 
 ```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.happystudio</groupId>
     <artifactId>spring</artifactId>
     <packaging>war</packaging>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0-SNAPSHOT</version>
     <name>Spring MVC Tutorial</name>
-    <url>http://maven.apache.org</url>
+
     <properties>
-        <spring.version>4.0.4.RELEASE</spring.version>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.version>7.0.8</spring.version>
     </properties>
+
     <dependencies>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-core</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-web</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
+        <!-- Spring MVC; pulls in spring-core, spring-web and spring-context transitively -->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
             <version>${spring.version}</version>
         </dependency>
+
+        <!-- Provided by the servlet container (Tomcat 11+) -->
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.11</version>
-            <scope>test</scope>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
+
     <build>
-        <finalName>Spring MVC Tutorial</finalName>
+        <finalName>spring</finalName>
     </build>
 </project>
 ```
 
-####  Spring Beans Configuration
+The whole app needs exactly one Spring dependency. `spring-webmvc` transitively brings in `spring-core`, `spring-web` and `spring-context`, so the original list of four separate Spring artifacts collapses to one. The Servlet API is marked `provided` because Tomcat supplies it at runtime. Bundling it into the WAR would clash with the container's own copy. Everything now targets the `jakarta.*` namespace, the single biggest change since 2014, when Spring still built on `javax.servlet`.
 
-We need a configuration file that holds the spring configuration information. In this tutorial, we will be using Spring’s auto-scan feature ( annotation) to detect and initialize beans. We can name this configuration file any name. We are using the name dispatcher-servlet.xml for this project. And put this file in webapp/WEB-INF/.
+### Web Application Descriptor
+
+`web.xml` is the servlet container's entry point. Put this at `src/main/webapp/WEB-INF/web.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+    version="6.0">
+    <display-name>Spring MVC Tutorial</display-name>
+
+    <!-- One DispatcherServlet loads the Spring context and handles every request -->
+    <servlet>
+        <servlet-name>dispatcher</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>/WEB-INF/dispatcher-servlet.xml</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>dispatcher</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+</web-app>
+```
+
+Two things changed from the 2014 version. The namespace moved from `java.sun.com/xml/ns/javaee` to `jakarta.ee/xml/ns/jakartaee`, and the descriptor version is now `6.0`. And rather than register a `ContextLoaderListener` plus a servlet that loaded the same XML twice, a single `DispatcherServlet` owns the only application context; for a one-servlet app the root context was always redundant. `<load-on-startup>1</load-on-startup>` builds that context when Tomcat starts instead of on the first request, and mapping the servlet to `/` makes it the front controller for the whole app.
+
+### Spring Configuration
+
+This file configures the `DispatcherServlet`'s context. It lives at `/WEB-INF/dispatcher-servlet.xml`:
 
 ```xml
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -107,97 +127,61 @@ We need a configuration file that holds the spring configuration information. In
     xmlns:context="http://www.springframework.org/schema/context"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.springframework.org/schema/beans
-    http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
-    http://www.springframework.org/schema/mvc
-    http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd
-    http://www.springframework.org/schema/context
-    http://www.springframework.org/schema/context/spring-context-4.0.xsd">
+        https://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/mvc
+        https://www.springframework.org/schema/mvc/spring-mvc.xsd
+        http://www.springframework.org/schema/context
+        https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Discover @Controller beans under this package -->
     <context:component-scan base-package="com.happystudio.spring.controller" />
 
-    <bean
-        class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-        <property name="prefix">
-            <value>/WEB-INF/views/</value>
-        </property>
-        <property name="suffix">
-            <value>.jsp</value>
-        </property>
+    <!-- Enable annotation-driven MVC (@GetMapping, @RequestParam, ...) -->
+    <mvc:annotation-driven />
+
+    <!-- Resolve a view name like "helloworld" to /WEB-INF/views/helloworld.jsp -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp" />
     </bean>
 </beans>
 ```
 
-We have told spring to look at the package com.happystudio.controller for the beans and we have also told the framework that all views are kept under WEB-INF/views folder.
+`<context:component-scan>` tells Spring to scan the controller package and register any `@Controller` it finds, so you never declare controllers as beans by hand. `<mvc:annotation-driven>` switches on the annotation-based programming model (`@GetMapping`, `@RequestParam` and friends), which is best made explicit. The `InternalResourceViewResolver` turns the name a controller returns into a real file: return `"helloworld"` and it renders `/WEB-INF/views/helloworld.jsp`. Note that the schema URLs are now unversioned `https` links, so the same configuration keeps validating as you bump Spring.
 
-#### Web App Configuration
+### The Controller
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app id="WebApp_ID" version="2.5"
-    xmlns="http://java.sun.com/xml/ns/javaee"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
-    http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
-
-    <display-name>Spring MVC Tutorial</display-name>
-
-    <servlet>
-        <servlet-name>dispatcher</servlet-name>
-        <servlet-class>
-            org.springframework.web.servlet.DispatcherServlet
-        </servlet-class>
-        <load-on-startup>1</load-on-startup>
-    </servlet>
-
-    <servlet-mapping>
-        <servlet-name>dispatcher</servlet-name>
-        <url-pattern>/</url-pattern>
-    </servlet-mapping>
-
-    <context-param>
-        <param-name>contextConfigLocation</param-name>
-        <param-value>/WEB-INF/dispatcher-servlet.xml</param-value>
-    </context-param>
-
-    <listener>
-        <listener-class>
-            org.springframework.web.context.ContextLoaderListener
-        </listener-class>
-    </listener>
-</web-app>
-```
-
-### Controller Development
-
-From Spring 3 onwards, there exists excellent support for annotations. We will use annotations to mark our class as a controller in the standard MVC design. The HelloWorldController is a very simple controller that just echoes a message. It takes a parameter and just echoes it.
+Spring has supported annotation-based controllers since Spring 3, so the controller is a plain class with a couple of annotations. This one echoes back a request parameter:
 
 ```java
 package com.happystudio.spring.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class HelloWorldController {
 
-    @RequestMapping("/hello")
+    @GetMapping("/hello")
     public String hello(
             @RequestParam(value = "name", required = false, defaultValue = "World") String name,
             Model model) {
         model.addAttribute("name", name);
         return "helloworld";
     }
-
 }
 ```
 
-Please note the use of @Controller and @RequestMapping . The URL takes a parameter with the name “name”.
+`@Controller` marks the class so component-scan picks it up. `@GetMapping("/hello")` maps HTTP GET requests for `/hello` to this method. It is the modern shorthand for the original `@RequestMapping("/hello")`, which matched every HTTP method indiscriminately. `@RequestParam` binds the query-string parameter `name` onto the argument; `required = false` plus a `defaultValue` means `/hello` with no parameter still works and greets the world. The method puts `name` on the `Model` and returns the view name `helloworld`, which the resolver expands to `helloworld.jsp`.
 
-Hello World View in webapp/views/helloworld.jsp
+### The View
 
-```xml
-<%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
+The view lives at `src/main/webapp/WEB-INF/views/helloworld.jsp`:
+
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!doctype html>
 <html lang="en">
 <head>
@@ -210,12 +194,34 @@ Hello World View in webapp/views/helloworld.jsp
 </html>
 ```
 
-We can generate a War file and deploy that to a webserver to test the application. In Eclipse, right-click the project and Click Run As –> Maven Install. This will build the project and create a war file in the target folder. In the case of this example, the file will be spring.war
+`${name}` is an EL expression that reads the `name` attribute the controller put on the model. Keeping JSPs under `WEB-INF` means the container won't serve them directly; they're only reachable through the controller. On Tomcat 11 these are Jakarta Pages, but the page directive and EL syntax are unchanged from the JSP you would have written in 2014.
 
-You can get a greeting by visiting http://localhost:8080/spring/hello/?name=HApPy%20%Studio
+### Running the Application
 
-![RunTime][3]
+Build the WAR:
 
- [1]: /2014/04/Choose-Maven-Project.webp
- [2]: /2014/04/Choose-Webapp.webp
- [3]: /2014/04/RunTime.webp
+```bash
+mvn package
+```
+
+This produces `target/spring.war`. Drop it into Tomcat's `webapps/` directory (or deploy it from your IDE), and the application is served under the `/spring` context. Visiting
+
+```text
+http://localhost:8080/spring/hello?name=Spring%207
+```
+
+greets you by name, while `http://localhost:8080/spring/hello` falls back to the default and renders **Hello : World**:
+
+![Hello World greeting rendered by Spring MVC][1]
+
+### Conclusion
+
+A dozen lines of XML and a four-line controller are all Spring MVC needs to turn an HTTP request into a rendered page. Every larger application keeps the same shape (a `DispatcherServlet` out front, beans discovered by component-scan, a view resolver mapping names to templates) and grows by adding controllers, services, and richer views. From here you might swap the JSP for Thymeleaf, return JSON with `@RestController`, or move the XML into a `@Configuration` class once the wiring feels familiar.
+
+### References
+
+  * [Spring Web MVC: DispatcherServlet](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html)
+  * [Spring Web MVC: Mapping Requests](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html)
+  * [Maven Webapp Archetype](https://maven.apache.org/archetypes/maven-archetype-webapp/)
+
+ [1]: /2014/04/RunTime.webp

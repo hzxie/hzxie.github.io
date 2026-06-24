@@ -4,7 +4,7 @@ author: Haozhe Xie
 type: post
 date: 2013-09-08T14:45:38+00:00
 slug: building-vim-from-source
-readingTime: 2
+readingTime: 3
 featureImg: /2013/09/vim-from-src-thumbnail.webp
 categories:
   - DevOps
@@ -12,58 +12,73 @@ tags:
   - Vim
 ---
 
-Compiling Vim from the source is actually not that difficult. Here's what you should do:
+Most Linux distributions ship a stripped-down Vim — often without `+python3`, `+clipboard`, or GUI support, and rarely the newest release. Building Vim yourself fixes all of that: you decide exactly which language interpreters and features get compiled in, and you get whatever version is on Vim's `master` branch.
 
-### Install all the prerequisite libraries
+The process is straightforward. This guide walks through it on a Debian-based distro such as Ubuntu.
 
-```bash
-sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev libgtk2.0-dev libatk1.0-dev libbonoboui2-dev libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial
-```
+> **Note:** This post has been **updated from its original 2013 version** to match how Vim is built today. The source has moved from vim.org's Mercurial repository to [GitHub](https://github.com/vim/vim), the Python 2 interpreter has been swapped for Python 3 and the GTK2 GUI for GTK3, and `configure` flags that newer Vim removed (such as `--enable-sniff` and the now-default `--enable-multibyte`) have been dropped.
 
-### Remove vim if you have it already
+### Install the prerequisites
 
 ```bash
-sudo apt-get remove vim vim-runtime gvim vim-tiny vim-common vim-gui-common
+sudo apt install git libncurses-dev libgtk-3-dev libatk1.0-dev \
+  libcairo2-dev libx11-dev libxpm-dev libxt-dev \
+  python3-dev ruby-dev libperl-dev liblua5.4-dev
 ```
 
-### Compile source code
+### Remove any existing Vim
 
-#### Download source code
+```bash
+sudo apt remove vim vim-runtime gvim vim-tiny vim-common vim-gui-common
+```
 
-You can get the source code here: <http://www.vim.org/sources.php>
+### Build from source
 
-#### Set Configuration
+#### Get the source code
+
+Vim's source now lives on GitHub, so clone it directly:
+
+```bash
+git clone https://github.com/vim/vim.git
+```
+
+#### Configure
 
 ```bash
 cd vim
 ./configure \
   --with-features=huge \
   --enable-rubyinterp \
-  --enable-pythoninterp \
+  --enable-python3interp \
   --enable-luainterp \
   --enable-perlinterp \
-  --enable-multibyte \
-  --enable-sniff \
-  --enable-fontset \
   --enable-cscope \
-  --enable-gui=gtk2 \
+  --enable-fontset \
+  --enable-gui=gtk3 \
   --prefix=/usr
-make VIMRUNTIMEDIR=/usr/share/vim/vim74
 ```
 
-#### Install Vim
+> **Note:** `--prefix=/usr` above, together with `VIMRUNTIMEDIR` in the next step, assumes a Debian-like layout where Vim's runtime files go in `/usr/share/vim/vim91/`. The `vim91` part tracks the version you cloned (Vim 9.1 → `vim91`). On a non-Debian distro the paths may differ — in that case drop both `--prefix` here and `VIMRUNTIMEDIR` below and let the defaults take over.
+
+#### Compile and install
 
 ```bash
+make VIMRUNTIMEDIR=/usr/share/vim/vim91
 sudo make install
 ```
 
-If you don't get gvim working (on ubuntu 12.04 LTS), try changing `--enable-gui=gtk2` to `--enable-gui=gnome2`
+Confirm the features you asked for made it in:
 
-These `configure` and `make` calls assume a Debian-like distro where Vim's runtime files directory is placed in `/usr/share/vim/vim74/`, which is not Vim's default. The same thing goes for `--prefix=/usr` in the `configure` call. Those values may need to be different with a Linux distro that is not based on Debian. In such a case, try to remove the `--prefix` variable in the `configure` call and the `VIMRUNTIMEDIR` in the `make` call (in other words, go with the defaults).
-
-Besides, if you can't use backspace in Vim, please add the following lines to `.vimrc`.
-
-```plain
-set nocompatible
-set backspace=indent,eol,start
+```bash
+vim --version
 ```
+
+### Troubleshooting
+
+- **`gvim` won't start.** Rebuild with a different GUI toolkit, e.g. swap `--enable-gui=gtk3` for `--enable-gui=gtk2`.
+- **Backspace doesn't work.** Add these lines to your `.vimrc`:
+
+  ```plain
+  set nocompatible
+  set backspace=indent,eol,start
+  ```

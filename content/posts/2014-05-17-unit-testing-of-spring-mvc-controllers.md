@@ -4,7 +4,7 @@ slug: unit-testing-of-spring-mvc-controllers
 author: Haozhe Xie
 type: post
 date: 2014-05-17T02:09:38+00:00
-readingTime: 10
+readingTime: 9
 featureImg: /2014/04/spring-junit-thumbnail.webp
 categories:
   - Web Development
@@ -13,27 +13,25 @@ tags:
   - Spring MVC
   - Unit Testing
 ---
- 
 
-After all the services, DAO, and support classes are tested then it’s time for the controller. Generally, this is hard to test and most developers (based on observation) would rather just test it via Selenium or worse, by hand. That can work but it makes testing logic branches difficult and not to mention it’s time-consuming. Plus no active developer would be willing to wait for browser tests to run before checking in code. Luckily the Spring MVC Test project can do full controller testing via unit tests, it was such a success that it’s now in Spring MVC core as of version 4.0.5.
+Once the services, DAO, and supporting classes are tested, it's time for the controller. Controllers are often the hardest layer to test, so many developers (based on observation) reach for Selenium or, worse, test by hand. That works, but it makes exercising individual logic branches awkward and slow, and no one wants to wait for a browser to spin up before checking in code. The Spring MVC Test framework solves this by driving full controller logic through fast unit tests, and it has lived in Spring's core ever since Spring 4.
+
+> **Note:** This post has been **updated for Spring Framework 7.0 and JUnit 6**. It was originally written in 2014 against Spring 4 with JUnit 4 (`SpringJUnit4ClassRunner` and `MockitoAnnotations.initMocks`). The test class now runs on JUnit Jupiter with Mockito's `MockitoExtension`, the JSON content-type assertion was corrected (modern Spring no longer appends `;charset=UTF-8`), and every dependency has been bumped to its current GA line.
 
 ### Getting Ready
 
-We can get the required testing dependencies by adding the following dependency declarations to the POM file of our example application:
+We can pull in the test dependencies by adding the following declarations to the `pom.xml` of our example application:
 
-  * JUnit: A unit testing framework for Java
-  * Mockito: Mock lower layer
-  * Jackson: Json support for your application
-  * JsonPath: Assert JSON response in unit testing case
-
-The relevant part of our pom.xml file looks as follows:  
-
+  * **JUnit Jupiter**: the JUnit 6 programming and extension model for writing tests.
+  * **Spring Test**: provides `MockMvc` and the request/response helpers.
+  * **Mockito**: mocks the lower layers so the controller is tested in isolation.
+  * **JsonPath**: lets us assert against fields of a JSON response.
 
 ```xml
 <dependency>
-    <groupId>junit</groupId>
-    <artifactId>junit</artifactId>
-    <version>4.11</version>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <version>6.1.0</version>
     <scope>test</scope>
 </dependency>
 <dependency>
@@ -44,186 +42,185 @@ The relevant part of our pom.xml file looks as follows:
 </dependency>
 <dependency>
     <groupId>org.mockito</groupId>
-    <artifactId>mockito-all</artifactId>
-    <version>1.9.5</version>
+    <artifactId>mockito-core</artifactId>
+    <version>5.23.0</version>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-junit-jupiter</artifactId>
+    <version>5.23.0</version>
     <scope>test</scope>
 </dependency>
 <dependency>
     <groupId>com.jayway.jsonpath</groupId>
     <artifactId>json-path</artifactId>
-    <version>0.9.1</version>
+    <version>3.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
 
-Let’s move on and find out how we can write unit tests for Spring MVC controllers by using the Spring MVC Test framework.
+Here `${spring.version}` is the Spring Framework version your project already manages (`7.0.8` at the time of writing). JSON serialization itself is handled by Jackson, which a Spring MVC web application already has on its classpath via `spring-webmvc`, so there is no extra dependency to add for that.
 
-### How to Write Test Cases for Controller
+### The Controller Under Test
 
-Every unit test which we write to test the behavior of a controller method consists of these steps:
-
-  1. We send a request to the tested controller method.
-  2. We verify that we received the expected response.
-
-The Spring MVC Test framework has a few “core” classes which we can use for implementing these steps in our tests. These classes are described in the following:
-
-  * We can build our requests by using the static methods of the MockMvcRequestBuilders class. Or to be more specific, we can create request builders which are then passed as a method parameter to the method which executes the actual request.
-  * The MockMvc class is the main entry point of our tests. We can execute requests by calling its perform(RequestBuilder requestBuilder) method.
-  * We can write assertions for the received response by using the static methods of the MockMvcResultMatchers class.
-
-### The Controller to be Tested
+Let's start from the thing we want to test. `AccountsController` has two endpoints: one renders the login page, and one validates a submitted account and returns the result as JSON.
 
 ```java
 @Controller
-@RequestMapping(value = "/accounts")
+@RequestMapping("/accounts")
 public class AccountsController {
-    @RequestMapping(value = "/login")
-    public ModelAndView loginView(
-            @RequestParam(value = "logout", required = false, defaultValue = "false") boolean isLogout,
-            HttpServletRequest request,
-            HttpSession session) {
-            if (isLogout) {
-                destroySession(request, session);
-            }
-            return new ModelAndView("accounts/login");
+    private final UserService userService;
+
+    public AccountsController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/login")
+    public ModelAndView loginView() {
+        return new ModelAndView("accounts/login");
+    }
+
+    @PostMapping("/login.action")
+    @ResponseBody
+    public Map<String, Object> loginAction(
+            @RequestParam String username,
+            @RequestParam String password) {
+        Map<String, Object> result = new HashMap<>();
+        boolean usernameEmpty = username.isEmpty();
+        boolean passwordEmpty = password.isEmpty();
+        result.put("isUsernameEmpty", usernameEmpty);
+        result.put("isPasswordEmpty", passwordEmpty);
+
+        boolean accountValid = false;
+        if (!usernameEmpty && !passwordEmpty) {
+            User user = userService.isAccountValid(username, DigestUtils.md5Hex(password));
+            accountValid = (user != null);
         }
-
-        ...
-
-        @RequestMapping(value = "/login.action", method = RequestMethod.POST)
-    public @ResponseBody HashMap loginAction(
-            @RequestParam(value = "username", required = true) String username,
-            @RequestParam(value = "password", required = true) String password,
-            HttpServletRequest request,
-            HttpSession session,
-            Model model) {
-            String ipAddress = request.getRemoteAddr();
-            HashMap result = getLoginResult(username, md5(password));
-            if (result.get("isSuccessful")) {
-                getSession(request, session, this.user);
-            }
-            return result;
-        }
-
-        ...
-
-        private HashMap getLoginResult(String username, String password) {
-            HashMap result = new HashMap();
-            result.put("isUsernameEmpty", username.isEmpty());
-            result.put("isPasswordEmpty", password.isEmpty());
-            result.put("isAccountValid", false);
-            result.put("isSuccessful", false);
-
-            if (!result.get("isUsernameEmpty") && !result.get("isPasswordEmpty")) {
-                this.user = userService.isAccountValid(username, password);
-                if (user != null) {
-                    result.put("isAccountValid", true);
-                    result.put("isSuccessful", true);
-                }
-            }
-            return result;
-        }
-
-        ...
+        result.put("isAccountValid", accountValid);
+        result.put("isSuccessful", accountValid);
+        return result;
+    }
 }
 ```
 
-### Create the Spring MVC Test class
+The controller depends on `UserService` to decide whether an account is valid. Note that `loginAction` hashes the raw password with MD5 before handing it to the service. We'll have to mirror that in the test.
 
-Now it’s time to create the test class. The AccountsControllers has a few methods, one to display the login page, and one to verify the effectiveness of the account. Spring Test will Mock the MVC container. This will let us make get/post requests to the configured endpoints (/,/accounts) and evaluate the Spring response. Even though we get the container mocked for us, the service/dao or any other dependencies are not. For a proper unit test, we will use Mockito to mock the service.  
+### How the Spring MVC Test Framework Works
 
+Every test we write follows the same two steps: send a request to the controller method, then verify the response. The framework gives us three "core" classes for exactly that:
+
+  * **`MockMvcRequestBuilders`**: static factory methods (`get`, `post`, …) that build the request we want to send.
+  * **`MockMvc`**: the entry point; we fire a request with its `perform(RequestBuilder)` method.
+  * **`MockMvcResultMatchers`**: static methods (`status`, `view`, `jsonPath`, …) that assert on the response.
+
+Importing these statically keeps the tests readable, so the snippets below assume `import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;` and the matching `MockMvcResultMatchers.*`, plus Mockito's and JUnit's static helpers.
+
+### Setting Up the Test Class
 
 ```java
-@RunWith(SpringJUnit4ClassRunner.class)
-@ContextConfiguration({
-    "classpath:test-spring-context.xml"
-})
-public class AccountControllerTest {
-    @Before
-    public void setUp() {
-        MockitoAnnotations.initMocks(this);
-        mockMvc = MockMvcBuilders.standaloneSetup(accountsController).build();
-    }
-
-    private MockMvc mockMvc;
+@ExtendWith(MockitoExtension.class)
+class AccountControllerTest {
+    @Mock
+    private UserService userService;
 
     @InjectMocks
     private AccountsController accountsController;
 
-    @Mock
-    private UserService userService;
+    private MockMvc mockMvc;
+
+    @BeforeEach
+    void setUp() {
+        mockMvc = MockMvcBuilders.standaloneSetup(accountsController).build();
+    }
 }
 ```
 
-The above file sets up the foundation for each test. The AccountsController depends on UserService so we set that as a Mock and tell mockito to inject it for us to the controller. MockMvc is from Spring Test and sets up the Mock container. Since we just want to test the AccountsController class in isolation we use the “standaloneSetup” method.
+`@ExtendWith(MockitoExtension.class)` replaces the old JUnit 4 `@RunWith` plus the now-removed `MockitoAnnotations.initMocks(this)` call. The extension creates the `@Mock` and injects it into the `@InjectMocks` controller for us. Because `AccountsController` only depends on `UserService`, that's all Mockito needs to wire.
 
-### Writing Unit Tests for Controller Methods
+`MockMvcBuilders.standaloneSetup(accountsController)` builds a `MockMvc` instance around a single controller without loading a Spring application context. This keeps the test a true unit test, and it's why the original `@ContextConfiguration` and `test-spring-context.xml` are gone. They were never needed for standalone testing.
 
-#### Rendering The Login Page
+### Writing the Tests
 
-Let’s start by taking a look at the implementation of the controller method which is used to render the login page.
+#### Rendering the Login Page
 
-##### Expected Behavior
-
-  1. It processes GET requests sent to the URL ‘/accounts/login’.
-  2. It returns the name of the rendered view.
-
-The relevant part of the AccountsController class looks as follows:  
-
+The `loginView` method handles `GET /accounts/login` and returns the name of the view to render. So the test sends that request, asserts the status is `200 OK`, and asserts the resolved view name:
 
 ```java
 @Test
-public void testLoginView() throws Exception {
-    MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/accounts/login"))
-        .andExpect(MockMvcResultMatchers.status().isOk())
-        .andExpect(MockMvcResultMatchers.view().name("accounts/login"))
-        .andExpect(MockMvcResultMatchers.forwardedUrl("accounts/login"))
-        .andReturn();
-    Assert.assertNotNull(result.getModelAndView());
+void rendersLoginView() throws Exception {
+    MvcResult result = mockMvc.perform(get("/accounts/login"))
+            .andExpect(status().isOk())
+            .andExpect(view().name("accounts/login"))
+            .andReturn();
+
+    assertNotNull(result.getModelAndView());
 }
 ```
 
-#### Verify the Effectiveness of the Account
+Calling `andReturn()` hands back the `MvcResult` so we can make further plain JUnit assertions, such as confirming a `ModelAndView` was actually produced.
 
-Before we can write the actual unit tests for our controller method, we have to take a closer look at the implementation of that method.
+#### Accepting a Valid Login
 
-##### Expected Behavior
+`loginAction` posts a username and password, calls `UserService` to validate the account, and returns a JSON object. To test the success path we stub the service to return a `User`, then assert each field of the JSON response.
 
-The implementation of the controller method which is used to verify the effectiveness of the account has the following steps:
-
-  1. Post the username and password
-  2. Use UserService to verify if the account is valid
-  3. Return a JSON object
+The key detail: the controller MD5-hashes the password before calling the service, so the stub has to expect the *hashed* value while the request sends the *raw* one.
 
 ```java
 @Test
-public void testLoginActionSuccessful() throws Exception {
-    String username = "20116524";
-    String password = DigestUtils.md5Hex("Password");
+void acceptsValidLogin() throws Exception {
+    String hashedPassword = DigestUtils.md5Hex("Password");
+    when(userService.isAccountValid("20116524", hashedPassword))
+            .thenReturn(new User("20116524", hashedPassword));
 
-    Mockito.when(userService.isAccountValid(username, password))
-        .thenReturn(new User(username, password));
-
-    MvcResult result = mockMvc.perform(
-            MockMvcRequestBuilders.post("/accounts/login.action")
-            .param("username", "20116524")
-            .param("password", "Password"))
-        .andExpect(MockMvcResultMatchers.status().isOk())
-        .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
-        .andExpect(MockMvcResultMatchers.jsonPath("$.isSuccessful").value(new Boolean(true)))
-        .andExpect(MockMvcResultMatchers.jsonPath("$.isUsernameEmpty").value(new Boolean(false)))
-        .andExpect(MockMvcResultMatchers.jsonPath("$.isPasswordEmpty").value(new Boolean(false)))
-        .andExpect(MockMvcResultMatchers.jsonPath("$.isAccountValid").value(new Boolean(true)))
-        .andReturn();
-    Assert.assertNotNull(result);
+    mockMvc.perform(post("/accounts/login.action")
+                    .param("username", "20116524")
+                    .param("password", "Password"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+            .andExpect(jsonPath("$.isSuccessful").value(true))
+            .andExpect(jsonPath("$.isAccountValid").value(true))
+            .andExpect(jsonPath("$.isUsernameEmpty").value(false))
+            .andExpect(jsonPath("$.isPasswordEmpty").value(false));
 }
 ```
+
+Each `jsonPath("$.field").value(...)` reaches into the JSON body and asserts a single field. `$` is the document root. Note the content type is `application/json`: modern Spring drops the trailing `;charset=UTF-8` that older tutorials assert, since UTF-8 is already the default.
+
+#### Rejecting an Invalid Login
+
+The real payoff of unit-testing controllers is exercising the *branches* a browser test makes painful. Here we stub the service to reject the credentials and confirm the controller reports failure, and we use `verify` to prove the controller actually consulted the service:
+
+```java
+@Test
+void rejectsInvalidLogin() throws Exception {
+    when(userService.isAccountValid(anyString(), anyString())).thenReturn(null);
+
+    mockMvc.perform(post("/accounts/login.action")
+                    .param("username", "20116524")
+                    .param("password", "WrongPassword"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.isSuccessful").value(false))
+            .andExpect(jsonPath("$.isAccountValid").value(false));
+
+    verify(userService).isAccountValid(eq("20116524"), anyString());
+}
+```
+
+> **Tip:** Spring 6.2+ also ships `MockMvcTester`, a fluent, AssertJ-based API (`assertThat(mockMvc.get()...)`). It's worth adopting on new code, but the classic `perform(...).andExpect(...)` style above remains fully supported and is the clearest starting point.
 
 ### Summary
 
-We have now written some unit tests for controller methods by using the Spring MVC Test framework. This tutorial has taught has four things:
+We've written unit tests for Spring MVC controllers with the Spring MVC Test framework. Along the way we covered how to:
 
-  * We learned to create requests which are processed by the tested controller methods.
-  * We learned to write assertions for the responses returned by the tested controller methods.
-  * We learned how we can write unit tests for controller methods that render a view.
-  * We learned to write unit tests for controller methods that handle form submissions.
+  * build requests that the controller methods process,
+  * write assertions for the responses they return,
+  * test a method that renders a view, and
+  * test a method that handles a form submission, including both its success and failure branches.
+
+### References
+
+  * [Spring Framework Reference: MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)
+  * [JUnit User Guide](https://docs.junit.org/current/user-guide/)
+  * [Mockito](https://site.mockito.org/)
+  * [Jayway JsonPath](https://github.com/json-path/JsonPath)

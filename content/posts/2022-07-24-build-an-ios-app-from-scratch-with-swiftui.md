@@ -1,6 +1,8 @@
 ---
-title: 'Build an iOS App: from Beginning to Abandon'
-slug: build-an-ios-application-from-beginning-to-abandon
+title: 'Build an iOS App from Scratch with SwiftUI'
+slug: build-an-ios-app-from-scratch-with-swiftui
+aliases:
+  - /2022/07/build-an-ios-application-from-beginning-to-abandon/
 author: Haozhe Xie
 type: post
 date: 2022-07-24T15:22:00+00:00
@@ -10,14 +12,23 @@ categories:
   - Programming
 tags:
   - iOS
-  - Swift
 ---
 
 ### Background
 
-I created a static website that saves couple pictures, namely [Infinite Love](https://love.haozhexie.com), on Valentine's day 2021. As it is static, adding content requires modifying the source code. To make it more convenient, I decide to create an iOS app. I am quite familiar with web development, however, it is the first time I learn to write an iOS app. In this tutorial, I will introduce how to create an iOS application from scratch.
+On Valentine's day 2021 I put together a small static website, [Infinite Love](https://love.haozhexie.com), to hold a handful of pictures. Because it is static, adding a new photo means editing the source and redeploying, not something you want to do from your phone. So I set out to wrap it in an iOS app with a proper "new post" button.
 
-Note: The tutorial is based on macOS 12.4, XCode 13.4.1, and iOS 15.5.
+I had done plenty of web development, but this was my first time writing anything for iOS. What follows is the walkthrough I wish I'd had: taking an empty Xcode project all the way to an app running on a real iPhone.
+
+By the end we'll have an app with three tabs (a scrollable **Story** feed that loads photos from the web, a **New** button in the middle of the tab bar, and a **Settings** screen) that adapts to light and dark mode out of the box. The road map:
+
+  * Set up the Xcode project
+  * Give the app a face: app icon and launch screen
+  * Build the navigation with a custom tab bar
+  * Render the photo feed from a data model
+  * Get it onto your iPhone
+
+Note: this tutorial is based on macOS 12.4, Xcode 13.4.1, and iOS 15.5, so some details may differ on newer versions.
 
 ### Set up Environment in XCode
 
@@ -49,9 +60,9 @@ Associate the launch screen file to the created launch screen in the project's g
 
 ![XCode-Launch-Screen-File-Settings][3] 
 
-By default, the launch screen contains a Label control with the app name on it. To display an image on the launch screen, we need to add an ImageView control (Press ⌘+⇧+L and darg ImageView to the launch screen view). 
+By default, the launch screen contains a Label control with the app name on it. To display an image on the launch screen, we need to add an ImageView control (Press ⌘+⇧+L and drag ImageView to the launch screen view). 
 
-The image path can be set on the right sidebar. To make the control full-screened on all devices, we need to add constraints. The top and bottom margins are set to -50 and -40, respectively. The left and right margins are set to 0. Click the button "Add 4 Constraints" and the four constraints will be shown in the left sidebar.
+The image path can be set in the right sidebar. To make it fill every screen size, pin the control to the four edges with the "Add 4 Constraints" button; the constraints then appear in the left sidebar.
 
 ![XCode-Launch-Screen-Constraints][4] 
 
@@ -160,14 +171,11 @@ struct MainView: View {
 ```
 {{% /column %}}
 {{% column class="col-xl-3 col-md-4" %}}
-<img src="/2022/06/Swift-UI-Default-Tab-Bar.webp" alt="Swift-UI-Default-Tab-Bar">
+<img src="/2022/06/Swift-UI-Custom-Tab-Bar.webp" alt="Swift-UI-Custom-Tab-Bar">
 {{% /column %}}
 {{% /row %}}
   
-The CusomTabView takes a parameter that indicates the name of the current view. The full implementation is shown below.
-
-Since the release of iOS 13, Apple allows users to choose between light and dark system-wide appearance. `@Environment(.colorScheme) var colorScheme` detects which mode is enabled in iOS. As shown in the figure on the right, the app UI already looks great in dark mode even without any modification.
-
+The CustomTabView takes a parameter that indicates the name of the current view. Since the release of iOS 13, Apple allows users to choose between light and dark system-wide appearance. `@Environment(\.colorScheme) var colorScheme` detects which mode is enabled in iOS. As shown in the figure on the right, the app UI already looks great in dark mode even without any modification. The full implementation is shown below.
 
 {{% row %}}
 {{% column class="col-xl-9 col-md-8" %}}
@@ -257,7 +265,7 @@ class Post: ObservableObject {
 }
 ```
 
-where `ObservableObject` can notify other views whenever its property's value is changed. The `@Published` annotation is a property wrapper that works along with `ObservableObject`. When a property is prefixed with `@Publisher`, this indicates that the publisher should inform all subscribers (i.e. views) whenever the property's value is changed.
+An `ObservableObject` notifies its subscribers whenever one of its `@Published` properties changes, so any view observing a `Post` re-renders automatically when the post's `image` or `text` is updated.
 
 With the defined `Post` class, the content in StoryView can be generated by passing an array of `Post`. Here, we also adopt `HStack` to arrange the image and text horizontally. Note that `AsyncImage` introduced in iOS 15 allows the app to load images directly from the Internet. The full implementation is shown below.
 
@@ -298,16 +306,22 @@ struct StoryView: View {
 
 ### Deploy the App on Your iPhone
 
-There are several ways to deploy the app on iPhones
+There are several ways to deploy the app on an iPhone, depending on who you want to reach and whether you have a paid Apple Developer subscription.
 
-  * App Store Distribution
-  * Ad-Hoc Deployment
-  * Enterprise Deployment
-  * Non-market App Distribution (without Apple Developer Subscription)
+  * **App Store Distribution.** The standard way to ship to the public. You upload the build to App Store Connect, submit it for App Review, and once approved anyone can install it from the App Store. This requires a paid Apple Developer Program membership ($99/year).
+  * **Ad-Hoc Deployment.** Distribute the app to a limited set of devices without going through the App Store, which is handy for beta testing. You have to register each device's UDID in your developer account (up to 100 devices per device type per year), and it also requires the paid membership.
+  * **Enterprise Deployment.** Intended for organizations that distribute in-house apps to their own employees, bypassing the App Store entirely. It relies on the separate Apple Developer Enterprise Program ($299/year) and is not meant for public distribution.
+  * **Non-market App Distribution (without Apple Developer Subscription).** Free, and the simplest option for installing the app on your own device.
 
-For non-market app distribution, you can simply connect your iPhone to your Mac with cables, and trust the developer certificate on your iPhone. Then select the target device to your iPhone (as the image shown below).
+For non-market app distribution, you can simply connect your iPhone to your Mac with cables, and trust the developer certificate on your iPhone. Then select the target device to your iPhone (as the image shown below). Note that with a free account the app signature expires after 7 days, after which you need to rebuild and re-install it from Xcode.
 
 ![XCode-Non-Market-Distribution][6] 
+
+### Closing Thoughts
+
+That's the whole arc, from an empty Xcode project to an app running on a real iPhone. Coming from web development, SwiftUI felt surprisingly familiar: declaring a view as a function of its state isn't far from how component-based front-end frameworks work, and niceties like automatic dark-mode support meant a lot of polish came for free.
+
+I'll be honest, this one never grew past a personal experiment and didn't make it to the App Store. But as a first contact with iOS it was well worth it: a low-stakes way to see how the pieces (views, navigation, data models, and code signing) fit together. If you've only ever built for the web, an afternoon project like this is a good way to get a feel for the platform.
 
 ### References
 

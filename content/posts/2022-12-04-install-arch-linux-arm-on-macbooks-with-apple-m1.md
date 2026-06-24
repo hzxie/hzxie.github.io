@@ -10,7 +10,6 @@ categories:
   - Operating System
 tags:
   - Linux
-  - ARM
 ---
 
 Arch Linux ARM is a simple and lightweight Linux distribution that is actually the official port of the Arch Linux operating system. It’s built especially for processors that support ARM architecture. With its use, the users can have full control of the system and shape their system according to their needs.
@@ -82,8 +81,8 @@ Created a new GPT disklabel (GUID: 4A9A49B6-EE50-4A4B-A097-78650B1BEDC1).
 Command (m for help): n
 Partition number (1-128, default 1):
 First sector (2048-134217694, default 2048):
-Last sector, +/-sectors or +/-size(K,M,G,T, P} (2048-134217694, default 134215679): +512M
-Created a new partition 1 of tupe 'Linux filesystem' and of size 512 MiB.
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-134217694, default 134215679): +512M
+Created a new partition 1 of type 'Linux filesystem' and of size 512 MiB.
 
 Command (m for help): t
 Selected partition 1
@@ -93,31 +92,31 @@ Changed type of partition 'Linux filesystem' to 'EFI System'
 Command (m for help): n
 Partition number (2-128, default 2):
 First sector (1050624-134217694, default 1050624):
-Last sector, +/-sectors or +/-size(K,M,G, T,P} (1058624-134217694, default 134215679):
-Created a new partition 2 of tupe 'Linux filesystem' and of size 63.5 GiB.
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (1050624-134217694, default 134215679):
+Created a new partition 2 of type 'Linux filesystem' and of size 63.5 GiB.
 
 Command (m for help): p
-Disk /dev/nvmeOn1: 64 GiB, 68719476736 bytes, 134217728 sectors
-Disk model: are Virtual NVMe Disk
-Units: sectors of 1 * 512 = 512 butes
-Sector size (logical/phusical): 512 butes / 512 butes
-1/0 size (minimum/optimal): 512 butes / 512 butes
+Disk /dev/nvme0n1: 64 GiB, 68719476736 bytes, 134217728 sectors
+Disk model: VMware Virtual NVMe Disk
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: gpt
 Disk identifier: 4A9A49B6-EE50-4A4B-A097-78650B1BEDC1
 
-Device         Start   End       Sectors   Size  Tupe
-/dev/nvmeOn1p1 2048    1050623   1948576   512M  EFI system
+Device         Start   End       Sectors   Size  Type
+/dev/nvme0n1p1 2048    1050623   1048576   512M  EFI system
 /dev/nvme0n1p2 1050624 134215679 133165056 63.5G Linux filesystem
 
 Command (m for help): w
 The partition table has been altered.
-Calling joctI() to re-read partition table.
+Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
 #### Create the File System
 
-We have already set up an EFI partition on `/dev/nvmeOn1p1` for the GPT-based partition table. The following command creates an ext4 file system on the second partition of the disk.
+We have already set up an EFI partition on `/dev/nvme0n1p1` for the GPT-based partition table. The following command creates an ext4 file system on the second partition of the disk.
 
 ```bash
 mkfs.ext4 /dev/nvme0n1p2
@@ -125,12 +124,12 @@ mkfs.ext4 /dev/nvme0n1p2
 
 #### Mount Partitions
 
-Mount `/dev/nvmeOn1p2` and `/dev/nvmeOn1p1` to `/mnt` and `/mnt/boot` respectively. 
+Mount `/dev/nvme0n1p2` and `/dev/nvme0n1p1` to `/mnt` and `/mnt/boot` respectively. 
 
 ```plain
+root@archboot / # mount /dev/nvme0n1p2 /mnt
 root@archboot / # mkdir /mnt/boot
-root@archboot / # mount /dev/nvmen1p2 /mnt
-root@archboot / # mount /dev/nvmen1p1 /mnt/boot
+root@archboot / # mount /dev/nvme0n1p1 /mnt/boot
 ```
 
 #### Set up the Arch Linux Mirror
@@ -244,7 +243,7 @@ pacman -S grub efibootmgr
 grub-install --target=arm64-efi --efi-directory=/boot --bootloader-id=grub /dev/nvme0n1
 ```
 
-If everything works well, the following output should be appears
+If everything works well, the following output should appear
 
 ```plain
 Installing for arm64-efi platform.
@@ -285,9 +284,10 @@ After rebooting, you need to connect to the Internet manually.
 First, use the `ip link` command to list the network interfaces.
 
 ```plain
-1: lo: &lt;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
-link/loopback 00:00:00:00:00:00 br 00:00:00:00:00:00
-2: ens160: &lt;BROADCAST, MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000 linkether 00:0c:29:ed:9b:bf brd ff:ff:ff:ff:ff:ff altname enp2s0
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: ens160: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 00:0c:29:ed:9b:bf brd ff:ff:ff:ff:ff:ff altname enp2s0
 ```
 
 Then, use the following command to start the network interface 
@@ -299,32 +299,34 @@ ip link set ens160 up
 Now, the network interface should appear in the output of `ifconfig`.
 
 ```plain
-ens160: flags=4163 &lt;UP,BROADCAST, RUNNING, MULTICAST> mtu 1500
-inet6 fe80::20c:29ff:feed:9bbf prefixlen 64 scopeid 0x20 &lt;link> ether 00:0c:29:ed:9b:bf txqueuelen 1000 (Ethernet)
-RX packets 0 butes 0 (0.0 B)
-RX errors 0 dropped 0 overruns 0 frame 0
-IX packets ? bytes 586 (586.0 B) IX errors 0 dropped 0 overruns 0
-carrier 0 collisions 0
-device interrupt 55 memory 0x3fe00000-3fe20000
+ens160: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet6 fe80::20c:29ff:feed:9bbf  prefixlen 64  scopeid 0x20<link>
+        ether 00:0c:29:ed:9b:bf  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 4  bytes 586 (586.0 B)
+        TX errors 0  dropped 0  overruns 0  carrier 0  collisions 0
+        device interrupt 55  memory 0x3fe00000-3fe20000
 
-lo: flags=73&lt;UP,LOOPBACK, RUNNING> mtu 65536
-inet 127.0.0.1 netmask 255.0.0.0
-inet6 ::1 prefixlen 128 scopeid 0x10&lt;host> loop txqueuelen 1000 (Local Loopback)
-RX packets 0 butes 0 (0.0 B)
-RX errors 0 dropped 0 overruns 0 frame 0
-IX packets 0 butes 0 (0.0 B)
-IX errors 0
-dropped 0 overruns 0
-carrier 0 collisions 0
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0  overruns 0  carrier 0  collisions 0
 ```
 
 After that, use the `dhcpcd` command to obtain an IP address for the network interface. The output of `dhcpcd` is as follows.
 
 ```plain
-dhopcd-9.4.1 starting deu: loaded udeu
+dhcpcd-9.4.1 starting
+dev: loaded udev
 DUID 00:04:12:b0:4d:56:a7:95:64:7e:cc:28:73:ab:f1:ed:9b:bf
 ens160: IAID 29:ed:96:bf
-ens160: soliciting an IPu6 router ens160: soliciting a DHCP lease
+ens160: soliciting an IPv6 router
+ens160: soliciting a DHCP lease
 ens160: offered 192.168.124.36 from 192.168.124.1
 ens160: probing address 192.168.124.36/24
 ens160: leased 192.168.124.36 for 86400 seconds

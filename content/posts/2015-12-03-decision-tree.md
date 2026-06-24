@@ -15,23 +15,30 @@ tags:
 
 ### What’s a decision tree?
 
-A decision tree is a flowchart-like structure in which each internal node represents a "test" on an attribute (e.g. whether a coin flip comes up heads or tails), each branch represents the outcome of the test and each leaf node represents a class label (decision taken after computing all attributes). The paths from root to leaf represent classification rules.
+A decision tree is a flowchart-like structure in which each internal node represents a "test" on an attribute (e.g. whether `Income` is below 50K), each branch represents an outcome of that test, and each leaf node holds a prediction: a class label for classification, or a value for regression. A path from the root to a leaf is therefore a chain of conditions that ends in a decision.
 
-### Overview
+Take this small training set, where each person is described by `Age` and `Income`, with `Home Value` as the target:
 
-A decision tree is a flowchart-like structure in which each internal node represents a "test" on an attribute (e.g. whether a coin flip comes up heads or tails), each branch represents the outcome of the test and each leaf node represents a class label (decision taken after computing all attributes). The paths from root to leaf represent classification rules.
+| Name | Age | Income | Home Value |
+|--- |--- |--- |--- |
+| Abe | 70 | 30K | 150K |
+| Barb | 30 | 70K | 250K |
+| Colette | 25 | 45K | 98K |
+| Don | 57 | 90K | 300K |
 
-A decision tree consists of 3 types of nodes:
+A regression tree fit to this data first splits on `Income`, then on `Age`, so that every leaf maps to a predicted home-value range:
 
-  * Decision nodes - commonly represented by squares
-  * Chance nodes - represented by circles
-  * End nodes - represented by triangles
+```text
+Income
+├─ ≤ 50K → Age
+│           ├─ ≤ 50 → < 100K    (Colette)
+│           └─ > 50 → 100K-199K (Abe)
+└─ > 50K → Age
+            ├─ ≤ 50 → 200K-299K (Barb)
+            └─ > 50 → 300K+     (Don)
+```
 
-An example of a decision tree goes below:
-
-![Decision-Tree][1] 
-
-We get a decision tree using training data: Abe, Barb, Colette, and Don. And we can get Home value of Sally using this decision tree.
+To predict an unseen person such as Sally (`Age` 33, `Income` 55K), we route her down the tree: `Income > 50K`, then `Age ≤ 50`, landing in the `200K-299K` leaf.
 
 ### Metrics
 
@@ -43,25 +50,21 @@ Entropy (very common in Information Theory) characterizes the impurity of an arb
 
 We can calculate the entropy as follows:
 
-$$entropy(p)=\sum\limits_{i=1}^n{P_i}\log{P_i}$$
+$$entropy(p)=-\sum\limits_{i=1}^n{P_i}\log_2{P_i}$$
 
-For example, for the set $R = \\{a, a, a, b, b, b, b, b\\}$
+For example, for the set $R = \{a, a, a, b, b, b, b, b\}$
 
-$$entropy(R)=-\frac{3}{8}\log\frac{3}{8}-\frac{5}{8}\log\frac{5}{8}$$
+$$entropy(R)=-\frac{3}{8}\log_2\frac{3}{8}-\frac{5}{8}\log_2\frac{5}{8}$$
 
-##### What’s information entropy?
+##### What’s information gain?
 
 In general terms, the expected information gain is the change in information entropy H from a prior state to a state that takes some information as given:
 
 $$\text{IG}(D,A)=\Delta{\text{Entropy}}=\text{Entropy}(D)-\text{Entropy}(D|A)$$
 
-Take the image below as an example:
+The entropy before splitting: $\text{Entropy}(D)=-\frac{14}{30}\log_2\frac{14}{30}-\frac{16}{30}\log_2\frac{16}{30}\approx{0.996}$
 
-![Metrics][2] 
-
-The entropy before splitting: $\text{Entropy}(D)=-\frac{14}{30}\log\frac{14}{30}-\frac{16}{30}\log\frac{16}{30}\approx{0.996}$
-
-The entropy after splitting: $\text{Entropy}(D|A)=-\frac{17}{30}(\frac{13}{17}\log\frac{13}{17}+\frac{4}{17}\log\frac{4}{17})-\frac{13}{30}(\frac{1}{13}\log\frac{1}{13}+\frac{12}{13}\log\frac{12}{13})\approx{0.615}$
+The entropy after splitting: $\text{Entropy}(D|A)=-\frac{17}{30}(\frac{13}{17}\log_2\frac{13}{17}+\frac{4}{17}\log_2\frac{4}{17})-\frac{13}{30}(\frac{1}{13}\log_2\frac{1}{13}+\frac{12}{13}\log_2\frac{12}{13})\approx{0.615}$
 
 So the information gain should be: $\text{IG}(D,A)=\text{Entropy}(D)-\text{Entropy}(D|A)\approx0.381$
 
@@ -72,7 +75,7 @@ So the information gain should be: $\text{IG}(D,A)=\text{Entropy}(D)-\text{Entro
   * Biased towards tests with many outcomes (attributes having a large number of values)
   * E.g: attribute acting as a unique identifier 
       * Produce a large number of partitions (1 tuple per partition)
-      * Each resulting partition D is pure entropy(D)=0, the information gain is maximized 
+      * Each resulting partition D is pure, i.e. entropy(D)=0, so the information gain is maximized 
 
 ##### What’s the information gain ratio?
 
@@ -100,7 +103,7 @@ $$\text{Gini}(D)=1-\sum\limits_{i=1}^m{p_i^2}$$
 
 where $p_i$ is the probability that a tuple in D belongs to class $C_i$ and is estimated by $|C_i, D| / |D|$. The sum is computed over m classes.
 
-A Gini index of zero expresses perfect equality, where all values are the same; a Gini index of one (or 100%) expresses maximal inequality among values.
+A Gini index of zero means the partition is pure (every tuple belongs to the same class). The index grows as the classes become more evenly mixed, reaching its maximum of $1-\frac{1}{m}$ (0.5 for two classes) when the classes are perfectly balanced.
 
 Still take the image above as an example:
 
@@ -150,18 +153,27 @@ The information gain is calculated for all four attributes:
 
 So, we'll choose the Outlook attribute for the first time.
 
-For the node where Outlook = Overcast, we'll find that all the attributes (Play ball) of end nodes are the same.  
-For another two nodes, we should split them once more.  
-Let's take the node where Outlook = Sunny as an example:
+For the branch where Outlook = Overcast, every sample has the same label (Play ball = Yes), so it becomes a leaf.  
+The other two branches are still mixed, so we split them once more.  
+Let's take the branch where Outlook = Sunny as an example:
 
   * $\text{IG}(S_{\text{sunny}}, \text{Temperature})=0.570$
   * $\text{IG}(S_{\text{sunny}}, \text{Humidity})=0.970$
   * $\text{IG}(S_{\text{sunny}}, \text{Wind})=0.019$
 
 So, we'll choose the Humidity attribute for this node.  
-And repeat these steps, and you'll get a decision tree as below:
+And repeating these steps over the remaining subsets yields the final tree:
 
-![Decision-Tree][3] 
+```text
+Outlook
+├─ Sunny    → Humidity
+│              ├─ High   → No
+│              └─ Normal → Yes
+├─ Overcast → Yes
+└─ Rain     → Wind
+               ├─ Strong → No
+               └─ Weak   → Yes
+```
 
 #### C4.5 Algorithm
 
@@ -175,7 +187,7 @@ C4.5 builds decision trees from a set of training data in the same way as ID3, *
 
 #### CART Algorithm
 
-The CART(Classification & Regression Trees) algorithm is a **binary decision tree** algorithm. It recursively partitions data into 2 subsets so that cases within each subset are more homogeneous. Allows consideration of misclassification costs, prior distributions, and cost-complexity pruning.
+The CART (Classification & Regression Trees) algorithm is a **binary decision tree** algorithm. It recursively partitions data into 2 subsets so that cases within each subset are more homogeneous. Allows consideration of misclassification costs, prior distributions, and cost-complexity pruning.
 
 Let's take the following data as an example:
 
@@ -204,16 +216,16 @@ Firstly, we calculate the Gini Index for Buy House.
 So the Gini Index for this attribute should be:
 
   * $\text{Gini}(\text{House=Yes})=1-(\frac{3}{3})^2-(\frac{0}{3})^2=0$
-  * $\text{Gini}(\text{House=Yes})=1-(\frac{4}{7})^2-(\frac{3}{7})^2=\frac{24}{49}$
+  * $\text{Gini}(\text{House=No})=1-(\frac{4}{7})^2-(\frac{3}{7})^2=\frac{24}{49}$
   * $\text{Gini}(\text{House})=\frac{3}{10}\times{0}+\frac{7}{10}\times\frac{24}{49}=\frac{12}{35}$
 
 ##### How to deal with attributes with more than two values?
 
 We calculate the Gini Index for the following splits:
 
-  * $\text{Gini}(\text{Martial Status=Single/Divorced})$ and $\text{Gini}(\text{Martial Status=Married})$
-  * $\text{Gini}(\text{Martial Status=Single/Married})$ and $\text{Gini}(\text{Martial Status=Divorced})$
-  * $\text{Gini}(\text{Martial Status=Divorced/Married})$ and $\text{Gini}(\text{Martial Status=Single})$
+  * $\text{Gini}(\text{Marital Status=Single/Divorced})$ and $\text{Gini}(\text{Marital Status=Married})$
+  * $\text{Gini}(\text{Marital Status=Single/Married})$ and $\text{Gini}(\text{Marital Status=Divorced})$
+  * $\text{Gini}(\text{Marital Status=Divorced/Married})$ and $\text{Gini}(\text{Marital Status=Single})$
 
 Then choose the split with a minimum Gini index.
 
@@ -361,7 +373,7 @@ For efficient computation: for each attribute,
   </tr>
 </table>
 
-So the value(Tax Income = 95) with minimum Gini index will be chosen as a split node.
+So the value (Tax Income = 97) with minimum Gini index will be chosen as a split node.
 
 The values will be split into two nodes: Tax Income > 97 and Tax Income <= 97.
 
@@ -378,7 +390,7 @@ Need new ways for estimating errors.
 
 ##### Optimistic approach
 
-Generalization errors: error on testing: e’(t) = (e(t)
+Generalization errors: error on testing: e’(t) = e(t)
 
 ##### Pessimistic approach
 
@@ -412,12 +424,7 @@ Generalization error = (10 + 30 × 0.5) / 1000 = 2.5%
   * If generalization error improves after trimming, replace the sub‐tree by a leaf node 
       * The class label of a leaf node is determined from the majority class of instances in the sub‐tree 
 
-### Reference
+### References
 
-  * https://drive.google.com/open?id=0B4DvJHU7zJrcSk01eloxZXNkOW8
-  * https://en.wikipedia.org/wiki/Decision_tree
-  * https://en.wikipedia.org/wiki/Decision_tree_learning
-
- [1]: /2015/12/Decision-Tree.webp
- [2]: /2015/12/Metrics.webp
- [3]: /2015/12/Decision-Tree.webp
+  * [Decision tree (Wikipedia)](https://en.wikipedia.org/wiki/Decision_tree)
+  * [Decision tree learning (Wikipedia)](https://en.wikipedia.org/wiki/Decision_tree_learning)

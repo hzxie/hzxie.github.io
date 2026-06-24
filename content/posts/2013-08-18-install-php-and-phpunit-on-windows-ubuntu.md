@@ -12,95 +12,186 @@ tags:
   - PHP
 ---
 
-### Download PHP
+> **Note:** This post has been **updated for PHP 8.5 and PHPUnit 13**. The original 2013 version installed PHPUnit through PEAR (`go-pear`, `pear channel-discover pear.phpunit.de`), but PEAR has since been retired and PHPUnit no longer ships through it. The current approach is to install PHPUnit with [Composer](https://getcomposer.org/) or as a standalone PHAR, both shown below.
 
-Windows downloads of PHP [are available here][1]. If you are not sure of which version to get, check out [this Stack Overflow page][2]. I used the VC11 thread-safe PHP 5.5.0 download.
+PHPUnit is the de-facto testing framework for PHP. This guide gets PHP and PHPUnit running on Windows and Ubuntu, then writes and runs a first test to confirm the setup works.
 
 ### Install PHP
 
-Once you’ve downloaded the installer, run it and install PHP in `C:php` (or wherever you like, but remember that the path should not contain spaces). Choose your webserver (or none if you don’t have a webserver installed) and select any additional components as needed, including PEAR.
+PHPUnit 13 requires **PHP 8.4 or newer**, and PHP 8.5 is the current stable release, so install that if you can.
 
-Once PHP is installed open a command prompt. Check that PHP is set up correctly by running
+**Windows**
+
+Download the latest thread-safe build from the [PHP for Windows](https://www.php.net/downloads.php?os=windows) page, extract it to a folder whose path contains no spaces (for example `C:\php`), and add that folder to your `Path` environment variable so `php` is available from any command prompt.
+
+**Ubuntu**
+
+Install the CLI package with `apt`:
+
+```bash
+sudo apt update
+sudo apt install php-cli
+```
+
+On either platform, confirm PHP is on your `PATH`:
 
 ```bash
 php --version
 ```
 
-It should give you output something like
+You should see something like:
 
 ```plain
-PHP 5.5.0 (cli) (built: Jun 19 2013 16:13:16)
-Copyright (c) 1997-2013 The PHP Group
-Zend Engine v2.5.0-dev, Copyright (c) 1998-2013 Zend Technologies
+PHP 8.5.7 (cli) (built: Jun  4 2026 09:21:33) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.5.7, Copyright (c) Zend Technologies
 ```
 
-If you don’t get this output something has gone wrong with the PHP install or in the modification of your environment variables. Get this fixed before proceeding with the guide.
-
-### Install Pear
-
-In the command prompt, switch to the directory that you installed PHP to by running
-
-```bash
-cd PHP_PATH
-```
-
-Then install PEAR by running
-
-```bash
-go-pear
-```
-
-Press Enter to accept the default when it asks you “Are you installing a system-wide PEAR or a local copy?”  
-Press Enter again to accept the file layout.  
-Press Enter to finish.
+If this fails, something is wrong with the PHP install or your `PATH`. Fix it before continuing.
 
 ### Install PHPUnit
 
-Run the following commands (they may take a while to update, be patient):
+There are two common ways to install PHPUnit. Use **Composer** when you want PHPUnit scoped to a single project (the usual choice), or the **PHAR** when you want one standalone executable on the machine.
+
+**Option 1 — Composer (per project)**
+
+[Composer](https://getcomposer.org/download/) is PHP's dependency manager. From your project directory, add PHPUnit as a development-only dependency:
 
 ```bash
-pear channel-update pear.php.net
-pear upgrade-all
-pear channel-discover pear.phpunit.de
-pear channel-discover components.ez.no
-pear channel-discover pear.symfony-project.com
-pear update-channels
+composer require --dev phpunit/phpunit ^13
 ```
 
-To install PHPUnit:
-
-**On Windows:**
+This installs PHPUnit and its dependencies under `vendor/`. Verify it:
 
 ```bash
-pear install --alldeps --force phpunit/PHPUnit
+./vendor/bin/phpunit --version
 ```
 
-**On Ubuntu:**
+**Option 2 — PHAR (standalone)**
+
+A PHAR bundles PHPUnit and all of its dependencies into a single file, which sidesteps any version conflicts with your project's own dependencies.
+
+On Ubuntu, download it and make it executable:
 
 ```bash
-pear config-set auto_discover 1
-pear install pear.phpunit.de/PHPUnit
+wget -O phpunit https://phar.phpunit.de/phpunit-13.phar
+chmod +x phpunit
+./phpunit --version
 ```
 
-To test that PHPUnit was successfully installed, run
+On Windows there is no executable bit, so run the file through PHP instead:
 
 ```bash
-phpunit --version
+php phpunit-13.phar --version
 ```
 
-If all is fine, it should print out something like `PHPUnit 3.7.24 by Sebastian Bergmann` followed by the help contents.
+Either way, the output should be something like `PHPUnit 13.2.1 by Sebastian Bergmann and contributors.`
 
-### Problems?
+### Write and run your first test
 
-If you get a problem with PEAR refusing to install the dependencies for PHPUnit, try running this command:
+Installing the tool is only half the job. Let's prove the setup works with a tiny test, using the Composer install from above.
+
+First tell Composer where your classes live by adding an `autoload` entry to `composer.json`, then run `composer dump-autoload`:
+
+```json
+{
+    "autoload": {
+        "classmap": ["src/"]
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13"
+    }
+}
+```
+
+Create the class under test in `src/Email.php`. It is a small value object that refuses to hold an invalid address:
+
+```php
+<?php declare(strict_types=1);
+
+final class Email
+{
+    private string $email;
+
+    private function __construct(string $email)
+    {
+        $this->ensureIsValidEmail($email);
+        $this->email = $email;
+    }
+
+    public static function fromString(string $email): self
+    {
+        return new self($email);
+    }
+
+    public function asString(): string
+    {
+        return $this->email;
+    }
+
+    private function ensureIsValidEmail(string $email): void
+    {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException(
+                sprintf('"%s" is not a valid email address', $email)
+            );
+        }
+    }
+}
+```
+
+Then add the test in `tests/EmailTest.php`. A test class extends `PHPUnit\Framework\TestCase`, and every `public` method whose name starts with `test` becomes a test case:
+
+```php
+<?php declare(strict_types=1);
+
+use PHPUnit\Framework\TestCase;
+
+final class EmailTest extends TestCase
+{
+    public function testCanBeCreatedFromValidEmail(): void
+    {
+        $email = Email::fromString('user@example.com');
+
+        $this->assertSame('user@example.com', $email->asString());
+    }
+
+    public function testCannotBeCreatedFromInvalidEmail(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        Email::fromString('invalid');
+    }
+}
+```
+
+The first test checks the happy path with `assertSame`; the second uses `expectException` to assert that an invalid address is rejected. Run the suite:
 
 ```bash
-pear clear-cache
+./vendor/bin/phpunit tests
 ```
 
-If the underlying problem is this error `SECURITY ERROR: Will not write to C:\php\...rest.cacheid as it is symlinked to C:\php\...rest.cacheid - Possible symlink attack` then clearing the cache should fix it.
+```plain
+PHPUnit 13.0.0 by Sebastian Bergmann and contributors.
 
-If you get stuck with no helpful error messages while installing PHPUnit, check the PHP error log. To locate it, open your `php.ini` file (`c:\php\php.ini`) and look for a line like `error_log="C:\Windows\temp\php-errors.log"`. Open the log file at the location specified and look at the bottom of the log for any recent errors. Copy the error message and Google for solutions.
+..                                                                  2 / 2 (100%)
 
- [1]: http://windows.php.net/download
- [2]: http://stackoverflow.com/questions/5793751/which-version-of-php-should-i-install
+Time: 70 ms, Memory: 10.00 MB
+
+OK (2 tests, 2 assertions)
+```
+
+Two dots, two passing tests. PHPUnit is working, and you have a project layout to build on.
+
+### Troubleshooting
+
+* **`composer: command not found`** — install Composer first; see the [Composer download page](https://getcomposer.org/download/).
+* **`phpunit/phpunit ... requires php >= 8.4.1`** — your PHP is too old for PHPUnit 13. Either upgrade PHP, or pin an older line that still supports your version (for example `composer require --dev phpunit/phpunit ^11`).
+* **"Class not found" / no tests run** — double-check the `autoload` paths in `composer.json` and rerun `composer dump-autoload`.
+
+### References
+
+* [Download PHP for Windows](https://www.php.net/downloads.php?os=windows)
+* [Install Composer](https://getcomposer.org/download/)
+* [Getting Started with PHPUnit 13](https://phpunit.de/getting-started/phpunit-13.html)
+* [PHPUnit Installation Manual](https://docs.phpunit.de/en/13.0/installation.html)

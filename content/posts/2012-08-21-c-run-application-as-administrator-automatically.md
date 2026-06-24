@@ -9,10 +9,12 @@ readingTime: 1
 categories:
   - Programming
 tags:
-  - C#
+  - Windows
 ---
 
 In this tutorial, you will learn how you can run your application as an administrator automatically using Visual C#2012.
+
+### Adding an Application Manifest
 
 Start by opening your C# Windows forms application.
 
@@ -24,6 +26,8 @@ Select an application manifest file:
 
 Click add.
 
+### Requiring Administrator Privileges
+
 A new tab should open up, most of the codes in it are not important to us.  
 There is one line however that we need to change:
 
@@ -31,11 +35,13 @@ There is one line however that we need to change:
 <requestedExecutionLevel level="asInvoker" uiAccess="false" />
 ```
 
-Change **asInvoker** to **requireAdministrator **as follows:
+Change **asInvoker** to **requireAdministrator** as follows:
 
 ```xml
-<requestedExecutionLevel level="requireAdministrator" uiAccess="false">
+<requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
 ```
+
+### Building and Running
 
 Save your application and rebuild it.
 

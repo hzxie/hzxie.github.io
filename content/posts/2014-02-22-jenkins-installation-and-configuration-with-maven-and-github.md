@@ -10,75 +10,107 @@ categories:
   - DevOps
 tags:
   - Jenkins
+  - Maven
+  - CI/CD
 ---
 
-In this tutorial we are going to describe Jenkins installation and configuration with Maven and GitHub. We are going to use a Tomcat Application Server 7. If you don’t have Tomcat installed please get one [here](http://tomcat.apache.org). You will need a Java 7+ SDK installed as well
+In this tutorial we install Jenkins and configure it to build a Maven project hosted on GitHub.
 
-### Git binaries installation
+> **Note:** This post has been **updated for Jenkins 2.5x running on Java 21**. The original 2014 version deployed Jenkins as a WAR inside Tomcat 7 on Java 7 and walked through a UI that has since changed substantially. Modern Jenkins is self-contained, so you no longer need a separate servlet container, and Git/Maven support now ships with the suggested plugins. The setup below is therefore shorter than it used to be.
 
-At first we need client tool using which git operations like cloning, fetching, pooling can be done. We have chosen git client implementation available at [git-scm.com](git-scm.com). Download and install it. Important thing is to select Run Git from the Windows Command Prompt option on Adjusting your PATH environment installation screen so that git client executables are added to your PATH variable.
+### Prerequisites
 
-### Jenkins installation
+You need three things installed locally before starting:
 
-Now we are going to install Jenkins. Jenkins is a web application that is being distributed as a WAR archive. Follow this few steps:
+  * **Java 21 (or 25).** Current Jenkins LTS releases require Java 21 as a minimum; Java 17 was dropped in the April 2026 LTS line.
+  * **Maven**, to build the project.
+  * **Git**. On Windows, install [Git for Windows](https://git-scm.com) and select the option that adds the git executables to your `PATH`, so Jenkins can find them.
 
-  * Start Tomcat
-  * Navigate to [jenkins-ci.org](http://www.jenkins-ci.org/) and download latest Java Web Archive.
-  * Copy `jenkins.war` to `webapps` directory of your Tomcat installation
-  * Jenkins is available at [http://localhost:8080/jenkins](http://localhost:8080/jenkins)
+### Installing Jenkins
 
-### Jenkins GitHub Plugin Installation
+Jenkins is distributed as a self-contained web application: a single WAR file you run directly, with no Tomcat or other servlet container required.
 
-In order to build projects that are hosted on a GitHub repository our Jenkins installation has to have GitHub Plugin installed. Follow this steps:
+  * Download the latest LTS `jenkins.war` from the [Jenkins download page](https://www.jenkins.io/download/).
+  * Open a terminal and run `java -jar jenkins.war`.
+  * Jenkins starts on [http://localhost:8080](http://localhost:8080). On first launch it prints an initial admin password to the console (and writes it to `<JENKINS_HOME>/secrets/initialAdminPassword`). Paste that into the **Unlock Jenkins** screen.
+  * Choose **Install suggested plugins**. This bundle already includes the Git, GitHub, Maven Integration and Pipeline plugins, so there is nothing extra to install for this tutorial.
+  * Create the first admin user, and you land on the dashboard.
 
-  * Navigate to [http://localhost:8080/jenkins](http://localhost:8080/jenkins)
-  * Click `Manage Jenkins`
-  * Click `Manage Plugins`
-  * Click the `Available` tab
-  * In the `Filter` text field enter ‘github’
-  * Select `GitHub Plugin` and click `Download now and install after restart` button. Appropriate plugins are being installed
-  * After installation finishes restart Tomcat
+> In 2014 you had to install the GitHub plugin by hand from the `Available` plugins tab. Today it comes with the suggested-plugins bundle, so that whole step is gone. If you ever do need it, plugins now live under `Manage Jenkins` → `Plugins`.
 
-### Jenkins Maven, Ant and Git configuration
+Prefer containers? `docker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts` gives you the same Jenkins instance.
 
-Now we are going to configure Jenkins to use Maven, Ant and a Git client local installations. The steps are:
+### Configuring JDK, Git and Maven
 
-  * Navigate to [http://localhost:8080/jenkins](http://localhost:8080/jenkins)
-  * Click `Manage Jenkins`
-  * Click `Configure System`
-  * In the `JDK` section click `Add JDK` button, uncheck `Install automatically` checkbox and enter `Name` and `JAVA_HOME` values
-  * Int the `Git` section click `Git Installations...` button and enter `Name` and `Path to Git executable` values
+Jenkins can auto-install these tools for you, but pointing it at your existing local installations is faster and more predictable.
 
-_since we have pointed that git client binaries needs to be added to the PATH variable during Git client installation, just enter git client program name – `git.exe`_
+  * Go to `Manage Jenkins` → `Tools`.
+  * In the **JDK** section click `Add JDK`, uncheck `Install automatically`, then set a `Name` (e.g. `jdk-21`) and `JAVA_HOME`.
+  * In the **Git** section click `Add Git`, uncheck `Install automatically`, then set a `Name` and the `Path to Git executable`. If git is on your `PATH`, plain `git` (or `git.exe` on Windows) is enough.
+  * In the **Maven** section click `Add Maven`, uncheck `Install automatically`, then set a `Name` (e.g. `maven-3`) and `MAVEN_HOME`.
+  * Click `Save`.
 
-  * In the `Maven` section click `Add Maven` button, uncheck `Install automatically` checkbox and enter `Name` and `MAVEN_HOME`
-  * Click `Apply` and then `Save`
+> These settings used to live under `Configure System`. In current Jenkins they have their own `Tools` page.
 
-### Testing – Building public repository hosted on GitHub
+### Building a GitHub project (Freestyle)
 
-Now let’s test our configuration. We are going to build one of our project hosted on GitHub. This projects uses maven. It can be found at https://github.com/username/repo.git. Here are the steps:
+Let's build a real public Maven project: Jenkins's own sample app, [jenkins-docs/simple-java-maven-app](https://github.com/jenkins-docs/simple-java-maven-app), a small "Hello world" with a couple of unit tests.
 
-  * Navigate to [http://localhost:8080/jenkins](http://localhost:8080/jenkins)
-  * Click `Click New Job`
-  * Select `Build a free-style software project` option, enter `Job name` value and click `OK`
-  * In the `Source Code Management` section select `Git` option
-  * Enter `Repository URL` – for this test let’s use `https://github.com/username/repo.git`
-  * Click `Advanced` button
-  * Click `Advanced` button – this is the other button that displays after the first click 🙂
-  * Check `Skip internal tag` checkbox
+  * From the dashboard click `New Item` (this was called `New Job` in older versions).
+  * Enter a name, choose `Freestyle project`, and click `OK`.
+  * In the `Source Code Management` section select `Git` and enter the `Repository URL`: `https://github.com/jenkins-docs/simple-java-maven-app.git`. A public repo needs no credentials; for a private one you would add credentials here. Leave `Branch Specifier` at the repo default (`*/master` for this project).
+  * In the `Build Steps` section choose `Add build step` → `Invoke top-level Maven targets`. Pick the Maven version you configured and enter `clean package` in `Goals`.
 
-This will tell Jenkins to clone the repository. If not checked Jenkins would create a separate tag for each build in the repository.
+If the `pom.xml` is not at the repository root, set its path under `Advanced` (for example `subdir/pom.xml`). The sample repo keeps it at the root, so you can skip that here.
 
-  * In the `Build` section select `Invoke top-level Maven targets`
-  * Enter `compile` in the `Goals` field
-  * Click `Advanced...` button
-  * Enter `HighScoresServiceClient\pom.xml` in the `POM` field
+  * Click `Save`, then `Build Now`.
+  * A new build appears in the `Build History` panel. Open it and select `Console Output` to watch Jenkins clone the repository, resolve dependencies, run the tests and produce the JAR.
 
-You need to tell Jenkins where to find pom.xml file when looking from the root of the project.
+> The old Git plugin had a `Skip internal tag` option to stop it tagging every build. That option is gone; modern Jenkins clones without tagging by default.
 
-  * Click `Apply` and then `Save`
-  * On the next screen click `Build Now` button
-  * In the `Build History` section a new build has appeared
-  * Move your mouse over it and select `Console Output` item – you can see how project is being cloned and build.
+### Going further: a Pipeline
 
-Our Jenkins installation and configuration with Maven, Ant and GitHub works.
+Freestyle jobs are configured by clicking through the UI. The modern idiom is a **Pipeline** defined in code: a `Jenkinsfile` committed alongside your project, so the build definition is versioned with the source. The sample repo already ships one. To use it:
+
+  * `New Item` → `Pipeline`.
+  * Under the `Pipeline` section choose `Pipeline script from SCM`, set `SCM` to `Git`, use the same repository URL, and set `Script Path` to `Jenkinsfile`.
+  * `Save`, then `Build Now`.
+
+A minimal `Jenkinsfile` for the same Maven build looks like this:
+
+```groovy
+pipeline {
+    agent any
+    tools {
+        maven 'maven-3'   // the name you set under Manage Jenkins → Tools
+        jdk   'jdk-21'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn -B clean package'
+            }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+        }
+    }
+}
+```
+
+`agent any` runs the build on any available executor. The `tools` block pulls in the Maven and JDK installations you configured earlier. The `Build` stage runs the same `clean package` goals, and the `post` block archives the resulting JAR so you can download it from the build page. Because this file lives in the repository, every clone of your project carries its own build definition, which is the real advantage over a click-configured freestyle job. On Windows agents, use `bat 'mvn -B clean package'` instead of `sh`.
+
+### Conclusion
+
+You installed Jenkins as a standalone application, pointed it at your local JDK, Git and Maven, and built a public GitHub Maven project both as a freestyle job and as a Pipeline. From here you can add a GitHub webhook (under `Manage Jenkins` → `System`) to trigger builds automatically on every push, or extend the `Jenkinsfile` with test and deploy stages.
+
+### References
+
+  * [Installing Jenkins from the WAR file](https://www.jenkins.io/doc/book/installing/war-file/)
+  * [Jenkins Java Support Policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/)
+  * [Build a Java app with Maven (official tutorial)](https://www.jenkins.io/doc/tutorials/build-a-java-app-with-maven/)
+  * [Managing Tools](https://www.jenkins.io/doc/book/managing/tools/)
+  * [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+  * [jenkins-docs/simple-java-maven-app (sample project)](https://github.com/jenkins-docs/simple-java-maven-app)

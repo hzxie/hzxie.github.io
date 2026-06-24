@@ -12,7 +12,9 @@ tags:
   - Linux
 ---
 
-This tutorial introduces how to install QQ/TIM in Linux with Wine, which&nbsp;had been tested on ArchLinux with Wine 2.4.
+> **Note:** This post describes a Wine-based workaround from 2017. Tencent now ships an official native Linux client for QQ, rebuilt on the NT architecture and available as `deb`, `rpm`, and `AppImage` packages for both x86-64 and ARM. You should grab the native build from [im.qq.com/linuxqq](https://im.qq.com/linuxqq/) instead; the Wine instructions below are kept only for historical reference.
+
+This tutorial introduces how to install QQ/TIM in Linux with Wine, which had been tested on ArchLinux with Wine 2.4.
 
 ### Prerequisites
 
@@ -31,7 +33,7 @@ sudo wget https://raw.githubusercontent.com/Winetricks/winetricks/master/src/win
 sudo chmod a+x /usr/local/bin/winetricks
 ```
 
-After that, we need to fix some problems manually caused by Winetricks. According to this [Bug Report](https://github.com/Winetricks/winetricks/issues/600), we need to download `W2KSP4_EN.EXE`&nbsp;from other mirror sites:
+After that, we need to fix some problems manually caused by Winetricks. According to this [Bug Report](https://github.com/Winetricks/winetricks/issues/600), we need to download `W2KSP4_EN.EXE` from other mirror sites:
 
 ```bash
 mkdir -p $HOME/.cache/winetricks/win2ksp4/
@@ -53,7 +55,7 @@ To create a 32-bit WINE system, you need to open a terminal and run the followin
 WINEARCH=win32 wine wineboot
 ```
 
-Then you need to run `winecfg`&nbsp;in the terminal and change the Windows version to `Windows 7`.
+Then you need to run `winecfg` in the terminal and change the Windows version to `Windows 7`.
 
 ![Winecfg-Windows-Version][1] 
 
@@ -65,7 +67,7 @@ Next, we are going to install essential fonts for Wine.
 winetricks corefonts cjkfonts
 ```
 
-where `corefonts` stands for MS Arial, Courier, Times fonts, and&nbsp;`cjkfonts` denotes all Chinese, Japanese, and Korean fonts and alias.
+where `corefonts` stands for MS Arial, Courier, Times fonts, and `cjkfonts` denotes all Chinese, Japanese, and Korean fonts and alias.
 
 ### Install Windows Components
 
@@ -75,11 +77,9 @@ Then, we need to install components that are needed by QQ / TIM.
 winetricks msxml6 riched20 riched30 vcrun6
 ```
 
-where `msxml6` represents&nbsp;MS XML Core Services 6.0 SP1,&nbsp;`riched20`&nbsp;and `riched30`&nbsp;mean MS RichEdit Control 2.0 and&nbsp;MS RichEdit Control 3.0 respectively, and `vcrun6` is Visual C++ 6 SP4 libraries.
+where `msxml6` represents MS XML Core Services 6.0 SP1, `riched20` and `riched30` mean MS RichEdit Control 2.0 and MS RichEdit Control 3.0 respectively, and `vcrun6` is Visual C++ 6 SP4 libraries.
 
-You are supposed to&nbsp;be asked to fill in information during the MSXML6 installation.
-
-![MSXML6-Installation][2] 
+You are supposed to be asked to fill in information during the MSXML6 installation.
 
 ### Install QQ / TIM
 
@@ -99,11 +99,11 @@ Please be patient and ignore the following error message in the terminal:
 [8:142:0322/131343:4128351:ERROR:qd_helper.cpp(234)] 328 Status: 2
 ```
 
-![TIM-Login-Window][4] 
-
 An instance of QQ / TIM will automatically be started after installation is finished.
 
-Due to a security check of QQ / TIM, QQ cannot start normally when you restart your PC. We need to apply a patch to remove security check components. You can download this patch from this link or search "QQ安全校验补丁" on the Internet.
+![TIM-Login-Window][4] 
+
+Due to a security check of QQ / TIM, QQ cannot start normally when you restart your PC. We need to apply a patch to remove security check components. You can find this patch by searching "QQ安全校验补丁" on the Internet.
 
 After unzipping this patch, use the following commands to apply this patch:
 
@@ -140,8 +140,6 @@ Type=Application
 Name[en_US]=TIM
 Name[zh_CN]=TIM
 ```
-
-Enjoy!
 
 ![TIM-WIndow][5] 
 

@@ -10,9 +10,12 @@ categories:
   - Machine Learning
 tags:
   - Python
+  - Deep Learning
 ---
 
-In this tutorial, we are going to introduce how to install Caffe without root privileges. We assume that you have installed Anaconda and CUDA on your PC.
+On shared servers or HPC clusters, you often don't have `sudo` access, which makes installing system-level dependencies impossible. In this tutorial, we are going to introduce how to install Caffe entirely in user space, without root privileges. We assume that you have installed Anaconda and CUDA on your PC.
+
+> **Note:** This tutorial is based on CUDA 9.0, Caffe 1.0, protobuf 3.2.0, and OpenCV 3.4.3. You may need to adjust the version numbers for your own setup.
 
 ### Create Virtual Environment
 
@@ -48,7 +51,7 @@ cd protobuf-3.2.0
 ./configure --prefix=/path/to/install/protobuf-3.2.0 --enable-shared
 ```
 
-Please make sure that you add the `--enable-share` option.
+Please make sure that you add the `--enable-shared` option.
 
 Finally, we can build it with `make` and `make install`:
 
@@ -123,6 +126,8 @@ To use `caffe` in Python, we need to set the `PYTHONPATH` environment variable:
 ```bash
 export PYTHONPATH=/path/to/caffe/python:$PYTHONPATH
 ```
+
+If everything goes well, running `import caffe` in Python should work without errors, as shown below.
 
 ![Caffe-with-Anaconda][1]
 

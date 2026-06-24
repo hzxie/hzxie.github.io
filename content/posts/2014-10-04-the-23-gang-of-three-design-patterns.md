@@ -10,7 +10,6 @@ categories:
   - Programming
 tags:
   - Design Patterns
-  - Design Patterns
 ---
 
 Design patterns represent the best practices used by experienced object-oriented software developers. Design patterns are solutions to general problems that software developers faced during software development. These solutions were obtained by trial and error by numerous software developers over quite a substantial period of time.
@@ -23,9 +22,9 @@ This tutorial will take you through step by step approach and examples using Jav
 
 Design patterns are divided into three fundamental groups: Behavioral Patterns, Creational Patterns, and Structural Patterns.
 
-  * **Behavioral Patterns**: Abstract Factory, Builder, Factory Method, Prototype, and Singleton.
-  * **Creational Patterns**: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, and Proxy
-  * **Structural Patterns**: Chain of Resp., Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template, and Visitor
+  * **Creational Patterns**: Factory Method, Abstract Factory, Singleton, Builder, and Prototype.
+  * **Structural Patterns**: Adapter, Decorator, Proxy, Facade, Bridge, Composite, and Flyweight.
+  * **Behavioral Patterns**: Strategy, Template Method, Observer, Iterator, Chain of Responsibility, Command, Memento, State, Visitor, Mediator, and Interpreter.
 
 ### Seven Principles of Design Patterns
 
@@ -33,7 +32,7 @@ Design patterns are divided into three fundamental groups: Behavioral Patterns, 
 
 > Software entities like classes, modules and functions should be open for extension but closed for modifications.
 
-OPC is a generic principle. You can consider it when writing your classes to make sure that when you need to extend their behavior you don't have to change the class but to extend it. The same principle can be applied to modules, packages, and libraries. If you have a library containing a set of classes there are many reasons for which you'll prefer to extend it without changing the code that was already written (backward compatibility, regression testing, etc.). This is why we have to make sure our modules follow Open Closed Principle.
+OCP is a generic principle. You can consider it when writing your classes to make sure that when you need to extend their behavior you don't have to change the class but to extend it. The same principle can be applied to modules, packages, and libraries. If you have a library containing a set of classes there are many reasons for which you'll prefer to extend it without changing the code that was already written (backward compatibility, regression testing, etc.). This is why we have to make sure our modules follow Open Closed Principle.
 
 When referring to the classes Open Close Principle can be ensured by the use of Abstract Classes and concrete classes for implementing their behavior. This will enforce having Concrete Classes extending Abstract Classes instead of changing them. Some particular cases of this are Template Patterns and Strategy Patterns.
 
@@ -71,7 +70,7 @@ This principle teaches us to take care of how we write our interfaces. When we w
 
 In conclusion, Interfaces containing methods that are not specific to it are called polluted or fat interfaces. We should avoid them.
 
-#### Law of Demeter(Principle of Least Knowledge)
+#### Law of Demeter (Principle of Least Knowledge)
 
 > Only talk to your immediate friends
 
@@ -97,37 +96,37 @@ Many design patterns are based on delegation rather than inheritance as a reuse 
 
 ### The 23 Gang of Three Design Patterns
 
-#### Behavioral Patterns
+#### Creational Patterns
 
 ##### Factory Pattern
 
-###### Motivation
+**Motivation**
 
 The Factory Design Pattern is probably the most used design pattern in modern programming languages like Java and C#. It comes in different variants and implementations. If you are searching for it, most likely, you'll find references about the GoF patterns: Factory Method and Abstract Factory.
 
-###### Intent
+**Intent**
 
   * creates objects without exposing the instantiation logic to the client.
   * refers to the newly created object through a common interface
 
-###### Implementation
+**Implementation**
 
 ![Factory-Pattern][2] 
 
-###### Examples
+**Examples**
 
 Those are also known as parameterized Factories. The generating method can be written so that it can generate more types of Product objects, using a condition (entered as a method parameter or read from some global configuration parameters - see abstract factory pattern) to identify the type of the object that should be created, as below:
 
 ```java
 public class ProductFactory {
-    public Product createProduct(String ProductID) {
-        if ( id == ID1 ) {
+    public Product createProduct(String productID) {
+        if ( productID.equals(ID1) ) {
             return new OneProduct();
-        } else if ( id == ID2 ) {
+        } else if ( productID.equals(ID2) ) {
             return new AnotherProduct();
         }
-        ... // so on for the other Ids
-        return null; //if the id doesn't have any of the expected values
+        ... // so on for the other IDs
+        return null; // if the productID doesn't match any expected value
     }
     ...
 }
@@ -139,33 +138,34 @@ If you can use reflection, for example in Java or .NET languages, you can regist
 
 ```java
 class ProductFactory {
-    public void registerProduct (String productID, Class productClass) {
+    public void registerProduct(String productID, Class productClass) {
         registeredProducts.put(productID, productClass);
     }
 
-    public Product createProduct(String productID) {
-        Class productClass = (Class)registeredProducts.get(productID);
-        Constructor productConstructor = Class.getDeclaredConstructor(new Class[] { String.class });
-        return (Product)productConstructor.newInstance(new Object[] { });
+    public Product createProduct(String productID) throws Exception {
+        Class productClass = registeredProducts.get(productID);
+        Constructor productConstructor =
+                productClass.getDeclaredConstructor(new Class[] { String.class });
+        return (Product) productConstructor.newInstance(new Object[] { productID });
     }
 
-    private Map<String, Product> registeredProducts = new HashMap<String, Product>();
+    private Map<String, Class> registeredProducts = new HashMap<String, Class>();
 }
 ```
 
 ##### Abstract Factory
 
-###### Motivation
+**Motivation**
 
 Modularization is a big issue in today's programming. Programmers all over the world are trying to avoid the idea of adding code to existing classes in order to make them support encapsulating more general information. Take the case of an information manager who manages phone numbers. Phone numbers have a particular rule on which they get generated depending on areas and countries. If at some point the application should be changed in order to support adding numbers from a new country, the code of the application would have to be changed and it would become more and more complicated.
 
 In order to prevent it, the Abstract Factory design pattern is used. Using this pattern a framework is defined, which produces objects that follow a general pattern and at runtime, this factory is paired with any concrete factory to produce objects that follow the pattern of a certain country. In other words, the Abstract Factory is a super-factory that creates other factories (Factory of factories).
 
-###### Intent
+**Intent**
 
   * Abstract Factory offers the interface for creating a family of related objects, without explicitly specifying their classes.
 
-###### Implementation
+**Implementation**
 
 The pattern basically works as shown below, in the UML diagram:
 
@@ -179,7 +179,7 @@ The classes that participate in the Abstract Factory pattern are:
   * **Product** - defines a product to be created by the corresponding ConcreteFactory; it implements the AbstractProduct interface.
   * **Client** - uses the interfaces declared by the AbstractFactory and AbstractProduct classes.
 
-###### Examples
+**Examples**
 
 **Look & Feel Example**
 
@@ -189,22 +189,22 @@ Look & Feel Abstract Factory is the most common example. For example, a GUI fram
 
 ##### Singleton Pattern
 
-###### Motivation
+**Motivation**
 
 Sometimes it's important to have only one instance for a class. For example, in a system there should be only one window manager (or only a file system or only a print spooler). Usually singletons are used for centralized management of internal or external resources and they provide a global point of access to themselves.
 
 The singleton pattern is one of the simplest design patterns: it involves only one class which is responsible to instantiate itself, to make sure it creates not more than one instance; at the same time it provides a global point of access to that instance. In this case, the same instance can be used from everywhere, being impossible to invoke directly the constructor each time.
 
-###### Indent
+**Intent**
 
   * Ensure that only one instance of a class is created.
   * Provide a global point of access to the object.
 
-###### Implementation
+**Implementation**
 
 ![Singleton-Pattern][5] 
 
-###### Examples
+**Examples**
 
 ```java
 class Singleton {
@@ -224,27 +224,26 @@ class Singleton {
     }
 
     private static Singleton instance;
-
+}
 ```
 
 ##### Builder Pattern
 
-###### Motivation
+**Motivation**
 
 The more complex an application is the complexity of classes and objects used increases. Complex objects are made of parts produced by other objects that need special care when being built. An application might need a mechanism for building complex objects that is independent from the ones that make up the object. If this is the problem you are being confronted with, you might want to try using the Builder (or Adaptive Builder) design pattern.
 
 This pattern allows a client object to construct a complex object by specifying only its type and content, being shielded from the details related to the object's representation. This way the construction process can be used to create different representations. The logic of this process is isolated form the actual steps used in creating the complex object, so the process can be used again to create a different object form the same set of simple objects as the first one.
 
-###### Indent
+**Intent**
 
-  * Defines an instance for creating an object but letting subclasses decide which class to instantiate
-  * Refers to the newly created object through a common interface
+  * Separate the construction of a complex object from its representation so that the same construction process can create different representations.
 
-###### Implementation
+**Implementation**
 
 ![Builder-Pattern][6] 
 
-###### Example - A RTF Converter Application
+**Example - A RTF Converter Application**
 
 ![Builder-Pattern-Example][7] 
 
@@ -252,7 +251,7 @@ The Client needs to convert a document from RTF format to ASCII format. Therefor
 
 ```java
 //Abstract Builder
-public class abstract class TextConverter {
+public abstract class TextConverter {
     abstract void convertCharacter(char c);
     abstract void convertParagraph();
 }
@@ -267,7 +266,7 @@ class ASCIIConverter extends TextConverter {
     ASCIIText asciiTextObj; //resulting product
 
     /*converts a character to target representation and appends to the resulting*/
-    voidconvertCharacter(char c) {
+    void convertCharacter(char c) {
         char asciiChar = new Character(c).charValue();
         //gets the ascii character
         asciiTextObj.append(asciiChar);
@@ -328,22 +327,22 @@ public class Client{
 
 ##### Prototype Pattern
 
-###### Motivation
+**Motivation**
 
 Today’s programming is all about costs. Saving is a big issue when it comes to using computer resources, so programmers are doing their best to find ways of improving performance When we talk about object creation we can find a better way to have new objects: cloning. To this idea one particular design pattern is related: rather than creating it uses cloning. If the cost of creating a new object is large and creation is resource-intensive, we clone the object.
 
 The Prototype design pattern is the one in question. It allows an object to create customized objects without knowing their class or any details of how to create them. Up to this point, it sounds a lot like the Factory Method pattern, the difference being the fact that for the Factory the palette of prototypical objects never contains more than one object.
 
-###### Intent
+**Intent**
 
   * specifying the kind of objects to create using a prototypical instance
   * creating new objects by copying this prototype
 
-###### Implementation
+**Implementation**
 
 ![Prototype-Pattern][8] 
 
-###### Example
+**Example**
 
 ```java
 public class Prototype implements Cloneable {
@@ -361,26 +360,26 @@ public class Client {
 }
 ```
 
-#### Creational Patterns
+#### Structural Patterns
 
 ##### Adapter Pattern
 
-###### Motivation
+**Motivation**
 
 The adapter pattern is adapting between classes and objects. Like any adapter in the real world, it is used to be an interface, a bridge between two objects. In real-world we have adapters for power supplies, adapters for camera memory cards, and so on. Probably everyone has seen some adapters for memory cards. If you can not plug in the camera memory in your laptop you can use an adapter. You plug the camera memory in the adapter and the adapter into the laptop slot. That's it, it's really simple.
 
 What about software development? It's the same. Can you imagine a situation when you have some class expecting some type of object and you have an object offering the same features, but exposing a different interface? Of course, you want to use both of them so you don't implement again one of them, and you don't want to change existing classes, so why not create an adapter...
 
-###### Intent
+**Intent**
 
   * Convert the interface of a class into another interface clients expect.
   * Adapter lets classes work together, which could not otherwise because of incompatible interfaces.
 
-###### Implementation
+**Implementation**
 
 ![Adapter-Pattern][9] 
 
-###### Examples
+**Examples**
 
 ```java
 public class Adaptee {
@@ -403,7 +402,7 @@ public class Adapter extends Adaptee implements Target {
 
 public class Client {
     public static void main(String[] args) {
-        Targetable target = new Adapter();
+        Target target = new Adapter();
         target.method1();
         target.method2();
     }
@@ -412,21 +411,21 @@ public class Client {
 
 ##### Decorator Pattern
 
-###### Motivation
+**Motivation**
 
 Extending an object's functionality can be done statically (at compile time) by using inheritance however it might be necessary to extend an object's functionality dynamically (at runtime) as an object is used.
 
 Consider the typical example of a graphical window. To extend the functionality of the graphical window for example by adding a frame to the window, would require extending the window class to create a FramedWindow class. To create a framed window it is necessary to create an object from the FramedWindow class. However, it would be impossible to start with a plain window and extend its functionality at runtime to become a framed window.
 
-###### Intent
+**Intent**
 
   * The intent of this pattern is to add additional responsibilities dynamically to an object.
 
-###### Implementation
+**Implementation**
 
 ![Decorator-Pattern][10] 
 
-###### Example
+**Example**
 
 ```java
 public interface Component {
@@ -467,7 +466,7 @@ public class DecoratorTest {
 
 ##### Proxy Pattern
 
-###### Motivation
+**Motivation**
 
 Sometimes we need the ability to control access to an object. For example, if we need to use only a few methods for some costly objects we'll initialize those objects when we need them entirely. Until that point, we can use some light objects exposing the same interface as the heavy objects. These light objects are called proxies and they will instantiate those heavy objects when they really need and by then we'll use some light objects instead.
 
@@ -475,15 +474,15 @@ This ability to control the access to an object can be required for a variety of
 
 Consider for example an image viewer program. An image viewer program must be able to list and display high-resolution photo objects that are in a folder, but how often does someone open a folder and view all the images inside? Sometimes you will be looking for a particular photo, sometimes you will only want to see an image name. The image viewer must be able to list all photo objects, but the photo objects must not be loaded into memory until they are required to be rendered.
 
-###### Intent
+**Intent**
 
   * The intent of this pattern is to provide a "Placeholder" for an object to control references to it.
 
-###### Implementation
+**Implementation**
 
 ![Proxy-Pattern][11] 
 
-###### Example
+**Example**
 
 ```java
 public interface Subject {
@@ -508,15 +507,15 @@ public class Proxy implements Subject {
     @Override
     public void method() {
         before();
-        source.method();
-        atfer();
+        subject.method();
+        after();
     }
 
     private void before() {
         System.out.println("Before proxy!");
     }
 
-    private void atfer() {
+    private void after() {
         System.out.println("After proxy!");
     }
 }  
@@ -531,15 +530,15 @@ public class Client {
 
 ##### Facade Pattern
 
-###### Motivation
+**Motivation**
 
 A Facade is used when an easier or simpler interface to an underlying object is desired. Alternatively, an adapter can be used when the wrapper must respect a particular interface and must support polymorphic behavior. A decorator makes it possible to add or alter the behavior of an interface at run-time.
 
-###### Implementation
+**Implementation**
 
 ![Facade-Pattern][12] 
 
-###### Example
+**Example**
 
 ```java
 public class CPU {
@@ -611,19 +610,19 @@ The Computer class decouples the class among CPU, Memory, and Disk.
 
 ##### Bridge Pattern
 
-###### Motivation
+**Motivation**
 
 Sometimes an abstraction should have different implementations; consider an object that handles the persistence of objects over different platforms using either relational databases or file system structures (files and folders). A simple implementation might choose to extend the object itself to implement the functionality for both the file system and RDBMS. However this implementation would create a problem; Inheritance binds an implementation to the abstraction and thus it would be difficult to modify, extend, and reuse abstraction and implementation independently.
 
-###### Indent
+**Intent**
 
   * The intent of this pattern is to decouple an abstraction from implementation so that the two can vary independently.
 
-###### Implementation
+**Implementation**
 
 ![Bridge-Pattern][13] 
 
-###### Example
+**Example**
 
 JDBC is a typical application of Bridge Pattern.
 
@@ -631,20 +630,20 @@ JDBC is a typical application of Bridge Pattern.
 
 ##### Composite Pattern
 
-###### Motivation
+**Motivation**
 
 There are times when a program needs to manipulate a tree data structure and it is necessary to treat both Branches as well as Leaf Nodes uniformly. Consider for example a program that manipulates a file system. A file system is a tree structure that contains Branches which are Folders as well as Leaf nodes which are Files. Note that a folder object usually contains one or more files or folder objects and thus is a complex object whereas a file is a simple object. Note also that since files and folders have many operations and attributes in common, such as moving and copying a file or a folder, and listing file or folder attributes such as file name and size, it would be easier and more convenient to treat both file and folder objects uniformly by defining a File System Resource Interface.
 
-###### Indent
+**Intent**
 
   * The intent of this pattern is to compose objects into tree structures to represent part-whole hierarchies.  
     Composite lets clients treat individual objects and compositions of objects uniformly.
 
-###### Implementation
+**Implementation**
 
 ![Composite-Pattern][15] 
 
-###### Example
+**Example**
 
 Example - Graphics Drawing Editor.
 
@@ -661,47 +660,47 @@ In the example we can see the following actors:
 
 ##### Flyweight Pattern
 
-###### Motivation
+**Motivation**
 
 Some programs require a large number of objects that have some shared state among them. Consider for example a game of war, where there is a large number of soldier objects; a soldier object maintains the graphical representation of a soldier, soldier behavior such as motion, and firing weapons, in addition, the soldier's health and location in the war terrain. Creating a large number of soldier objects is a necessity however it would incur a huge memory cost. Note that although the representation and behavior of a soldier are the same their health and location can vary greatly.
 
-###### Indent
+**Intent**
 
   * The intent of this pattern is to use sharing to support a large number of objects that have part of their internal state in common whereas the other part of the state can vary.
 
-###### Implementation
+**Implementation**
 
 ![Flyweight-Pattern][17] 
 
-###### Example
+**Example**
 
 One of the typical uses of Flyweight Pattern is Constant Pool in Java, such as String Pool.
 
 ```java
-String s1 = “Hello, world!”;
-String s2 = “Hello, world!”;
+String s1 = "Hello, world!";
+String s2 = "Hello, world!";
 System.out.println(s1==s2); // true.
 ```
 
 If you want to get more information about String Pool in Java, you can see this [post](http://www.infinitescript.com/2014/10/the-string-constant-pool/).
 
-#### Structural Patterns
+#### Behavioral Patterns
 
 ##### Strategy Pattern
 
-###### Motivation
+**Motivation**
 
 There are common situations when classes differ only in their behavior. For these cases is a good idea to isolate the algorithms in separate classes in order to have the ability to select different algorithms at runtime.
 
-###### Indent
+**Intent**
 
   * Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the algorithm vary independently from clients that use it.
 
-###### Implementation
+**Implementation**
 
 ![Strategy-Pattern][18] 
 
-###### Example
+**Example**
 
 ![Strategy-Pattern-Example][19] 
 
@@ -725,21 +724,21 @@ public class RobotTest {
 
 ##### Template Method Pattern
 
-###### Motivation
+**Motivation**
 
 If we take a look at the dictionary definition of a template we can see that a template is a preset format, used as a starting point for a particular application so that the format does not have to be recreated each time it is used.  
 On the same idea is the template method is based. A template method defines an algorithm in a base class using abstract operations that subclasses override to provide concrete behavior.
 
-###### Indent
+**Intent**
 
   * Define the skeleton of an algorithm in an operation, deferring some steps to subclasses.
   * Template Method lets subclasses redefine certain steps of an algorithm without letting them to change the algorithm's structure.
 
-###### Implementation
+**Implementation**
 
 ![Template-Pattern][20] 
 
-###### Example
+**Example**
 
 ![Template-Pattern-Example][21] 
 
@@ -750,7 +749,7 @@ public abstract class Trip {
          doDayA();
          doDayB();
          doDayC();
-         doReturningTransport
+         doReturningTransport();
     }
     public abstract void doComingTransport();
     public abstract void doDayA();
@@ -761,57 +760,57 @@ public abstract class Trip {
 
 public class PackageA extends Trip {
     public void doComingTransport() {
-         System.out.println("The turists are comming by air ...");
+         System.out.println("The tourists are coming by air ...");
     }
     public void doDayA() {
-         System.out.println("The turists are visiting the aquarium ...");
+         System.out.println("The tourists are visiting the aquarium ...");
     }
     public void doDayB() {
-         System.out.println("The turists are going to the beach ...");
+         System.out.println("The tourists are going to the beach ...");
     }
     public void doDayC() {
-         System.out.println("The turists are going to mountains ...");
+         System.out.println("The tourists are going to mountains ...");
     }
     public void doReturningTransport() {
-         System.out.println("The turists are going home by air ...");
+         System.out.println("The tourists are going home by air ...");
     }
 }
 public class PackageB extends Trip {
     public void doComingTransport() {
-         System.out.println("The turists are comming by train ...");
+         System.out.println("The tourists are coming by train ...");
     }
     public void doDayA() {
-         System.out.println("The turists are visiting the mountain ...");
+         System.out.println("The tourists are visiting the mountain ...");
     }
     public void doDayB() {
-         System.out.println("The turists are going to the beach ...");
+         System.out.println("The tourists are going to the beach ...");
     }
     public void doDayC() {
-         System.out.println("The turists are going to zoo ...");
+         System.out.println("The tourists are going to zoo ...");
     }
     public void doReturningTransport() {
-         System.out.println("The turists are going home by train ...");
+         System.out.println("The tourists are going home by train ...");
     }
 }
 ```
 
 ##### Observer Pattern
 
-###### Motivation
+**Motivation**
 
 The cases when certain objects need to be informed about the changes that occurred in other objects are frequent. To have a good design means to decouple as much as possible and reduce the dependencies. The Observer Design Pattern can be used whenever a subject has to be observed by one or more observers.
 
 Let's assume we have a stock system that provides data for several types of clients. We want to have a client implemented as a web-based application but in near future, we need to add clients for mobile devices, Palm or Pocket PC, or to have a system to notify the users with SMS alerts. Now it's simple to see what we need from the observer pattern: we need to separate the subject(stocks server) from its observers(client applications) in such a way that adding a new observer will be transparent for the server.
 
-###### Indent
+**Intent**
 
   * Defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
 
-###### Implementation
+**Implementation**
 
 ![Observer-Pattern][22] 
 
-###### Example
+**Example**
 
 ```java
 public abstract class Observable {
@@ -824,13 +823,12 @@ public abstract class Observable {
     }
 
     public void notify() {
-        Enumeration&amp;amp;lt;Observer&amp;amp;gt; enumo = vector.elements();
-        while( enumo.hasMoreElements() ){
-            enumo.nextElement().update();
+        for (Observer observer : observers) {
+            observer.update();
         }
     }
 
-    private List&amp;amp;lt;Observer&amp;amp;gt; observers = new Vector&amp;amp;lt;Observer&amp;amp;gt;();
+    private List<Observer> observers = new Vector<Observer>();
 }
 
 public class ConcreteObservable extends Observable {
@@ -866,7 +864,7 @@ public class ConcreteObserverB implements Observer {
 
 ##### Iterator Pattern
 
-###### Motivation
+**Motivation**
 
 One of the most common data structures in software development is what is generic called a collection. A collection is just a grouping of some objects. They can have the same type or they can be all cast to a base type-like object. A collection can be a list, an array, or a tree, and the examples can continue.
 
@@ -874,16 +872,16 @@ But what is more important is that a collection should provide a way to access i
 
 The idea of the iterator pattern is to take the responsibility of accessing and passing through the objects of the collection and put it in the iterator object. The iterator object will maintain the state of the iteration, keeping track of the current item and having a way of identifying what elements are next to be iterated.
 
-###### Indent
+**Intent**
 
   * Provide a way to access the elements of an aggregate object sequentially without exposing its underlying representation.
   * The abstraction provided by the iterator pattern allows you to modify the collection implementation without making any changes outside of the collection. It enables you to create a general-purpose GUI component that will be able to iterate through any collection of the application.
 
-###### Implementation
+**Implementation**
 
 ![Iterator-Pattern][23] 
 
-###### Example
+**Example**
 
 ```java
 public interface Iterator {
@@ -961,22 +959,22 @@ public class ConcreteCollection implements Collection {
 
 ##### Chain of Responsibility Pattern
 
-###### Motivation
+**Motivation**
 
 In writing an application of any kind, it often happens that the event generated by one object needs to be handled by another one. And, to make our work even harder, we also happen to be denied access to the object which needs to handle the event. In this case, there are two possibilities: there is the beginner/lazy approach of making everything public, creating references to every object, and continuing from there and then there is the expert approach of using the Chain of Responsibility.
 
 The Chain of Responsibility design pattern allows an object to send a command without knowing what object will receive and handle it. The request is sent from one object to another making them parts of a chain and each object in this chain can handle the command, pass it on or do both. The most usual example of a machine using the Chain of Responsibility is the vending machine coin slot: rather than having a slot for each type of coin, the machine has only one slot for all of them. The dropped coin is routed to the appropriate storage place that is determined by the receiver of the command.
 
-###### Indent
+**Intent**
 
   * It avoids attaching the sender of a request to its receiver, giving this way other objects the possibility of handling the request too.
   * The objects become parts of a chain and the request is sent from one object to another across the chain until one of the objects will handle it.
 
-###### Implementation
+**Implementation**
 
 ![Chain-of-Reponsibility-Pattern][24] 
 
-###### Example
+**Example**
 
 ```java
 public abstract class Handler {
@@ -992,21 +990,30 @@ public abstract class Handler {
 public class ConcreteHandlerA extends Handler {
     @Override
     public void handleRequest(Request request) {
-        System.out.println("ConcreteHandlerA handled the request.")
+        System.out.println("ConcreteHandlerA handled the request.");
+        if (successor != null) {
+            successor.handleRequest(request);
+        }
     }
 }
 
 public class ConcreteHandlerB extends Handler {
     @Override
     public void handleRequest(Request request) {
-        System.out.println("ConcreteHandlerB handled the request.")
+        System.out.println("ConcreteHandlerB handled the request.");
+        if (successor != null) {
+            successor.handleRequest(request);
+        }
     }
 }
 
 public class ConcreteHandlerC extends Handler {
     @Override
     public void handleRequest(Request request) {
-        System.out.println("ConcreteHandlerC handled the request.")
+        System.out.println("ConcreteHandlerC handled the request.");
+        if (successor != null) {
+            successor.handleRequest(request);
+        }
     }
 }
 
@@ -1033,40 +1040,40 @@ ConcreteHandlerC handled the request.
 
 ##### Command Pattern
 
-###### Motivation
+**Motivation**
 
 “An object that contains a symbol, name or key that represents a list of commands, actions or keystrokes”. This is the definition of a macro, one that should be familiar to any computer user. From this idea the Command design pattern was given birth.  
 The Macro represents, to some extent, a command that is built from the reunion of a set of other commands, in a given order. Just as a macro, the Command design pattern encapsulates commands (method calls) in objects allowing us to issue requests without knowing the requested operation or the requesting object. The command design pattern provides the options to queue commands, undo/redo actions, and other manipulations.
 
-###### Indent
+**Intent**
 
   * encapsulate a request in an object
   * allows the parameterization of clients with different requests
   * allows saving the requests in a queue
 
-###### Implementation
+**Implementation**
 
 ![Command-Pattern][25] 
 
-###### Example
+**Example**
 
 ![Command-Pattern-Example][26] 
 
 ##### Memento Pattern
 
-###### Motivation
+**Motivation**
 
 It is sometimes necessary to capture the internal state of an object at some point and have the ability to restore the object to that state later in time. Such a case is useful in case of error or failure. Consider the case of a calculator object with an undo operation such a calculator could simply maintain a list of all previous operations that it has performed and thus would be able to restore a previous calculation it has performed. This would cause the calculator object to become larger, more complex, and heavyweight, as the calculator object would have to provide additional undo functionality and should maintain a list of all previous operations. This functionality can be moved out of the calculator class so that an external (let's call it to undo manager class) can collect the internal state of the calculator and save it. However, providing explicit access to every state variable of the calculator to the restore manager would be impractical and would violate the encapsulation principle.
 
-###### Indent
+**Intent**
 
   * The intent of this pattern is to capture the internal state of an object without violating encapsulation and thus provide a mean for restoring the object to its initial state when needed.
 
-###### Implementation
+**Implementation**
 
 ![Memento-Pattern][27] 
 
-###### Example
+**Example**
 
 ```java
 public class Originator {
@@ -1127,7 +1134,7 @@ public class CareTaker {
 
 public class MementoTest {
     public static void main(String[] args) {
-        Originator originator = new Original(new State("State A"));
+        Originator originator = new Originator(new State("State A"));
         CareTaker careTaker = new CareTaker(originator.createMemento());
 
         originator.setState("State B");
@@ -1136,24 +1143,84 @@ public class MementoTest {
 }
 ```
 
-##### Null Object Pattern(State Pattern)
+##### State Pattern
 
-###### Motivation
+**Motivation**
+
+An object's behavior often depends on its internal state, and it has to change that behavior at runtime as the state changes. Implementing this with large conditional statements in every method scatters the state logic across the class and makes adding a new state error-prone. The State pattern moves the behavior for each state into its own class, so the object simply delegates to the current state object.
+
+**Intent**
+
+  * Allow an object to alter its behavior when its internal state changes. The object will appear to change its class.
+
+**Example**
+
+```java
+public interface State {
+    void handle(Context context);
+}
+
+public class ConcreteStateA implements State {
+    @Override
+    public void handle(Context context) {
+        System.out.println("In State A, switching to State B.");
+        context.setState(new ConcreteStateB());
+    }
+}
+
+public class ConcreteStateB implements State {
+    @Override
+    public void handle(Context context) {
+        System.out.println("In State B, switching to State A.");
+        context.setState(new ConcreteStateA());
+    }
+}
+
+public class Context {
+    private State state;
+
+    public Context(State state) {
+        this.state = state;
+    }
+
+    public void setState(State state) {
+        this.state = state;
+    }
+
+    public void request() {
+        state.handle(this);
+    }
+}
+
+public class StateTest {
+    public static void main(String[] args) {
+        Context context = new Context(new ConcreteStateA());
+        context.request(); // In State A, switching to State B.
+        context.request(); // In State B, switching to State A.
+    }
+}
+```
+
+##### Null Object Pattern
+
+> Note: The Null Object pattern is not one of the original 23 Gang of Four patterns. It is a commonly used companion that replaces repeated null checks with a do-nothing object.
+
+**Motivation**
 
 There are some cases when a system has to use some functionality and some cases when it doesn't. Let's say we have to implement a class that should send the results to a log file or to the console. But this is just an additional option and the data is logged depending on the configuration values.
 
 If there are cases when the client module does not have to log any data then it has to check the configuration parameter in and if block and then call or not the Logger class. But as we know the 'if' block is not an elegant solution.
 
-###### Indent
+**Intent**
 
   * Provide an object as a surrogate for the lack of an object of a given type.
   * The Null Object Pattern provides intelligent do nothing behavior, hiding the details from its collaborators.
 
-###### Implementation
+**Implementation**
 
 ![Null-Object-Pattern][28] 
 
-###### Example
+**Example**
 
 **Log System**
 
@@ -1164,22 +1231,22 @@ Let's say we need a logging framework in order to support the logging of an appl
 
 ##### Visitor Pattern
 
-###### Motivation
+**Motivation**
 
 Collections are data types widely used in object-oriented programming. Often collections contain objects of different types and in those cases, some operations have to be performed on all the collection elements without knowing the type.
 
 A possible approach to applying a specific operation on objects of different types in a collection would be the use of blocks in conjunction with 'instanceof' for each element. This approach is not a nice one, not flexible, and not object-oriented at all. At this point, we should think about the Open Close Principle and we should remember from there that we can replace blocks with an abstract class, and each concrete class will implement its own operation.
 
-###### Indent
+**Intent**
 
   * Represents an operation to be performed on the elements of an object structure.
   * Visitor lets you define a new operation without changing the classes of the elements on which it operates.
 
-###### Implementation
+**Implementation**
 
 ![Visitor-Pattern][29] 
 
-###### Example
+**Example**
 
 ```java
 public interface Visitor {
@@ -1213,21 +1280,21 @@ public class ConcreteElement implements Element {
 
 ##### Mediator Pattern
 
-###### Motivation
+**Motivation**
 
 In order to have a good object-oriented design, we have to create lots of classes interacting with each other. If certain principles are not applied the final framework will end in a total mess where each object relies on many other objects in order to run. In order to avoid tightly coupled frameworks, we need a mechanism to facilitate the interaction between objects in a manner in which objects are not aware of the existence of other objects.
 
 Let's take the example of a screen. When we create it we add all sorts of controls to the screen. This control needs to interact with all the other control. For example, when a button is pressed it must know if the data is valid in other controls. As you have seen if you created different applications using forms you don't have to modify each control class each time you add a new control to the form. All the operations between controls are managed by the form class itself. This class is called a mediator.
 
-###### Indent
+**Intent**
 
   * Define an object that encapsulates how a set of objects interact. Mediator promotes loose coupling by keeping objects from referring to each other explicitly, and it lets you vary their interaction independently.
 
-###### Implementation
+**Implementation**
 
 ![Mediator-Pattern][30] 
 
-###### Example
+**Example**
 
 ```java
 public interface Mediator {
@@ -1307,20 +1374,20 @@ public class MediatorTest {
 
 ##### Interpreter Pattern
 
-###### Motivation
+**Motivation**
 
 The Interpreter is one of the Design Patterns published in the GoF which is not really used. Usually, the Interpreter Pattern is described in terms of formal grammar like it was described in the original form in the GoF but the area where this design pattern can be applied can be extended.
 
-###### Indent
+**Intent**
 
   * Given a language, define a representation for its grammar along with an interpreter that uses the representation to interpret sentences in the language.
   * Map a domain to a language, the language to a grammar, and the grammar to a hierarchical object-oriented design
 
-###### Implementation
+**Implementation**
 
 ![Interpreter-Pattern][31] 
 
-###### Example
+**Example**
 
 ```java
 public interface Expression {
@@ -1378,9 +1445,9 @@ public class InterpreterTest {
 
 ### References
 
-  * http://blog.csdn.net/longyulu/article/details/9159589
-  * http://geekswithblogs.net/subodhnpushpak/archive/2009/09/18/the-23-gang-of-four-design-patterns-.-revisited.aspx
-  * http://www.oodesign.com/design-principles.html
+  * [The 23 Gang of Four Design Patterns, Revisited](http://geekswithblogs.net/subodhnpushpak/archive/2009/09/18/the-23-gang-of-four-design-patterns-.-revisited.aspx)
+  * [OODesign: Design Principles](http://www.oodesign.com/design-principles.html)
+  * [设计模式（GoF）总结 (CSDN)](http://blog.csdn.net/longyulu/article/details/9159589)
 
  [1]: /2014/10/Design-Pattern-Relationships.webp
  [2]: /2014/10/Factory-Pattern.webp

@@ -4,20 +4,19 @@ slug: setup-8021x-auth-on-arch-linux
 author: Haozhe Xie
 type: post
 date: 2024-11-16T06:28:32+08:00
-readingTime: 11
+readingTime: 10
 featureImg: /2024/11/8021x-on-arch-linux-thumbnail.webp
 categories:
   - Network
 tags:
   - Linux
-  - 802.1X
 ---
 
-Over the past few days, I attempted to set up 802.1X authentication on Arch Linux, a wired identity authentication protocol widely used in enterprise environments and well-supported on Windows and Ubuntu. However, when it came to Arch Linux, a series of strange issues emerged. This post will detail the problems I encountered and the debugging process.
+Over the past few days, I attempted to set up 802.1X authentication on Arch Linux, a wired identity authentication protocol widely used in enterprise environments and well-supported on Windows and Ubuntu. However, when it came to Arch Linux, a series of strange issues emerged. To make matters more interesting, the machine in question has two onboard NICs, a Realtek `r8169` and an Intel `e1000e`, and each ended up causing a different kind of trouble: the former during authentication, the latter during DHCP. This post will detail the problems I encountered and the debugging process.
 
 ### WPA-Supplicant for 802.1X Authentication
 
-On Arch Linux, 802.1X authentication is handled by `wpa_supplicant`. To begin, you need to test our protocol configuration and user credentials by manually running `wpa_supplicant`. If you haven’t installed it yet, use the following command:  
+On Arch Linux, 802.1X authentication is handled by `wpa_supplicant`. To begin, you need to test your protocol configuration and user credentials by manually running `wpa_supplicant`. If you haven’t installed it yet, use the following command:  
 
 ```bash
 pacman -S wpa_supplicant
@@ -36,7 +35,7 @@ network={
 }
 ```
 
-For more options, please refer to [1] and [2] in the references. Next, test the configuration using the following command:  
+For more options, please refer to [^1] and [^2]. Next, test the configuration using the following command:  
 
 ```bash
 wpa_supplicant -ddd -i eno1 -D wired -c /etc/wpa_supplicant.conf
@@ -47,44 +46,13 @@ If you're extremely lucky, you’ll see output like this:
 ```plain
 wpa_supplicant v2.11-hostap_2_11+
 Successfully initialized wpa_supplicant
-Initializing interface 'eno1' conf '/etc/wpa_supplicant.conf' driver 'wired' ctrl_interface 'N/A' bridge 'N/A'
-Configuration file '/etc/wpa_supplicant.conf' -> '/etc/wpa_supplicant.conf'
+Initializing interface 'eno1' conf '/etc/wpa_supplicant.conf' driver 'wired' ...
 ...
-eno1: Cancelling scan request
-eno1: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
-EAPOL: startWhen --> 0
-EAPOL: SUPP_PAE entering state CONNECTING
-EAPOL: txStart
-TX EAPOL: dst=01:80:c2:00:00:03
-EAPOL: startWhen --> 0
-l2_packet_receive: src=00:78:88:8e:1f:08 len=46
-eno1: RX EAPOL from 00:78:88:8e:1f:08
-EAPOL: Received EAP-Packet frame
-EAPOL: SUPP_PAE entering state RESTART
-EAP: EAP entering state INITIALIZE
-EAP: EAP entering state IDLE
-EAPOL: SUPP_PAE entering state AUTHENTICATING
-EAPOL: SUPP_BE entering state REQUEST
-EAPOL: getSuppRsp
-EAP: EAP entering state RECEIVED
-EAP: Received EAP-Request id=1 method=1 vendor=0 vendorMethod=0
-EAP: EAP entering state IDENTITY
 eno1: CTRL-EVENT-EAP-STARTED EAP authentication started
-EAP: Status notification: started (param=)
-EAP: EAP-Request Identity data - hexdump_ascii(len=0):
-EAP: using real identity - hexdump_ascii(len=20):
 ...
 eno1: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
-EAPOL: IEEE 802.1X for plaintext connection; no EAPOL-Key frames required
-eno1: WPA: EAPOL processing complete
-eno1: Cancelling authentication timeout
-eno1: State: ASSOCIATED -> COMPLETED
 eno1: CTRL-EVENT-CONNECTED - Connection to 01:80:c2:00:00:03 completed [id=0 id_str=]
-EAPOL: SUPP_PAE entering state AUTHENTICATED
 EAPOL: Supplicant port status: Authorized
-EAPOL: SUPP_BE entering state RECEIVE
-EAPOL: SUPP_BE entering state SUCCESS
-EAPOL: SUPP_BE entering state IDLE
 EAPOL authentication completed - result=SUCCESS
 ```
 
@@ -107,7 +75,7 @@ EAP: EAP entering state FAILURE
 eno1: CTRL-EVENT-EAP-FAILURE EAP authentication failed
 ```
 
-At first, I suspected there was an issue with the `wpa_supplicant` configuration. However, I discovered that the same configuration file worked perfectly on Ubuntu. So, I began debugging (a.k.a. consulting ChatGPT) and, with the help of [3], identified a compatibility issue between the Realtek EIC (Ethernet Interface Controller) R8169 and the latest Linux kernel.
+At first, I suspected there was an issue with the `wpa_supplicant` configuration. However, I discovered that the same configuration file worked perfectly on Ubuntu. So, I began debugging (a.k.a. consulting ChatGPT) and, with the help of [^3], identified a compatibility issue between the Realtek EIC (Ethernet Interface Controller) R8169 and the latest Linux kernel.
 
 You can use `ethtool -i eno1` to check your NIC model. The output is shown below. If the driver is identified as `r8169`, you might encounter the same issue I did.
 
@@ -193,6 +161,8 @@ supports-register-dump: yes
 supports-priv-flags: yes
 ```
 
+No matter what I tried, the `e1000e` would not obtain a lease from the NTU DHCP server, even though it worked fine behind a TP-Link router, so the NIC itself was healthy. After exhausting my patience, I gave up debugging it and simply swapped in a different NIC, which picked up an IP address from the NTU DHCP server right away.
+
 ### Automatic Authentication
 
 The procedure above can be automated with the following bash script, which handles authentication and IP address request automatically.
@@ -212,7 +182,7 @@ if [[ $IP_ADDR =~ ^10\.100\.[0-9]+\.[0-9]+$ ]]; then
 fi
 ```
 
-Alternatively, the above process can be handled by netplan using the following configuration located at `/etc/netplan/config.yaml`.
+Alternatively, the above process can be handled by netplan using the following configuration located at `/etc/netplan/config.yaml`. Note that netplan ships with Ubuntu but isn't part of a default Arch install, so you'll need to install it (e.g. from the AUR) first.
 
 ```yaml
 network:
@@ -238,11 +208,11 @@ Run `netplan apply` to apply this configuration.
 - If authentication or DHCP fails, check the compatibility of your NIC with the Linux kernel.
 - Use netplan to automate 802.1X authentication.
 
-On a side note, I noticed that traffic on StackOverflow has significantly dropped since the launch of ChatGPT [4]. It seems that defeating StackOverflow doesn’t mean creating the next StackOverflow. ChatGPT has certainly improved the speed of information retrieval. I was stuck for a long time with `wpa_supplicant`, but ChatGPT suggested that the issue might be with the NIC driver, which ultimately helped me resolve the problem.
+### Afterthoughts
 
-### References
+I noticed that traffic on StackOverflow has significantly dropped since the launch of ChatGPT [^4]. It seems that defeating StackOverflow doesn’t mean creating the next StackOverflow. ChatGPT has certainly improved the speed of information retrieval. I was stuck for a long time with `wpa_supplicant`, but ChatGPT suggested that the issue might be with the NIC driver, which ultimately helped me resolve the problem.
 
-- [1] https://wiki.archlinux.org/title/Wpa_supplicant
-- [2] https://linux.die.net/man/5/wpa_supplicant.conf
-- [3] https://bbs.archlinux.org/viewtopic.php?id=262604
-- [4] https://daily.dev/blog/did-stack-overflow-just-admit-defeat-to-ai
+[^1]: https://wiki.archlinux.org/title/Wpa_supplicant
+[^2]: https://linux.die.net/man/5/wpa_supplicant.conf
+[^3]: https://bbs.archlinux.org/viewtopic.php?id=262604
+[^4]: https://daily.dev/blog/did-stack-overflow-just-admit-defeat-to-ai

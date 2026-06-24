@@ -10,7 +10,7 @@ categories:
   - Operating System
 tags:
   - Linux
-  - Linux
+  - RDP
 ---
 
 Gnome 42 has a fantastic new feature that allows Linux users to share their desktops with Microsoft’s Remote Desktop Protocol remotely, namely GNOME remote desktop. In this tutorial, we’ll show you how you can use this great new feature. 
@@ -43,7 +43,7 @@ usermod -a -G pipewire archuser
 mv /etc/pipewire /tmp/pipewire
 pacman -S pipewire pipewire-media-session gst-plugin-pipewire
 reboot
-``````
+```
 
 The image below shows the Arch Linux desktop connected from Microsoft Remote Desktop (for macOS).
 
