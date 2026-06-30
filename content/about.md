@@ -8,8 +8,7 @@ head: false
 sidebar: true
 comments: false
 hero:
-  # kicker: "Head of Singapore Office · Dexmate"
-  kicker: "Research Fellow · MMLab@NTU"
+  kicker: "Head of Singapore Office · Dexmate"
   name: "Haozhe Xie"
   nameNative: "谢浩哲"
   portrait:
@@ -44,16 +43,15 @@ hero:
 
 ##### Biography
 
-<!-- I am currently the Head of Singapore Office at [Dexmate](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023). -->
-I am currently working as a research fellow at [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University, working with [Prof. Ziwei Liu](https://liuziwei7.github.io/). Previously, I was a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) from 2021 to 2023.
+I am currently the Head of Singapore Office at [Dexmate](https://www.dexmate.ai/), following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
 
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
 During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 
-<!-- <div class="about-opportunity">
+<div class="about-opportunity">
   <i class="fas fa-users"></i>
   <span><strong>We are actively building our Singapore team</strong> and are looking for researchers and engineers with strong backgrounds in robotics and 3D vision. Please feel free to reach out if you are interested.</span>
-</div> -->
+</div>
 
 ##### Featured Publications
 
@@ -117,21 +115,21 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 ##### Research Experience
 
-<!-- {{% row class="about-experience" %}}
+{{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Head of Singapore Office**<br>
-July 2026 - Present | [Dexmate](https://dexmate.ai) <br>
-Leading Singapore R&D to develop general-purpose robotics models
+Jul 2026 - Present | [Dexmate](https://dexmate.ai) <br>
+Leading the company's Singapore office with responsibilities spanning R&D, team building, and strategic initiatives.
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}
-{{% /row %}} -->
+{{% /row %}}
 
 {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **Research Fellow**<br>
-Mar 2023 - Present | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
+Mar 2023 - Jun 2026 | [MMLab@NTU](https://mmlab-ntu.com), Nanyang Technological University<br>
 Supervised by [Prof. Ziwei Liu](https://liuziwei7.github.io/).
-Research on 3D generation and VLA models, represented by [CityDreamer](/project/city-dreamer) and [DynamicVLA](/project/dynamic-vla).
+Research on 3D generation and VLA models, represented by [CityDreamer](/projects/city-dreamer.md) and [DynamicVLA](/projects/dynamic-vla.md)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![NTU nofancybox](/logos/ntu.webp){{% /column %}}
 {{% /row %}}
@@ -182,8 +180,8 @@ Outstanding Intern (2019H2)
 ##### Teaching
 
 {{< entries >}}
-{{< entry label="Spring 2025" >}}**NTU AI6126**: Advanced Computer Vision — Teaching Assistant{{< /entry >}}
-{{< entry label="Fall 2018" >}}**HIT CS32261**: Audio-Visual Signal Processing — Teaching Assistant{{< /entry >}}
+{{< entry label="Spring 2025" >}}**NTU AI6126**: Advanced Computer Vision (Teaching Assistant){{< /entry >}}
+{{< entry label="Fall 2018" >}}**HIT CS32261**: Audio-Visual Signal Processing (Teaching Assistant){{< /entry >}}
 {{< /entries >}}
 
 {{< clustrmaps hide="true" >}}

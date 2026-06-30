@@ -91,10 +91,10 @@ footer:
       suffix: '. All rights reserved.'
     links:
       - name: '浙ICP备19021441号'
-        href: 'https://beian.miit.gov.cn'
+        href: 'https://beian.miit.gov.cn/#/Integrated/recordQuery'
         external: true
       - name: '浙公网安备 33010202001499号'
-        href: 'https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010202001499'
+        href: 'https://beian.mps.gov.cn/#/query/webSearch'
         external: true
       - href: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
         img: '/logos/upyun.svg'
