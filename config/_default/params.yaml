@@ -111,6 +111,7 @@ disqus:
 googleAnalytics:
   id: 'G-RYVRLGT0RF'
   proxy: 'https://analytics.infinitescript.com/count.js'
+  transport_url: 'https://analytics.infinitescript.com'
 
 clustrMaps:
   key: 'KImGDdQQyJB8Psq48Jgl67sA3eaVpjIX_zrXSPJPRuY'
