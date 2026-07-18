@@ -114,6 +114,8 @@ googleAnalytics:
   transport_url: 'https://analytics.infinitescript.com'
 
 clustrMaps:
+  provider: 'visitors'
+  api: 'https://api.infinitescript.com/visitors'
   key: 'KImGDdQQyJB8Psq48Jgl67sA3eaVpjIX_zrXSPJPRuY'
 
 research:
