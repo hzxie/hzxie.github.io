@@ -34,7 +34,7 @@ Recently, several Space-Time Memory based networks have shown that the object cu
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2103.12934.pdf)
-- [Poster](//cdn.infinitescript.com/haozhexie/RMNet-Poster.pdf)
+- [Poster](//gateway.infinitescript.com?f=RMNet-Poster.pdf)
 - [Source Code](https://github.com/hzxie/RMNet)
 
 **Citation**

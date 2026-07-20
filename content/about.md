@@ -99,7 +99,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="Long-Range Feature Propagating for Natural Image Matting" authors="Qinglin Liu, Haozhe Xie, Shengping Zhang, Bineng Zhong, Rongrong Ji" pdf="https://arxiv.org/pdf/2109.12252.pdf" code="https://github.com/QLYoo/LFPNet" conf="ACM Multimedia 2021" img="/highlights/research-lfpnet.webp" oimg="/highlights/research-lfpnet-ol.webp" tags="Understanding" >}}
 
-{{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="//cdn.infinitescript.com/haozhexie/PhD-Thesis.pdf" journal="PhD Thesis" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
+{{< research-card title="3D Scene and Object Reconstruction from Multiple Sources and Viewpoints" authors="Haozhe Xie" pdf="//gateway.infinitescript.com?f=PhD-Thesis.pdf" journal="PhD Thesis" img="/highlights/research-mvs-3dr.webp" oimg="/highlights/research-mvs-3dr-ani.webp" tags="3D Scene, 3D Object" >}}
 
 {{< research-card title="Efficient Regional Memory Network for Video Object Segmentation" authors="Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Wenxiu Sun" pdf="https://arxiv.org/pdf/2103.12934.pdf" project="rmnet.md" code="https://github.com/hzxie/RMNet" gh-repo="hzxie/RMNet" conf="CVPR 2021" img="/highlights/research-rmnet.webp" oimg="/highlights/research-rmnet-ani.webp" tags="Understanding" >}}
 
@@ -158,12 +158,12 @@ Outstanding Intern (2019H2)
 ##### Invited Talks
 
 {{< entries >}}
-{{< entry label="Mar 2026" >}}**[MMLab@NTU Special Session on Embodied Intelligence](//cdn.infinitescript.com/haozhexie/talks/DynamicVLA.pdf)**. WiseModel, Online. [[News]](https://news.qq.com/rain/a/20260315A0661N00){{< /entry >}}
-{{< entry label="Mar 2025" >}}**[Toward World Models: From 3D to 4D City Generation](//cdn.infinitescript.com/haozhexie/talks/Toward-World-Models.pdf)**. 3D Computer Vision (3D 视觉工坊), Online. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7){{< /entry >}}
-{{< entry label="May 2022" >}}**[3D Object and Scene Reconstruction Meets Neural Networks](//cdn.infinitescript.com/haozhexie/talks/3D-Object-and-Scene-Reconstruction.pdf)**. Faculty of Computing, Harbin Institute of Technology, Harbin, China. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983){{< /entry >}}
-{{< entry label="Jul 2019" >}}**[Deep Learning Fundamentals](//cdn.infinitescript.com/haozhexie/talks/Deep-Learning-Fundamentals.pdf)**. Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. [[News]](http://www.ziri.hku.hk/news/details/37.html){{< /entry >}}
-{{< entry label="Aug 2014" >}}**[Computer Fundamentals](//cdn.infinitescript.com/haozhexie/talks/Computer-Fundamentals.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
-{{< entry label="Aug 2012" >}}**[Data Structure](//cdn.infinitescript.com/haozhexie/talks/Data-Structure.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
+{{< entry label="Mar 2026" >}}**[MMLab@NTU Special Session on Embodied Intelligence](//gateway.infinitescript.com?f=DynamicVLA.pdf)**. WiseModel, Online. [[News]](https://news.qq.com/rain/a/20260315A0661N00){{< /entry >}}
+{{< entry label="Mar 2025" >}}**[Toward World Models: From 3D to 4D City Generation](//gateway.infinitescript.com?f=Toward-World-Models.pdf)**. 3D Computer Vision (3D 视觉工坊), Online. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7){{< /entry >}}
+{{< entry label="May 2022" >}}**[3D Object and Scene Reconstruction Meets Neural Networks](//gateway.infinitescript.com?f=3D-Object-and-Scene-Reconstruction.pdf)**. Faculty of Computing, Harbin Institute of Technology, Harbin, China. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983){{< /entry >}}
+{{< entry label="Jul 2019" >}}**[Deep Learning Fundamentals](//gateway.infinitescript.com?f=Deep-Learning-Fundamentals.pdf)**. Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. [[News]](http://www.ziri.hku.hk/news/details/37.html){{< /entry >}}
+{{< entry label="Aug 2014" >}}**[Computer Fundamentals](//gateway.infinitescript.com?f=Computer-Fundamentals.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
+{{< entry label="Aug 2012" >}}**[Data Structure](//gateway.infinitescript.com?f=Data-Structure.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
 {{< /entries >}}
 
 ##### Academic Services
