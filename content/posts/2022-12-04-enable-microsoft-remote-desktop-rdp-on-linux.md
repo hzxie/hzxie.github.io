@@ -10,7 +10,7 @@ categories:
   - Operating System
 tags:
   - Linux
-  - RDP
+  - Remote Desktop
 ---
 
 Gnome 42 has a fantastic new feature that allows Linux users to share their desktops with Microsoft’s Remote Desktop Protocol remotely, namely GNOME remote desktop. In this tutorial, we’ll show you how you can use this great new feature. 

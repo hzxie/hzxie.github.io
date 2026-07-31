@@ -41,7 +41,7 @@ Then **log out and back in** (or reboot) so that the `GTK_IM_MODULE`, `QT_IM_MOD
 
 Open **Fcitx5 Configuration** (the `fcitx5-configtool` command, or search for it in the app launcher). On the *Input Method* tab, click the **+** button and add **Pinyin** to your list.
 
-To get the cloud candidates that made Google Pinyin feel so good (the equivalent of the old "Cloud" feature), switch to the *Addons* tab, enable **Cloud Pinyin**, and pick a provider. Now press **Ctrl + Space** to toggle the input method and start typing. The best candidates will be suggested from the cloud as you go.
+To get the cloud candidates that made Google Pinyin feel so good (the equivalent of the old "Cloud" feature), switch to the *Addons* tab, enable **Cloud Pinyin**, and pick a provider. Now press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to toggle the input method and start typing. The best candidates will be suggested from the cloud as you go.
 
 ### References
 

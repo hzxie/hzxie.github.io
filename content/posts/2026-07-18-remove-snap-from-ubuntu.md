@@ -1,5 +1,5 @@
 ---
-title: "How to Completely Remove Snap from Ubuntu"
+title: "Completely Remove Snap from Ubuntu"
 author: Haozhe Xie
 type: post
 date: 2026-07-18T18:15:25-07:00
@@ -10,7 +10,6 @@ categories:
   - Operating System
 tags:
   - Linux
-  - Ubuntu
 ---
 
 Snap ships enabled by default on recent Ubuntu releases. It offers a distribution-independent application format, automatic updates, dependency isolation, and optional sandboxing.

@@ -248,7 +248,7 @@ entity-header = Allow
 
 The browser cache helps pages load more quickly. The first time you load a web page, it is loaded straight from the web server; the browser then saves a copy of the page and all its images in a file on your machine. The next time you visit that page, your browser opens it from your hard drive rather than the server.
 
-Sometimes a stale cache shows an outdated page. When that happens, you can bypass the cache and force a fresh fetch by pressing Ctrl + F5, which adds two fields to the request headers: Pragma: no-cache and Cache-Control: no-cache. Which resources get cached, and for how long, is governed by a handful of headers.
+Sometimes a stale cache shows an outdated page. When that happens, you can bypass the cache and force a fresh fetch by pressing <kbd>Ctrl</kbd> + <kbd>F5</kbd>, which adds two fields to the request headers: `Pragma: no-cache` and `Cache-Control: no-cache`. Which resources get cached, and for how long, is governed by a handful of headers.
 
 #### Cache-Control/Pragma
 
@@ -283,6 +283,6 @@ ETag serves the same purpose with finer granularity: the server assigns each res
 
 Several tools let you inspect HTTP traffic directly:
 
-  * **Browser DevTools.** Every modern browser ships a Network panel (press F12 in Chrome, Firefox, or Edge) that shows each request and response with its headers, status code, timing, and payload. This replaced add-ons like Firebug, which was discontinued in 2017 and folded into Firefox's built-in tools.
+  * **Browser DevTools.** Every modern browser ships a Network panel (press <kbd>F12</kbd> in Chrome, Firefox, or Edge) that shows each request and response with its headers, status code, timing, and payload. This replaced add-ons like Firebug, which was discontinued in 2017 and folded into Firefox's built-in tools.
   * **`curl`.** Running `curl -v https://www.haozhexie.com` prints the full request and response headers from the command line, which is handy for scripting and debugging APIs.
   * **Proxy tools** such as Wireshark, mitmproxy, or Charles capture and inspect traffic across all applications, not just the browser.

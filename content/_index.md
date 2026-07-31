@@ -54,12 +54,12 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
+    {{< highlight-card href="2026-08-02-unattended-rustdesk-on-ubuntu-wayland.md" img="/2026/08/rustdesk-wayland-thumbnail.webp" name="Unattended RustDesk on Wayland" desc="Enabling unattended RustDesk access at the Ubuntu login screen with an X11-based LightDM greeter." date="Aug. 2, 2026" >}}
+  </div> <!-- .col-lg-4 -->
+  <div class="col-lg-4">
     {{< highlight-card href="2026-07-02-6d-poses-for-a-wearable-fisheye-rig.md" img="/2026/07/homie-pose-thumbnail.webp" name="6D Poses for a Wearable Fisheye Rig" desc="Recovering per-frame 6D camera poses for a head-worn four-fisheye rig by tracking it as an OptiTrack rigid body." date="Jul. 2, 2026" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="2026-06-10-the-missing-link-calibrating-a-sparse-rgb-rig-with-optitrack.md" img="/2026/06/camera-calib-thumbnail.webp" name="Calibrating a Sparse RGB Rig" desc="Calibrating a room-scale sparse RGB camera array against OptiTrack when cameras share no overlapping field of view." date="Jun. 10, 2026" >}}
-  </div> <!-- .col-lg-4 -->
-  <div class="col-lg-4">
-    {{< highlight-card href="2024-01-20-migrate-from-wordPress-to-hugo.md" img="/2024/01/migrate-from-wordpress-to-hugo-thumbnail.webp" name="Migrating to Hugo" desc="Why Infinite Script moved from WordPress to Hugo, and how the migration was completed." date="Jan. 20, 2024" >}}
   </div> <!-- .col-lg-4 -->
 </div> <!-- .row -->

@@ -350,7 +350,7 @@ The **start** command compiles your TypeScript code and launches an Electron ins
 
 ![Electron-Angular-2][3] 
 
-Also, note that the start command runs the TypeScript compiler in watch mode. Every time you change your code it should be enough just reloading Electron via "View ⟶ Reload" or with Cmd-R (Ctrl-R on Windows).
+Also, note that the start command runs the TypeScript compiler in watch mode. Every time you change your code it should be enough just reloading Electron via "View ⟶ Reload" or with <kbd>Cmd</kbd> + <kbd>R</kbd> (<kbd>Ctrl</kbd> + <kbd>R</kbd> on Windows).
 
 ### Talking to the OS from Angular
 
