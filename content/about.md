@@ -62,6 +62,8 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" journal="arXiv 2601.22153" gh-repo="hzxie/DynamicVLA" badge="🏆 CVPRW'26 Best Paper" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
 
+{{< research-card title="3D Scene Generation: A Survey" authors="Haozhe Xie*, Beichen Wen*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" gh-repo="hzxie/Awesome-3D-Scene-Generation" journal="IJCV 2026" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
+
 {{< research-card title="ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine" authors="Yukang Cao*, Haozhe Xie*, Beichen Wen*, Runmao Yao, Yinghao Liu, Yue Huang, Zhichao Liao, Yunxiang Wang, Haiheng Liu, Xingshun Tian, Dawei Su, Long Zhuo, Dacheng Tao, Xiaogang Wang, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2607.28625" project="https://ace-data-engine.github.io/ACE-Data-0/" journal="Technical Report" img="/highlights/research-ace-data0.webp" oimg="/highlights/research-ace-data0-ani.webp" tags="3D Human" >}}
 
 {{< research-card title="Bridging Semantic and Kinematic Conditions with Diffusion-based Discrete Motion Tokenizer" authors="Chenyang Gu*, Mingyuan Zhang*, Haozhe Xie*, Zhongang Cai, Lei Yang, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19227" project="https://rheallyc.github.io/projects/motok" code="https://github.com/rheallyc/MoTok" journal="arXiv 2603.19227" img="/highlights/research-motok.webp" oimg="/highlights/research-motok-ani.webp" tags="3D Human" >}}
@@ -77,8 +79,6 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{< research-card title="CrowdMoGen: Zero-Shot Text-Driven Collective Motion Generation" authors="Yukang Cao*, Xinying Guo*, Mingyuan Zhang, Haozhe Xie, Chenyang Gu, Ziwei Liu" pdf="https://arxiv.org/pdf/2407.06188" project="https://yukangcao.github.io/CrowdMoGen" code="http://github.com/yukangcao/CrowdMoGen" journal="IJCV 134(1): 29" img="/highlights/research-crowdmogen.webp" oimg="/highlights/research-crowdmogen-ani.webp" tags="3D Human" >}}
 
 {{< research-year "2025" >}}
-
-{{< research-card title="3D Scene Generation: A Survey" authors="Beichen Wen*, Haozhe Xie*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" gh-repo="hzxie/Awesome-3D-Scene-Generation" journal="arXiv 2505.05474" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
 
 {{< research-card title="Generative Gaussian Splatting for Unbounded 3D City Generation" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2406.06526" project="gaussian-city.md" code="https://github.com/hzxie/GaussianCity" gh-repo="hzxie/GaussianCity" demo="https://huggingface.co/spaces/hzxie/gaussian-city" conf="CVPR 2025" img="/highlights/research-gaussian-city.webp" oimg="/highlights/research-gaussian-city-ani.webp" tags="3D Scene" >}}
 
