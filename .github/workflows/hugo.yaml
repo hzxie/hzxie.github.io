@@ -65,16 +65,16 @@ jobs:
             --gc \
             --minify \
             --baseURL "https://www.infinitescript.com/"
-      - name: Deploy to UpYun
-        uses: her-cat/upyun-deployer@v1.0.3
+      - name: Deploy to Tencent COS
+        uses: TencentCloud/cos-action@v1
         with:
-          bucket: ${{ secrets.UPYUN_BUCKET }}
-          operator: ${{ secrets.UPYUN_OPERATOR_NAME }}
-          password: ${{ secrets.UPYUN_OPERATOR_PWD }}
-          dir: 'public'
-      - name: Remove Upyun Logo
-        run: |
-          find ./public -type f -name '*.html' -exec sed -i 's|<li[^>]*><a[^>]*><img src=[\/a-z]*upyun.*</li>||g' {} \;
+          secret_id: ${{ secrets.TENCENT_COS_SECRET_ID }}
+          secret_key: ${{ secrets.TENCENT_COS_SECRET_KEY }}
+          cos_bucket: ${{ secrets.TENCENT_COS_BUCKET }}
+          cos_region: ${{ secrets.TENCENT_COS_REGION }}
+          local_path: 'public'
+          remote_path: '/'
+          clean: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

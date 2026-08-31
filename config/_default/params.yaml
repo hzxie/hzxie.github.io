@@ -96,10 +96,6 @@ footer:
       - name: '浙公网安备 33010202001499号'
         href: 'https://beian.mps.gov.cn/#/query/webSearch'
         external: true
-      - href: 'https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral'
-        img: '/logos/upyun.svg'
-        alt: 'Upyun'
-        external: true
   backToTop:
     label: 'Back to top'
     icon: 'fa fa-chevron-up'
