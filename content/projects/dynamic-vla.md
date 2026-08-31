@@ -18,11 +18,11 @@ tags:
 
 #### DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation
 
-[Haozhe Xie*](https://infinitescript.com), Beichen Wen*, Jiarui Zheng, [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Haiwen Diao](https://paranioar.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
+[Haozhe Xie*](https://infinitescript.com), [Beichen Wen*](https://wenbc21.github.io/), Jiarui Zheng, [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Haiwen Diao](https://paranioar.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
 
 S-Lab, Nanyang Technological University
 
-<!-- {{< badge-link url="https://x.com/liuziwei7/status/2062412801403199700" icon="fas fa-award" label="CVPRW'26" value="Best Paper" gradient="135deg, #f5a623, #f76b1c" >}} -->
+{{< badge-link url="https://x.com/liuziwei7/status/2062412801403199700" icon="fas fa-award" label="CVPRW'26" value="Best Paper" gradient="135deg, #f5a623, #f76b1c" >}}
 {{< badge-counter name="hzxie/DynamicVLA" >}}
 {{< badge-arxiv id="2601.22153" >}}
 {{< badge-github repo="hzxie/DynamicVLA" >}}
