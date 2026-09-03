@@ -1,43 +1,36 @@
-# Sample workflow for building and deploying a Hugo site to GitHub Pages
-name: Deploy Hugo site to Pages
+name: Deploy Hugo site
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches:
       - master
 
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: deploy-site
   cancel-in-progress: false
 
-# Default to bash
 defaults:
   run:
     shell: bash
 
 jobs:
-  # Build job
+  # Build the Hugo site and publish artifacts for downstream deployment jobs.
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
-      HUGO_VERSION: 0.163.0
+      HUGO_VERSION: 0.165.0
     steps:
       - name: Install Hugo CLI
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb          
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -52,9 +45,6 @@ jobs:
           sudo apt-get install git-lfs \
           && git lfs install \
           && git lfs pull
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
       - name: Build with Hugo
         env:
           # For maximum backward compatibility with Hugo modules
@@ -65,30 +55,106 @@ jobs:
             --gc \
             --minify \
             --baseURL "https://www.infinitescript.com/"
-      - name: Deploy to Tencent COS
-        env:
-          COS_SECRET_ID: ${{ secrets.TENCENT_COS_SECRET_ID }}
-          COS_SECRET_KEY: ${{ secrets.TENCENT_COS_SECRET_KEY }}
-          COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
-          COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
-        run: |
-          wget -q -O coscli https://github.com/tencentyun/coscli/releases/download/v1.0.9/coscli-v1.0.9-linux-amd64 \
-          && chmod +x coscli \
-          && printf 'cos:\n  base:\n    secretid: %s\n    secretkey: %s\n  buckets:\n    - name: %s\n      region: %s\n' \
-               "$COS_SECRET_ID" "$COS_SECRET_KEY" "$COS_BUCKET" "$COS_REGION" > ~/.cos.yaml \
-          && ./coscli sync ./public/ "cos://$COS_BUCKET/" --recursive --delete --force
-      - name: Upload artifact
+      - name: Upload public artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hugo-public
+          path: ./public
+      - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
-  # Deployment job
-  deploy:
+  # Deploy the generated site to Tencent COS using GitHub OIDC and Tencent STS.
+  deploy-cos:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      COSCLI_VERSION: v1.0.9
+      TENCENT_OIDC_PROVIDER: GitHub
+    steps:
+      - name: Download COS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: hugo-public
+          path: ./public
+      - name: Deploy to Tencent COS
+        env:
+          COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
+          COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
+          TENCENT_ROLE_ARN: ${{ secrets.TENCENT_ROLE_ARN }}
+        run: |
+          set -euo pipefail
+
+          curl -fsSL -o coscli "https://github.com/tencentyun/coscli/releases/download/${COSCLI_VERSION}/coscli-${COSCLI_VERSION}-linux-amd64"
+          chmod +x coscli
+
+          GITHUB_OIDC_TOKEN="$(
+            curl -fsS \
+              -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+              "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.cloud.tencent.com" \
+              | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).value'
+          )"
+
+          curl -fsS \
+            -X POST "https://sts.tencentcloudapi.com" \
+            -H "Authorization: SKIP" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -H "X-TC-Action: AssumeRoleWithWebIdentity" \
+            -H "X-TC-Version: 2018-08-13" \
+            -H "X-TC-Timestamp: $(date +%s)" \
+            -H "X-TC-Region: ${COS_REGION}" \
+            -d "{
+              \"ProviderId\": \"${TENCENT_OIDC_PROVIDER}\",
+              \"RoleArn\": \"${TENCENT_ROLE_ARN}\",
+              \"RoleSessionName\": \"github-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\",
+              \"WebIdentityToken\": \"${GITHUB_OIDC_TOKEN}\",
+              \"DurationSeconds\": 3600
+            }" \
+            -o /tmp/tencent-sts.json
+
+          node -e '
+            const r = require("/tmp/tencent-sts.json").Response;
+
+            if (r?.Error) {
+              console.error(`Tencent STS error: ${r.Error.Code}: ${r.Error.Message}`);
+              process.exit(1);
+            }
+
+            if (!r?.Credentials) {
+              console.error("Tencent STS did not return credentials");
+              process.exit(1);
+            }
+          '
+
+          COS_SECRET_ID="$(node -p 'require("/tmp/tencent-sts.json").Response.Credentials.TmpSecretId')"
+          COS_SECRET_KEY="$(node -p 'require("/tmp/tencent-sts.json").Response.Credentials.TmpSecretKey')"
+          COS_SESSION_TOKEN="$(node -p 'require("/tmp/tencent-sts.json").Response.Credentials.Token')"
+          rm -f /tmp/tencent-sts.json
+
+          ./coscli sync ./public/ "cos://${COS_BUCKET}/" \
+            --init-skip \
+            --secret-id "$COS_SECRET_ID" \
+            --secret-key "$COS_SECRET_KEY" \
+            --token "$COS_SESSION_TOKEN" \
+            --endpoint "cos.${COS_REGION}.myqcloud.com" \
+            --recursive \
+            --delete \
+            --force
+
+  # Deploy the generated site to GitHub Pages.
+  deploy-github:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
