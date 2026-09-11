@@ -57,9 +57,7 @@ S-Lab, Nanyang Technological University
 - [Source Code](https://github.com/hzxie/GaussianCity)
 - [Hugging Face](https://huggingface.co/spaces/hzxie/gaussian-city/) (Top 1 Space in [Week 11, 2025](https://huggingface.co/spaces?date=2025-W11))
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2025gaussiancity,
   author       = {Haozhe Xie and
                   Zhaoxi Chen and
@@ -69,7 +67,7 @@ S-Lab, Nanyang Technological University
   booktitle    = {CVPR},
   year         = {2025}
 }
-```
+{{< /citation >}}
 
 {{% /column %}}
 {{% /row %}}

@@ -33,16 +33,14 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 - [Paper](https://dl.acm.org/doi/10.1145/3240876.3240888)
 - [Source Code](https://github.com/hzxie/Weighted-Voxel)
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2018weighted,
   title={Weighted Voxel: a novel voxel representation for 3D reconstruction},
   author={Xie, Haozhe and Yao, Hongxun and Sun, Xiaoshuai and Zhou, Shangchen and Tong, Xiaojun},
   booktitle={International Conference on Internet Multimedia Computing and Service (ICIMCS)},
   year={2018}
 }
-```
+{{< /citation >}}
 {{% /column %}}
 {{% /row %}}
 

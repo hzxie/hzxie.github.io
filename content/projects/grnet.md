@@ -37,9 +37,7 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 - [Slides](//gateway.infinitescript.com?f=GRNet-Slides.pdf)
 - [Source Code](https://github.com/hzxie/GRNet)
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2020grnet,
   title={GRNet: Gridding Residual Network for Dense Point Cloud Completion},
   author={Xie, Haozhe and 
@@ -51,7 +49,7 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
   booktitle={ECCV},
   year={2020}
 }
-```
+{{< /citation >}}
 {{% /column %}}
 {{% /row %}}
 

@@ -58,9 +58,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 - [Hugging Face](https://huggingface.co/spaces/hzxie/city-dreamer)
 - [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | [Google Earth Dataset](https://gateway.infinitescript.com/s/GoogleEarth)
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2024citydreamer,
   title     = {City{D}reamer: Compositional Generative Model of Unbounded 3{D} Cities},
   author    = {Xie, Haozhe and 
@@ -70,7 +68,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
   booktitle = {CVPR},
   year      = {2024}
 }
-```
+{{< /citation >}}
 
 {{% /column %}}
 {{% /row %}}

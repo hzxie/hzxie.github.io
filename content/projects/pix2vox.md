@@ -38,16 +38,14 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 - [Poster](//gateway.infinitescript.com?f=Pix2Vox-Poster.pdf)
 - [Source Code](https://github.com/hzxie/Pix2Vox)
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2019pix2vox,
   title={Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images},
   author={Xie, Haozhe and Yao, Hongxun and Sun, Xiaoshuai and Zhou, Shangchen and Zhang, Shengping},
   booktitle={ICCV},
   year={2019}
 }
-```
+{{< /citation >}}
 {{% /column %}}
 {{% /row %}}
 

@@ -190,9 +190,7 @@ DynamicVLA ✅
 - [Source Code](https://github.com/hzxie/DynamicVLA)
 - [DOM Dataset](https://huggingface.co/datasets/hzxie/DOM)
 
-**Citation**
-
-```
+{{< citation >}}
 @journal{xie2026dynamicvla,
   title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},
   author    = {Xie, Haozhe and 
@@ -205,7 +203,7 @@ DynamicVLA ✅
   journal   = {arXiv 2601.22153},
   year      = {2026}
 }
-```
+{{< /citation >}}
 
 {{% /column %}}
 {{% /row %}}

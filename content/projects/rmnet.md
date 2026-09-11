@@ -36,16 +36,14 @@ Recently, several Space-Time Memory based networks have shown that the object cu
 - [Poster](//gateway.infinitescript.com?f=RMNet-Poster.pdf)
 - [Source Code](https://github.com/hzxie/RMNet)
 
-**Citation**
-
-```
+{{< citation >}}
 @inproceedings{xie2021efficient,
   title={Efficient Regional Memory Network for Video Object Segmentation},
   author={Xie, Haozhe and Yao, Hongxun and Zhou, Shangchen and Zhang, Shengping and Sun, Wenxiu},
   booktitle={CVPR},
   year={2021}
 }
-```
+{{< /citation >}}
 {{% /column %}}
 {{% /row %}}
 

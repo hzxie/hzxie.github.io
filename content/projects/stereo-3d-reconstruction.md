@@ -40,9 +40,7 @@ Inferring the complete 3D shape of an object from an RGB image has shown impress
 - [StereoShapeNet](//gateway.infinitescript.com/?fileName=StereoShapeNet)
 - [Source Code](https://github.com/hzxie/Stereo-3D-Reconstruction)
 
-**Citation**
-
-```
+{{< citation >}}
 @article{xie2021toward,
   title={Toward 3D Object Reconstruction from Stereo Images},
   author={Xie, Haozhe and Yao, Hongxun and Zhou, Shangchen and Zhang, Shengping and Tong, Xiaojun and Sun, Wenxiu},
@@ -51,7 +49,7 @@ Inferring the complete 3D shape of an object from an RGB image has shown impress
   pages={444--453},
   year={2021}
 }
-```
+{{< /citation >}}
 {{% /column %}}
 {{% /row %}}
 

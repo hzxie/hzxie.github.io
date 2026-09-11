@@ -70,9 +70,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 [GoogleEarth Dataset](https://gateway.infinitescript.com/s/GoogleEarth) |
 [CityTopia Dataset](https://gateway.infinitescript.com/s/CityTopia)
 
-**Citation**
-
-```
+{{< citation >}}
 @journal{xie2026citydreamer4d,
   title     = {Compositional Generative Model of Unbounded 4{D} Cities},
   author    = {Xie, Haozhe and 
@@ -86,7 +84,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
   doi       = {10.1109/TPAMI.2025.3603078},
   year      = {2026}
 }
-```
+{{< /citation >}}
 
 {{% /column %}}
 {{% /row %}}
