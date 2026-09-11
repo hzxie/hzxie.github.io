@@ -1,5 +1,5 @@
 baseURL: 'https://www.infinitescript.com/'
-locale: 'en-us'
+languageCode: 'en-us'
 enableRobotsTXT: true
 buildFuture: true
 capitalizeListTitles: false
