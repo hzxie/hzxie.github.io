@@ -15,7 +15,7 @@ tags:
 
 {{< badge-link url="https://gitlab.com/hzxie/TestZilla" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
-##### Introduction
+## Introduction
 
 **Crowd testing** is a software testing approach where a distributed group of real users, rather than an in-house QA team, tests a product across a wide variety of devices, operating systems, and usage scenarios. The goal is to surface bugs that structured internal testing tends to miss, at a fraction of the cost of a dedicated test lab.
 
@@ -23,7 +23,7 @@ TestZilla is an open-source crowd testing platform designed to connect two parti
 
 The platform was adopted as a hands-on practice environment in [Software testing methodologies and technical practices (软件测试方法和技术实践)](https://mooc.study.163.com/course/1000002019), a MOOC produced by Tongji University and offered on NetEase Cloud Classroom. Students were directed to testzilla.org in the course's introductory section to complement theory lectures with real-world testing practice.
 
-##### How It Works
+## How It Works
 
 The platform is organized around three concepts:
 
@@ -33,6 +33,6 @@ The platform is organized around three concepts:
 
 **Points** are awarded to hunters when their reports are accepted, following a configurable rule set stored in the database. The points log provides a record of each transaction, giving hunters a visible measure of their contribution.
 
-##### Screenshots
+## Screenshots
 
 {{< gallery width="col-12" urls="/projects/TestZilla/TestZilla-01.webp,/projects/TestZilla/TestZilla-02.webp,/projects/TestZilla/TestZilla-03.webp" >}}

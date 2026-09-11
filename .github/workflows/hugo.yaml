@@ -135,15 +135,91 @@ jobs:
           COS_SESSION_TOKEN="$(node -p 'require("/tmp/tencent-sts.json").Response.Credentials.Token')"
           rm -f /tmp/tencent-sts.json
 
-          ./coscli sync ./public/ "cos://${COS_BUCKET}/" \
-            --init-skip \
-            --secret-id "$COS_SECRET_ID" \
-            --secret-key "$COS_SECRET_KEY" \
-            --token "$COS_SESSION_TOKEN" \
-            --endpoint "cos.${COS_REGION}.myqcloud.com" \
-            --recursive \
-            --delete \
-            --force
+          cos_auth=(
+            --init-skip
+            --secret-id "$COS_SECRET_ID"
+            --secret-key "$COS_SECRET_KEY"
+            --token "$COS_SESSION_TOKEN"
+            --endpoint "cos.${COS_REGION}.myqcloud.com"
+          )
+
+          cos_sync() {
+            ./coscli sync ./public/ "cos://${COS_BUCKET}/" "${cos_auth[@]}" --recursive "$@"
+          }
+
+          # Cache-Control only reaches objects that coscli actually uploads:
+          # sync skips anything whose CRC64 already matches the bucket. So the
+          # tagged passes MUST run before the catch-all pass -- otherwise the
+          # files land without metadata and every later pass skips them.
+          #
+          # --include is a Go regexp (not a glob) and only the last one counts,
+          # so each Content-Type needs its own pass. Keep every pattern
+          # suffix-anchored: the local side matches "public/x.html" while the
+          # COS side matches "x.html", so a ^-anchored pattern would behave
+          # differently on the two sides and --delete could prune live objects.
+          #
+          # Content-Type is passed explicitly because coscli performs no MIME
+          # detection and omits the header entirely when it is empty.
+          #
+          # KNOWN GAP: because sync skips CRC64-identical objects, files already
+          # in the bucket from an earlier deploy keep whatever headers they were
+          # uploaded with and never pick these up. Only new or changed files are
+          # tagged. Backfilling the existing ones needs a one-off re-upload, e.g.
+          #   coscli cp -r ./public/ cos://$BUCKET/ --meta '<the same value>'
+          # run once per cache class; after that these passes keep it correct.
+
+          # Fingerprinted bundles: the hash is the content, so a given URL can
+          # never change and is safe to cache for a year.
+          cos_sync --include '\.min\.[0-9a-f]{32}\.css$' \
+            --meta 'Cache-Control:public, max-age=31536000, immutable#Content-Type:text/css; charset=utf-8'
+          cos_sync --include '\.min\.[0-9a-f]{32}\.js$' \
+            --meta 'Cache-Control:public, max-age=31536000, immutable#Content-Type:application/javascript; charset=utf-8'
+
+          # Unfingerprinted media and fonts. Deliberately NO "immutable": these
+          # keep a stable name across rebuilds, so a forced refresh must still
+          # be able to revalidate them. webp and woff2 alone cover ~94% of the
+          # bucket and each has a single unambiguous Content-Type, which is why
+          # they get a pass and the long-tail extensions do not.
+          cos_sync --include '\.webp$' \
+            --meta 'Cache-Control:public, max-age=2592000#Content-Type:image/webp'
+          cos_sync --include '\.woff2$' \
+            --meta 'Cache-Control:public, max-age=31536000#Content-Type:font/woff2'
+
+          # HTML last of the tagged passes, and always revalidated rather than
+          # cached immutably. It goes after the bundles on purpose: the pages
+          # reference the fingerprinted CSS/JS by name, so if a pass fails
+          # midway the bucket must never hold new HTML pointing at assets that
+          # were never uploaded.
+          cos_sync --include '\.html$' \
+            --meta 'Cache-Control:no-cache#Content-Type:text/html; charset=utf-8'
+
+          # Everything else, plus pruning of objects no longer built locally.
+          # --force is required here: without a TTY the delete confirmation
+          # reads EOF and silently declines, making --delete a no-op.
+          cos_sync --delete --force
+
+          # Report the metadata that actually landed, one object per cache
+          # class. `stat` reads the real object headers with the same
+          # credentials, so it works on a private bucket -- no public URL and
+          # no CDN cache in the way.
+          #
+          # This reports, it does not assert: a change in coscli's output
+          # format must never fail a deploy that otherwise succeeded. Once the
+          # output format is confirmed from the logs, this can be tightened
+          # into hard assertions (HTML must not be immutable, fingerprinted
+          # bundles must be).
+          echo "::group::Cache metadata on deployed objects"
+          css_key="$(cd public && ls -1 css/*.css 2>/dev/null | head -1 || true)"
+          js_key="$(cd public && ls -1 js/*.js 2>/dev/null | head -1 || true)"
+          webp_key="$(cd public && find . -name '*.webp' -print -quit 2>/dev/null | sed 's|^\./||')"
+          for key in "index.html" "$css_key" "$js_key" "$webp_key"; do
+            [ -n "$key" ] || continue
+            echo "--- $key"
+            ./coscli stat "cos://${COS_BUCKET}/${key}" "${cos_auth[@]}" 2>&1 \
+              | grep -iE 'cache-control|content-type|etag|length' \
+              || echo "    (no matching field in stat output -- check format)"
+          done
+          echo "::endgroup::"
 
   # Deploy the generated site to GitHub Pages.
   deploy-github:

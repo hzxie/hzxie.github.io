@@ -16,7 +16,7 @@ This tutorial walks a newcomer through standing up an [Apereo CAS](https://www.a
 
 > **Note:** This post has been rewritten for Apereo CAS 7.x. It was originally written for CAS 4.x, which you set up by copying the server source and hand-editing a pile of XML files (`deployerConfigContext.xml`, `ticketGrantingTicketCookieGenerator.xml`, …). CAS has changed completely since: the `org.jasig.cas` packages became `org.apereo.cas`, and the server is now built as a **Spring Boot WAR overlay** configured through a single `cas.properties` file.
 
-### What's CAS?
+## What's CAS?
 
 CAS (Central Authentication Service) is an enterprise single sign-on server. A user logs in once, at the CAS server, and every application that trusts that server lets them in without asking for credentials again. The project started in higher education and is now used everywhere from small installations to Fortune 500 companies.
 
@@ -27,7 +27,7 @@ What you get out of the box:
   * Pluggable authentication: LDAP, database (JDBC), X.509, multi-factor, and more
   * Client libraries for Java, .NET, PHP, Apache, and others
 
-### How CAS single sign-on works
+## How CAS single sign-on works
 
 Before configuring anything, it helps to know the round trip you are setting up:
 
@@ -37,11 +37,11 @@ Before configuring anything, it helps to know the round trip you are setting up:
 
 Everything below is just teaching each side how to play its part: the server (who can log in, which apps are allowed) and the client (how to hand off to the server and validate tickets).
 
-### Setting up the CAS server
+## Setting up the CAS server
 
 Modern CAS is **not** an application you download and unzip. You generate a thin Gradle project, the *WAR overlay*, that pulls CAS in as a dependency and lets you layer your own configuration and modules on top. This keeps your customizations cleanly separated from the upstream code, so upgrades are mostly a version bump.
 
-#### 1. Generate the WAR overlay
+### 1. Generate the WAR overlay
 
 Grab the official template (or generate one from the [CAS Initializr](https://github.com/apereo/cas-overlay-template)) and check out the branch matching the CAS version you want:
 
@@ -50,7 +50,7 @@ git clone --branch 7.1 https://github.com/apereo/cas-overlay-template.git cas
 cd cas
 ```
 
-#### 2. Add the modules you need
+### 2. Add the modules you need
 
 CAS ships as dozens of optional modules; the base overlay includes almost nothing on purpose. Declare the features you want in `build.gradle`. For database login and file-based service registration we need two:
 
@@ -67,7 +67,7 @@ dependencies {
 
 You don't pin versions; the CAS BOM keeps every module in lockstep with the CAS version from step 1.
 
-#### 3. Authenticate against a database
+### 3. Authenticate against a database
 
 CAS configuration lives in `etc/cas/config/cas.properties`. Suppose users are stored in a `users` table:
 
@@ -96,7 +96,7 @@ cas.authn.jdbc.query[0].password-encoder.type=BCRYPT
 
 A couple of things worth calling out. The `[0]` is an index: CAS lets you chain several authentication sources, and this is just the first. And note `password-encoder.type=BCRYPT`: the original version of this post used `MD5`, which is no longer safe for storing passwords. Hash new passwords with BCrypt (or PBKDF2/SCrypt) and let CAS compare against that.
 
-#### 4. Register your applications
+### 4. Register your applications
 
 CAS will only issue tickets to applications it has been told to trust. With the JSON service registry, each trusted app is a file under `etc/cas/services/`. The file name follows the convention `serviceName-id.json`, e.g. `MyApplication-10000001.json`:
 
@@ -119,7 +119,7 @@ Point CAS at the directory in `cas.properties`:
 cas.service-registry.json.location=file:/etc/cas/services
 ```
 
-#### 5. Build and run
+### 5. Build and run
 
 Copy your config into place and start the embedded server:
 
@@ -131,7 +131,7 @@ Copy your config into place and start the embedded server:
 
 CAS comes up at **`https://localhost:8443/cas`**. Because the certificate is self-signed, your browser will warn you the first time; accept it for local development. Modern CAS assumes HTTPS throughout; if you genuinely need the ticket-granting cookie to survive a plain-HTTP service during development, set `cas.tgc.secure=false`, but don't carry that into production.
 
-### Connecting a client application
+## Connecting a client application
 
 The server is useless until an app talks to it. The [Java CAS Client](https://github.com/apereo/java-cas-client) is a small set of servlet filters that handle the redirect-and-validate dance for you. Add it to your application's `pom.xml`:
 
@@ -198,7 +198,7 @@ Then declare the filters in `web.xml`. The minimum useful chain is two filters: 
 
 Two values do all the work here: `casServerUrlPrefix`/`casServerLoginUrl` point at the server you started above, and `serverName` is **your application's** own base URL; it's what CAS redirects back to, and it must match a `serviceId` pattern you registered in step 4.
 
-### Verifying the flow
+## Verifying the flow
 
 With both sides running, you can walk the round trip end to end:
 
@@ -209,7 +209,7 @@ With both sides running, you can walk the round trip end to end:
 
 If a login loops back to the CAS page instead of returning, it almost always means your app's `serverName` doesn't match a registered `serviceId`; revisit step 4.
 
-### References
+## References
 
   * [Apereo CAS documentation](https://apereo.github.io/cas/)
   * [WAR Overlay installation](https://apereo.github.io/cas/development/installation/WAR-Overlay-Installation.html)

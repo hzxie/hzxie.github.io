@@ -18,7 +18,7 @@ This tutorial will take you through step by step approach and examples using Jav
 
 ![Design-Pattern-Relationships][1] 
 
-### Three Types of Design Patterns
+## Three Types of Design Patterns
 
 Design patterns are divided into three fundamental groups: Behavioral Patterns, Creational Patterns, and Structural Patterns.
 
@@ -26,9 +26,9 @@ Design patterns are divided into three fundamental groups: Behavioral Patterns, 
   * **Structural Patterns**: Adapter, Decorator, Proxy, Facade, Bridge, Composite, and Flyweight.
   * **Behavioral Patterns**: Strategy, Template Method, Observer, Iterator, Chain of Responsibility, Command, Memento, State, Visitor, Mediator, and Interpreter.
 
-### Seven Principles of Design Patterns
+## Seven Principles of Design Patterns
 
-#### Open Close Principle
+### Open Close Principle
 
 > Software entities like classes, modules and functions should be open for extension but closed for modifications.
 
@@ -36,7 +36,7 @@ OCP is a generic principle. You can consider it when writing your classes to mak
 
 When referring to the classes Open Close Principle can be ensured by the use of Abstract Classes and concrete classes for implementing their behavior. This will enforce having Concrete Classes extending Abstract Classes instead of changing them. Some particular cases of this are Template Patterns and Strategy Patterns.
 
-#### Single Responsibility Principle
+### Single Responsibility Principle
 
 > A class should have only one reason to change.
 
@@ -44,7 +44,7 @@ In this context, responsibility is considered to be one reason to change. This p
 
 The Single Responsibility Principle was introduced by Tom DeMarco in his book Structured Analysis and Systems Specification, 1979. Robert Martin reinterpreted the concept and defined responsibility as a reason to change.
 
-#### Liskov Substitution Principle
+### Liskov Substitution Principle
 
 > Derived types must be completely substitutable for their base types.
 
@@ -52,7 +52,7 @@ This principle is just an extension of the Open Close Principle in terms of beha
 
 Liskov's Substitution Principle was introduced by Barbara Liskov in a 1987 Conference on Object-Oriented Programming Systems Languages and Applications, in Data abstraction and hierarchy
 
-#### Dependency Inversion Principle
+### Dependency Inversion Principle
 
 > High-level modules should not depend on low-level modules. Both should depend on abstractions.<br />Abstractions should not depend on details. Details should depend on abstractions.
 
@@ -62,7 +62,7 @@ Dependency Inversion or Inversion of Control is a better-known term referring to
 
 By applying the Dependency Inversion the modules can be easily changed by other modules just by changing the dependency module. Factories and Abstract Factories can be used as dependency frameworks, but there are specialized frameworks for that, known as Inversion of Control Container.
 
-#### Interface Segregation Principle
+### Interface Segregation Principle
 
 > Clients should not be forced to depend upon interfaces that they don't use.
 
@@ -70,7 +70,7 @@ This principle teaches us to take care of how we write our interfaces. When we w
 
 In conclusion, Interfaces containing methods that are not specific to it are called polluted or fat interfaces. We should avoid them.
 
-#### Law of Demeter (Principle of Least Knowledge)
+### Law of Demeter (Principle of Least Knowledge)
 
 > Only talk to your immediate friends
 
@@ -88,17 +88,17 @@ but
   * One should not call methods on a global object (but it can be passed as a parameter ?)
   * One should not have a chain of messages a.getB().getC().doSomething() in some class other than a's class.
 
-#### Composite Reuse Principle
+### Composite Reuse Principle
 
 > Favor delegation over inheritance as a reuse mechanism
 
 Many design patterns are based on delegation rather than inheritance as a reuse mechanism. Delegation can be seen as a reuse mechanism at the object level, while inheritance is a reuse mechanism at the class level.
 
-### The 23 Gang of Three Design Patterns
+## The 23 Gang of Three Design Patterns
 
-#### Creational Patterns
+### Creational Patterns
 
-##### Factory Pattern
+#### Factory Pattern
 
 **Motivation**
 
@@ -153,7 +153,7 @@ class ProductFactory {
 }
 ```
 
-##### Abstract Factory
+#### Abstract Factory
 
 **Motivation**
 
@@ -187,7 +187,7 @@ Look & Feel Abstract Factory is the most common example. For example, a GUI fram
 
 ![Abstract-Factory-Pattern-Example][4] 
 
-##### Singleton Pattern
+#### Singleton Pattern
 
 **Motivation**
 
@@ -227,7 +227,7 @@ class Singleton {
 }
 ```
 
-##### Builder Pattern
+#### Builder Pattern
 
 **Motivation**
 
@@ -325,7 +325,7 @@ public class Client{
 }
 ```
 
-##### Prototype Pattern
+#### Prototype Pattern
 
 **Motivation**
 
@@ -360,9 +360,9 @@ public class Client {
 }
 ```
 
-#### Structural Patterns
+### Structural Patterns
 
-##### Adapter Pattern
+#### Adapter Pattern
 
 **Motivation**
 
@@ -409,7 +409,7 @@ public class Client {
 }
 ```
 
-##### Decorator Pattern
+#### Decorator Pattern
 
 **Motivation**
 
@@ -464,7 +464,7 @@ public class DecoratorTest {
 }
 ```
 
-##### Proxy Pattern
+#### Proxy Pattern
 
 **Motivation**
 
@@ -528,7 +528,7 @@ public class Client {
 }
 ```
 
-##### Facade Pattern
+#### Facade Pattern
 
 **Motivation**
 
@@ -608,7 +608,7 @@ The User class won't care what's objects in the Computer class. The Computer cla
 
 The Computer class decouples the class among CPU, Memory, and Disk.
 
-##### Bridge Pattern
+#### Bridge Pattern
 
 **Motivation**
 
@@ -628,7 +628,7 @@ JDBC is a typical application of Bridge Pattern.
 
 ![Bridge-Pattern-Example][14] 
 
-##### Composite Pattern
+#### Composite Pattern
 
 **Motivation**
 
@@ -658,7 +658,7 @@ In the example we can see the following actors:
   * ComplexShape (Composite) - A Composite stores child Shapes in addition to implementing methods defined by the Shape interface.
   * GraphicsEditor (Client) - The GraphicsEditor manipulates Shapes in the hierarchy.
 
-##### Flyweight Pattern
+#### Flyweight Pattern
 
 **Motivation**
 
@@ -684,9 +684,9 @@ System.out.println(s1==s2); // true.
 
 If you want to get more information about String Pool in Java, you can see this [post](http://www.infinitescript.com/2014/10/the-string-constant-pool/).
 
-#### Behavioral Patterns
+### Behavioral Patterns
 
-##### Strategy Pattern
+#### Strategy Pattern
 
 **Motivation**
 
@@ -722,7 +722,7 @@ public class RobotTest {
 }
 ```
 
-##### Template Method Pattern
+#### Template Method Pattern
 
 **Motivation**
 
@@ -794,7 +794,7 @@ public class PackageB extends Trip {
 }
 ```
 
-##### Observer Pattern
+#### Observer Pattern
 
 **Motivation**
 
@@ -862,7 +862,7 @@ public class ConcreteObserverB implements Observer {
 }
 ```
 
-##### Iterator Pattern
+#### Iterator Pattern
 
 **Motivation**
 
@@ -957,7 +957,7 @@ public class ConcreteCollection implements Collection {
 }
 ```
 
-##### Chain of Responsibility Pattern
+#### Chain of Responsibility Pattern
 
 **Motivation**
 
@@ -1038,7 +1038,7 @@ ConcreteHandlerB handled the request.
 ConcreteHandlerC handled the request.
 ```
 
-##### Command Pattern
+#### Command Pattern
 
 **Motivation**
 
@@ -1059,7 +1059,7 @@ The Macro represents, to some extent, a command that is built from the reunion o
 
 ![Command-Pattern-Example][26] 
 
-##### Memento Pattern
+#### Memento Pattern
 
 **Motivation**
 
@@ -1143,7 +1143,7 @@ public class MementoTest {
 }
 ```
 
-##### State Pattern
+#### State Pattern
 
 **Motivation**
 
@@ -1201,7 +1201,7 @@ public class StateTest {
 }
 ```
 
-##### Null Object Pattern
+#### Null Object Pattern
 
 > Note: The Null Object pattern is not one of the original 23 Gang of Four patterns. It is a commonly used companion that replaces repeated null checks with a do-nothing object.
 
@@ -1229,7 +1229,7 @@ Let's say we need a logging framework in order to support the logging of an appl
   * The destination of the output messages should be selected from a configuration file and it can be one of the following options: Log File, Standard Console, or Log Disabled.
   * Must be open for extension; a new logging mechanism can be added without touching the existing code.
 
-##### Visitor Pattern
+#### Visitor Pattern
 
 **Motivation**
 
@@ -1278,7 +1278,7 @@ public class ConcreteElement implements Element {
 }
 ```
 
-##### Mediator Pattern
+#### Mediator Pattern
 
 **Motivation**
 
@@ -1372,7 +1372,7 @@ public class MediatorTest {
 }
 ```
 
-##### Interpreter Pattern
+#### Interpreter Pattern
 
 **Motivation**
 
@@ -1443,7 +1443,7 @@ public class InterpreterTest {
 }
 ```
 
-### References
+## References
 
   * [The 23 Gang of Four Design Patterns, Revisited](http://geekswithblogs.net/subodhnpushpak/archive/2009/09/18/the-23-gang-of-four-design-patterns-.-revisited.aspx)
   * [OODesign: Design Principles](http://www.oodesign.com/design-principles.html)

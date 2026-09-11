@@ -18,7 +18,7 @@ In this tutorial we install Jenkins and configure it to build a Maven project ho
 
 > **Note:** This post has been **updated for Jenkins 2.5x running on Java 21**. The original 2014 version deployed Jenkins as a WAR inside Tomcat 7 on Java 7 and walked through a UI that has since changed substantially. Modern Jenkins is self-contained, so you no longer need a separate servlet container, and Git/Maven support now ships with the suggested plugins. The setup below is therefore shorter than it used to be.
 
-### Prerequisites
+## Prerequisites
 
 You need three things installed locally before starting:
 
@@ -26,7 +26,7 @@ You need three things installed locally before starting:
   * **Maven**, to build the project.
   * **Git**. On Windows, install [Git for Windows](https://git-scm.com) and select the option that adds the git executables to your `PATH`, so Jenkins can find them.
 
-### Installing Jenkins
+## Installing Jenkins
 
 Jenkins is distributed as a self-contained web application: a single WAR file you run directly, with no Tomcat or other servlet container required.
 
@@ -40,7 +40,7 @@ Jenkins is distributed as a self-contained web application: a single WAR file yo
 
 Prefer containers? `docker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts` gives you the same Jenkins instance.
 
-### Configuring JDK, Git and Maven
+## Configuring JDK, Git and Maven
 
 Jenkins can auto-install these tools for you, but pointing it at your existing local installations is faster and more predictable.
 
@@ -52,7 +52,7 @@ Jenkins can auto-install these tools for you, but pointing it at your existing l
 
 > These settings used to live under `Configure System`. In current Jenkins they have their own `Tools` page.
 
-### Building a GitHub project (Freestyle)
+## Building a GitHub project (Freestyle)
 
 Let's build a real public Maven project: Jenkins's own sample app, [jenkins-docs/simple-java-maven-app](https://github.com/jenkins-docs/simple-java-maven-app), a small "Hello world" with a couple of unit tests.
 
@@ -68,7 +68,7 @@ If the `pom.xml` is not at the repository root, set its path under `Advanced` (f
 
 > The old Git plugin had a `Skip internal tag` option to stop it tagging every build. That option is gone; modern Jenkins clones without tagging by default.
 
-### Going further: a Pipeline
+## Going further: a Pipeline
 
 Freestyle jobs are configured by clicking through the UI. The modern idiom is a **Pipeline** defined in code: a `Jenkinsfile` committed alongside your project, so the build definition is versioned with the source. The sample repo already ships one. To use it:
 
@@ -102,11 +102,11 @@ pipeline {
 
 `agent any` runs the build on any available executor. The `tools` block pulls in the Maven and JDK installations you configured earlier. The `Build` stage runs the same `clean package` goals, and the `post` block archives the resulting JAR so you can download it from the build page. Because this file lives in the repository, every clone of your project carries its own build definition, which is the real advantage over a click-configured freestyle job. On Windows agents, use `bat 'mvn -B clean package'` instead of `sh`.
 
-### Conclusion
+## Conclusion
 
 You installed Jenkins as a standalone application, pointed it at your local JDK, Git and Maven, and built a public GitHub Maven project both as a freestyle job and as a Pipeline. From here you can add a GitHub webhook (under `Manage Jenkins` → `System`) to trigger builds automatically on every push, or extend the `Jenkinsfile` with test and deploy stages.
 
-### References
+## References
 
   * [Installing Jenkins from the WAR file](https://www.jenkins.io/doc/book/installing/war-file/)
   * [Jenkins Java Support Policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/)

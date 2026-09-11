@@ -17,14 +17,14 @@ On shared servers or HPC clusters, you often don't have `sudo` access, which mak
 
 > **Note:** This tutorial is based on CUDA 9.0, Caffe 1.0, protobuf 3.2.0, and OpenCV 3.4.3. You may need to adjust the version numbers for your own setup.
 
-### Create Virtual Environment
+## Create Virtual Environment
 
 ```bash
 conda create -n caffe
 conda activate caffe
 ```
 
-### Install Dependencies
+## Install Dependencies
 
 Since we decide not to use system dependencies, we need to install them in the Anaconda environment. To install, you can use the following commands:
 
@@ -33,7 +33,7 @@ conda install boost=1.65.1 openblas mkl mkl-include gflags glog lmdb leveldb h5p
 conda install -c conda-forge ffmpeg opencv==3.4.3
 ```
 
-### Build Protocol Buffer (protobuf)
+## Build Protocol Buffer (protobuf)
 
 Please **DO NOT** install it with Anaconda, because it causes the problem of the undefined reference in the linking process.
 
@@ -60,7 +60,7 @@ make -j32
 make install
 ```
 
-### Set the Environment Variables
+## Set the Environment Variables
 
 To use Anaconda dependencies for building Caffe, we need to set the `PATH` and `LD_LIBRARY_PATH` variable.
 
@@ -71,7 +71,7 @@ export PATH=/path/to/protobuf-3.2.0/bin:/path/to/anaconda3/envs/caffe/bin:/path/
 
 You can also add it in `~/.bashrc`.
 
-### Build Caffe
+## Build Caffe
 
 Now, we have installed all dependencies for building Caffe. To build Caffe, we need to get the source code of Caffe:
 

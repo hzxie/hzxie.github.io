@@ -18,7 +18,7 @@ In this article, you will learn how to create a custom view helper in Zend Frame
 
 > **Note:** Zend Framework 2 has reached end of life. In 2019 the project moved to the Linux Foundation and was renamed [Laminas](https://getlaminas.org/), so the `Zend\` namespaces below are now `Laminas\` (for example `Zend\View\Helper\AbstractHelper` becomes `Laminas\View\Helper\AbstractHelper`). The view-helper mechanics are otherwise unchanged, so this post is kept as a historical walkthrough. For a real project, run the namespaces through the [Laminas migration guide](https://docs.laminas.dev/migration/) and follow the current [custom view helper docs](https://docs.laminas.dev/laminas-view/v3/helpers/advanced-usage/).
 
-### The Helper Class
+## The Helper Class
 
 Let us begin by creating the helper class. It can be added within any module, but a suitable place would be within the Application module, provided that you made use of the Skeleton Application. Create a file `CdnHelper.php` in `zf2-tutorial\module\Application` with the following subdirectories:
 
@@ -114,7 +114,7 @@ Because we need access to the hostname, the `Zend\Http\Request` object will be i
 
 The implementation of the `__invoke` method means that the class can be used as if it were a method. It takes a single parameter, the relative path of the file to link to, and returns the CDN URL for that file. The logic is small but worth walking through: `__invoke` reads the `cdn` settings from the application config and returns the path unchanged when no CDN is configured; `getCdnDomain` matches the file's extension against those settings to choose a host, falling back to the `default` entry; and `getCdnUrl` joins the host and path into a protocol-relative `//host/path` URL, so the asset loads over whatever scheme the page is served on. An example below shows it in action.
 
-### Configuring the Helper
+## Configuring the Helper
 
 Before using the helper, it must be registered. Because we have a dependency in the form of a `Zend\Http\Request` object, we will be injecting this dependency by using a factory. If we did not have any dependencies, a simply invokable should be used because no initialization would be required. While there are various ways to configure the helper, we will be using a configuration file, which is the most common approach. Even in regards to configuration files, there are several ways to go about it; one can add a `view_manager` key with a nested `factories` key either to the main configuration file located at `config/application.config.php` or to a module’s `config/module.config.php`. It can also be configured within the`Module`class’ `getViewHelperConfig` method by returning an array.
 
@@ -182,7 +182,7 @@ As you can see, you can add multiple CDN servers for different file types, and t
 
 > **Note:** The `default` entry must exist; otherwise `getCdnDomain` throws a runtime exception for any file whose extension does not match a configured group.
 
-### Using the View Helper
+## Using the View Helper
 
 The view helper is now ready for use from within view scripts. You can use it as follows:
 
@@ -192,11 +192,11 @@ echo $this->headLink()->appendStylesheet($this->cdn('/css/home/homepage.css'));
 
 Remember the `__invoke` magic method? That is what lets the helper be called like a method: the single argument is the path of the file to link to, and `$this->cdn(...)` returns the rewritten CDN URL that `headLink()` then renders.
 
-### Conclusion
+## Conclusion
 
 You now have a reusable view helper that rewrites asset paths to your CDN, with the target host chosen per file type from a single config entry. The same recipe (extend `AbstractHelper`, implement `__invoke`, and wire up any dependencies through a factory) is how most custom view helpers are built, whether or not a CDN is involved. On a current Laminas application the only real change is the namespace: register the factory under the `view_helpers` config key (see the docs below) instead of the ZF2 `Module::getViewHelperConfig()` shown here.
 
-### References
+## References
 
 - [Migration to Laminas](https://docs.laminas.dev/migration/): the official guide and tooling for porting `Zend\` code to `Laminas\`.
 - [Advanced usage of helpers (laminas-view)](https://docs.laminas.dev/laminas-view/v3/helpers/advanced-usage/): writing and registering custom view helpers, including factory-injected dependencies.

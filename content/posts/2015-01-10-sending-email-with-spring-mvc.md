@@ -19,7 +19,7 @@ It assumes you are comfortable with Java EE development and with building Spring
 
 > **Note:** This post has been **updated for Spring Framework 7 and Thymeleaf 3.1**. The original version rendered the message with Apache Velocity, but Spring deprecated its Velocity support in 4.3 and removed it entirely in 5.0; templating is now handled by Thymeleaf, and the mail dependency has moved from `javax.mail` to Jakarta Mail (`jakarta.mail`).
 
-### Spring Framework's Support for E-mail
+## Spring Framework's Support for E-mail
 
 ![Spring Mail API Class Diagram](/2015/01/Spring-Mail-API-Class-Diagram.png)
 
@@ -32,7 +32,7 @@ Built on top of Jakarta Mail, the Spring Framework provides a high-level abstrac
 
 We will configure `JavaMailSenderImpl` as a bean and let Thymeleaf produce the HTML body.
 
-### Dependencies (pom.xml)
+## Dependencies (pom.xml)
 
 ```xml
 <!-- Spring -->
@@ -90,7 +90,7 @@ We will configure `JavaMailSenderImpl` as a bean and let Thymeleaf produce the H
 
 The first group is the usual Spring MVC stack; `spring-context-support` is the module that actually provides the `org.springframework.mail` package. `jakarta.mail-api` together with the Eclipse Angus implementation replaces the old `com.sun.mail`/`javax.mail` pair, and the two Thymeleaf artifacts replace Velocity (`thymeleaf-spring7` is the integration module for Spring Framework 7).
 
-### Configuring the Mail Sender and Template Engine (dispatcher-servlet.xml)
+## Configuring the Mail Sender and Template Engine (dispatcher-servlet.xml)
 
 ```xml
 <context:annotation-config />
@@ -124,7 +124,7 @@ The first group is the usual Spring MVC stack; `spring-context-support` is the m
 
 `JavaMailSenderImpl` holds the SMTP connection details (here, Mailgun's relay). The `ClassLoaderTemplateResolver` tells Thymeleaf to load templates from `mails/` on the classpath with an `.html` suffix, and `SpringTemplateEngine` is the engine our code calls to render them. Because the `MailSender` helper below is annotated with `@Component`, component scanning picks it up automatically, so it needs no explicit bean of its own.
 
-### The Mail Template (verifyEmail.html)
+## The Mail Template (verifyEmail.html)
 
 File location: `classpath:/mails/verifyEmail.html`
 
@@ -169,7 +169,7 @@ File location: `classpath:/mails/verifyEmail.html`
 
 Thymeleaf replaces Velocity's `${...}` placeholders with `th:*` attributes: `th:text` sets element content (escaping it safely), and `th:href` with the `@{...(param=value)}` syntax builds the confirmation URL and URL-encodes each query parameter for you.
 
-### The Mail Sender Class
+## The Mail Sender Class
 
 ```java
 package org.verwandlung.voj.web.util;
@@ -222,7 +222,7 @@ public class MailSender {
 
 `getMailContent()` copies the model into a Thymeleaf `Context` and renders the named template to a `String`. `sendMail()` then hands that HTML to a `MimeMessagePreparator` (a lambda here) and asks `JavaMailSender` to deliver it; passing `true` to `setText()` marks the body as HTML.
 
-### How to Use It
+## How to Use It
 
 ```java
 package org.verwandlung.voj.web.service;
@@ -257,11 +257,11 @@ public class UserService {
 
 `getMailContent("verifyEmail", model)` resolves to `mails/verifyEmail.html` through the prefix and suffix configured on the resolver, so the service only needs the bare template name.
 
-### Conclusion
+## Conclusion
 
 With Velocity gone, Thymeleaf is the natural template engine for e-mail on modern Spring: the resolver and engine beans take the place of Velocity's `VelocityEngineFactoryBean`, while the JavaMail-based sending code is unchanged apart from the move to the `jakarta.mail` package. The same `MailSender` helper can render any template under `mails/`, so adding a password-reset or welcome e-mail is just another `.html` file.
 
-### References
+## References
 
 - [Email (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/integration/email.html)
 - [Sending email in Spring with Thymeleaf (Thymeleaf)](https://www.thymeleaf.org/doc/articles/springmail.html)

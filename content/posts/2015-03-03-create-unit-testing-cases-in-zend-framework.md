@@ -20,7 +20,7 @@ The Zend Framework 2 API uses PHPUnit, and so does this tutorial application. A 
 
 > **Note:** This tutorial targets Zend Framework 2, which has since reached end of life and been succeeded by [Laminas](https://getlaminas.org/). It is kept here as a historical walkthrough; for new projects, follow the official [Laminas unit-testing guide](https://docs.laminas.dev/tutorials/unit-testing/) instead.
 
-### Setting up the Tests Directory
+## Setting up the Tests Directory
 
 Start by creating a directory called `test` in `zf2-tutorial/module/Application` with the following subdirectories:
 
@@ -35,7 +35,7 @@ zf2-tutorial/
 
 The structure of the test directory matches exactly with that of the module’s source files, and it will allow you to keep your tests well-organized and easy to find.
 
-### Bootstrapping Your Tests
+## Bootstrapping Your Tests
 
 Next, create a file called `phpunit.xml` under `zf2-tutorial/module/Application/test`:
 
@@ -209,7 +209,7 @@ Bootstrap::init();
 Bootstrap::chroot();
 ```
 
-### Create Your Unit Testing Cases
+## Create Your Unit Testing Cases
 
 Next, create `UserTableTest.php` under `zf2-tutorial/module/Application/test/ApplicationTest/Model` with the following contents:
 
@@ -248,7 +248,7 @@ class UserTableTest extends PHPUnit_Framework_TestCase {
 }
 ```
 
-### Testing
+## Testing
 
 ```plain
 hzxie@XieHaozhe-PC:~/Development/PHP/zf2-tutorial/module/Application/test$ phpunit
@@ -263,7 +263,7 @@ Time: 52 ms, Memory: 7.25Mb
 OK (1 test, 1 assertion)
 ```
 
-### References
+## References
 
   * [Unit Testing a laminas-mvc Application (Laminas Docs)](https://docs.laminas.dev/tutorials/unit-testing/)
   * [Zend Framework 2: Centralize PHPUnit Test (Abdul Malik Ikhsan's Blog)](https://samsonasik.wordpress.com/2013/11/19/zendframework-2-centralize-phpunit-test/)

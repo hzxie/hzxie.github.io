@@ -13,17 +13,17 @@ tags:
   - Linux
 ---
 
-### What's HHVM?
+## What's HHVM?
 
 HHVM is an [open-source][1] virtual machine designed for executing programs written in [Hack][2] and [PHP][3]. Instead of interpreting PHP directly, it uses a just-in-time (JIT) compiler to reach much higher throughput while staying compatible with existing PHP code. Facebook, which created HHVM, reported roughly a 9x gain in web request throughput and a 5x drop in memory use over the old PHP 5.2 + APC engine, and back in 2015 HHVM could run most of the popular PHP frameworks out of the box.
 
 > **Note:** This post is kept as a historical record from 2015. HHVM **dropped PHP support in version 4.0 (2019)** and now runs only [Hack][2], and CentOS 7 itself reached end-of-life on June 30, 2024. The steps below no longer apply to a current system. To speed up PHP today, run a recent **PHP 8.x** with [PHP-FPM](https://www.php.net/manual/en/install.fpm.php) and OPcache instead. The walkthrough is preserved as a snapshot of how HHVM was built and deployed at the time.
 
-### Prerequisites
+## Prerequisites
 
 Building HHVM from source is heavy. The final link step alone can eat well over a gigabyte of memory, so compile on a machine or VPS with **at least 2 GB of RAM**, ideally more. On a smaller instance the build either crawls or gets cut down by the OOM killer halfway through. Expect the whole compile to take anywhere from twenty minutes to over an hour depending on your CPU.
 
-### Prepare
+## Prepare
 
 We are not using `sudo` here because it makes the columns so long. Do it yourself or just be root here, for a short while.
 
@@ -55,7 +55,7 @@ One quirk: `glog-devel` installs its shared library under `/usr/lib64`, but HHVM
 ln -s /usr/lib64/libglog.so /usr/lib/libglog.so
 ```
 
-### Get the Source
+## Get the Source
 
 Clone the repository with `--recursive`. HHVM keeps several of its dependencies as Git submodules, and the build dies partway through if they aren't all checked out:
 
@@ -65,7 +65,7 @@ git clone https://github.com/facebook/hhvm -b master hhvm --recursive
 cd hhvm
 ```
 
-### Build HHVM
+## Build HHVM
 
 HHVM builds with CMake; the bundled `./configure` is just a thin wrapper around it, so call `cmake` directly. The three `-D` flags point the build at the ImageMagick libraries you installed from Remi; without them CMake either can't find ImageMagick or links the wrong version, and the build fails late, after `hphp_runtime_static`, which is a frustrating place to discover the problem. The `make -j` line runs one job per core plus one. This is by far the most time-consuming step, and on a 2 GB box those parallel jobs are also the most likely thing to exhaust your RAM, so lower the job count if `make` gets killed:
 
@@ -82,7 +82,7 @@ make -j$(($(nproc)+1)) # make with CORE_COUNT+1 threads, that would be fast. You
 sudo make install
 ```
 
-### Add HHVM to Services
+## Add HHVM to Services
 
 CentOS 7 ships with systemd, so register HHVM as a unit. Save the following to `/usr/lib/systemd/system/hhvm.service`:
 
@@ -112,7 +112,7 @@ systemctl start hhvm
 systemctl status hhvm
 ```
 
-### Configure HHVM
+## Configure HHVM
 
 HHVM reads its settings from the three files the unit references. First create the directories it writes logs and runtime state into, owned by the same `nginx` user the service runs as:
 
@@ -189,7 +189,7 @@ memory_limit = 400M
 post_max_size = 50M
 ```
 
-### Point Nginx at HHVM
+## Point Nginx at HHVM
 
 HHVM is now listening on FastCGI port 9001, but nothing is sending it requests yet. The last step is to tell nginx to hand off PHP files to HHVM instead of serving them as plain text. Add a `location` block to your server config:
 
@@ -203,7 +203,7 @@ location ~ \.(hh|php)$ {
 
 Reload nginx with `systemctl reload nginx`, then drop a `phpinfo()` page somewhere and load it. You should see HHVM identified as the engine, confirming requests are running through the JIT rather than stock PHP.
 
-### Reference
+## Reference
 
   * [Building and installing HHVM on CentOS 7.x (HHVM wiki)](https://github.com/facebook/hhvm/wiki/Building-and-installing-hhvm-on-CentOS-7.x)
 

@@ -19,7 +19,7 @@ A database transaction is an all-or-nothing unit of work: either every statement
 
 > **Note:** This tutorial has been **updated for Spring 7 and MyBatis 3.5** (using `mybatis-spring` 4.0, Jakarta EE, and Java 17). It was originally written in 2015 for Spring 4.1 and the `javax.*` servlet API. The configuration below now uses the `jakarta.*` namespace and a HikariCP data source, and the example finally delivers a transaction that actually rolls back. We keep XML configuration and `web.xml` so the wiring stays explicit; if you want, the same beans translate directly to a `@Configuration` class.
 
-### Project Architecture
+## Project Architecture
 
 Before the configuration, here is the map. The project splits into four packages, each a single layer:
 
@@ -32,7 +32,7 @@ Before the configuration, here is the map. The project splits into four packages
 
 Requests flow top-down (`controller` → `service` → `mapper` → database); each layer only talks to the one below it.
 
-### Maven Dependencies
+## Maven Dependencies
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -108,7 +108,7 @@ Requests flow top-down (`controller` → `service` → `mapper` → database); e
 
 Two things changed from the original 2015 dependency list. First, `mybatis-spring` 4.0 requires Spring 7 and Java 17, so the whole stack moves to the `jakarta.*` namespace. Second, the connection pool is now [HikariCP](https://github.com/brettwooldridge/HikariCP) instead of Druid. HikariCP needs only a handful of properties, and it avoids dragging a `javax.servlet` monitoring servlet into a Jakarta container. The old AspectJ dependencies are gone too: declarative transactions use Spring's proxy-based AOP, which needs nothing extra.
 
-### Web Application Descriptor
+## Web Application Descriptor
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -137,7 +137,7 @@ Two things changed from the original 2015 dependency list. First, `mybatis-sprin
 
 Note the namespace: it moved from `java.sun.com/xml/ns/javaee` to `jakarta.ee/xml/ns/jakartaee`, and the descriptor version is now `6.0`. The original loaded the same XML file twice (once as the root context via `ContextLoaderListener`, once as the servlet context). For a single-servlet app that is needless, so here one `DispatcherServlet` owns the only context.
 
-### Spring Configuration
+## Spring Configuration
 
 This file is where the integration actually happens. It lives at `/WEB-INF/dispatcher-servlet.xml`:
 
@@ -218,7 +218,7 @@ jdbc.password=
 jdbc.maxPoolSize=10
 ```
 
-### Database Schema
+## Database Schema
 
 The original table had `AUTO_INCREMENT=1` on a column that was never declared auto-incrementing, and no key at all. Here it is corrected, with a `UNIQUE` constraint on `username` that the transaction demo relies on:
 
@@ -237,7 +237,7 @@ INSERT INTO voj_users (username, password, email)
 VALUES ('alice', 'secret', 'alice@voj.test');
 ```
 
-### The Model
+## The Model
 
 A plain Java object, one field per column:
 
@@ -258,7 +258,7 @@ public class User implements Serializable {
 }
 ```
 
-### The Mapper
+## The Mapper
 
 The mapper is a bare interface; MyBatis generates the implementation. Annotations carry the SQL, and `@Options(useGeneratedKeys = true)` writes the new primary key back onto the object after an insert:
 
@@ -290,7 +290,7 @@ public interface UserMapper {
 }
 ```
 
-### The Service
+## The Service
 
 The service is where transactions live. `registerAll` inserts a whole batch inside one `@Transactional` method:
 
@@ -331,7 +331,7 @@ public class UserService {
 
 By default Spring rolls back only on unchecked exceptions (`RuntimeException` and `Error`). A duplicate key surfaces as Spring's `DataIntegrityViolationException`, which is unchecked, so the rollback happens automatically. If you want to roll back on a checked exception too, add `@Transactional(rollbackFor = ...)`.
 
-### The Controller
+## The Controller
 
 The controller injects the service and exposes two endpoints: the homepage, and the rollback demo below. Note the modern `@GetMapping`, and that `@Autowired` is now imported (the original snippet used it without importing it):
 
@@ -397,7 +397,7 @@ public class DefaultController {
 }
 ```
 
-### Seeing the Transaction Roll Back
+## Seeing the Transaction Roll Back
 
 This is the payoff the intro promised. Visit `http://localhost:8080/voj/demo/rollback`. The batch tries to insert `carol` (valid) and then `alice` (a duplicate username). The second insert throws, and you get:
 
@@ -407,15 +407,15 @@ rows before=1, after=1 -> rolled back (DataIntegrityViolationException)
 
 The row count is unchanged. `carol` was a perfectly valid insert, but because she shared a transaction with the failing `alice`, Spring discarded her too. That is atomicity in action, and you did not write a single line of commit or rollback code. Remove the duplicate `alice` from the batch and rerun: the count goes up, and the outcome reads `committed`.
 
-### Running the Application
+## Running the Application
 
 Build the WAR with `mvn package` and deploy it to Tomcat 11+ (Jakarta EE 11, Servlet 6.1, which is what Spring 7 targets). Visiting the homepage at `http://localhost:8080/voj` renders the seeded user in `index.jsp`, and `/demo/rollback` exercises the transaction.
 
-### Conclusion
+## Conclusion
 
 The whole integration comes down to one idea: give MyBatis and Spring's transaction manager the same `DataSource`, and Spring's declarative transactions cover your mapper calls for free. From here you would split the configuration into JSP views and real forms, add more mappers, and move long SQL out of annotations into XML mapper files. The full setup powers [Verwandlung Online Judge](https://github.com/hzxie/voj), if you want to see it in a larger project.
 
-### References
+## References
 
   * [MyBatis 3 Reference Documentation](https://mybatis.org/mybatis-3/)
   * [MyBatis-Spring Reference Documentation](https://mybatis.org/spring/)

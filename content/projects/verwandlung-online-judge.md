@@ -18,7 +18,7 @@ tags:
 {{< badge-github repo="hzxie/voj" >}}
 {{< badge-link url="https://verwandlung.org" icon="fas fa-globe" label="Live" value="verwandlung.org" >}}
 
-##### Introduction
+## Introduction
 
 An **Online Judge (OJ)** is a web-based system used in competitive programming. It presents algorithmic problems, accepts code submissions in various languages, automatically compiles and runs the code against hidden test cases, and immediately tells the user whether their solution is correct, all without any human involvement in the grading process. Platforms like LeetCode and Codeforces are well-known examples.
 
@@ -28,7 +28,7 @@ The name **Verwandlung** traces back through a chain of references: LinkedIn's d
 
 I shared a more detailed write-up of the design on Zhihu: [如何实现一个在线评测系统（Online Judge）？](https://www.zhihu.com/question/36846768/answer/482083568) and [Online Judge 系统是怎么判断用户提交的代码是否正确运行的？](https://www.zhihu.com/question/20343652/answer/94145691).
 
-##### Architecture
+## Architecture
 
 The system is split into two independent modules: **Web** and **Judge Worker**, connected through an ActiveMQ message queue.
 
@@ -38,7 +38,7 @@ The system is split into two independent modules: **Web** and **Judge Worker**, 
 
 ![Architecture](/projects/Verwandlung/Software-Architecture.webp)
 
-##### Cross-Platform Support
+## Cross-Platform Support
 
 Cross-platform judging is the core technical challenge of the project. Each judge worker runs untrusted submissions through a thin JNI layer that calls native OS facilities directly, so everything above that OS boundary stays in pure Java and the same codebase compiles and runs on both platforms without modification.
 
@@ -51,10 +51,10 @@ Crucially, execution time is now measured as the **CPU time the submission itsel
 
 On Linux, the worker can alternatively delegate to [isolate](https://github.com/ioi/isolate) (the sandbox used by the International Olympiad in Informatics), which layers on cgroups v2 resource control and filesystem isolation, recommended for production deployments.
 
-##### Real-Time Results
+## Real-Time Results
 
 Rather than waiting for all test cases to finish before showing a verdict, Verwandlung streams results back one test case at a time using **[Server-Sent Events (SSE)](/2015/06/use-server-sent-events-in-spring-mvc/)**. As the judge worker finishes each test case, it posts a result message back onto the ActiveMQ queue. The web server listens on the same queue and immediately forwards each message to the waiting browser, so users see their results appear progressively.
 
-##### Screenshots
+## Screenshots
 
 {{< gallery width="col-12" urls="/projects/Verwandlung/Verwandlung-01.webp,/projects/Verwandlung/Verwandlung-02.webp,/projects/Verwandlung/Verwandlung-03.webp,/projects/Verwandlung/Verwandlung-04.webp,/projects/Verwandlung/Verwandlung-05.webp,/projects/Verwandlung/Verwandlung-06.webp,/projects/Verwandlung/Verwandlung-07.webp" >}}

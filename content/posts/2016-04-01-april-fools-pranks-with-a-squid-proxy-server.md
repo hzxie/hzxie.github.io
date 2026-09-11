@@ -12,7 +12,7 @@ tags:
   - OpenWRT
 ---
 
-### Introduction
+## Introduction
 
 Note: This guide was tested using Ubuntu Server 14.04.4 LTS.
 
@@ -22,17 +22,17 @@ The process uses a transparent proxy, web server, and script to flip the images.
 
 In this guide the OpenWrt router stays the gateway, but because it's too underpowered to process the images, it transparently forwards all HTTP traffic to a separate Ubuntu machine that runs Squid, Nginx, and the flip script.
 
-### Setting up the Proxy
+## Setting up the Proxy
 
 The proxy used in this guide is Squid v3.3.8. The IP of this server is 192.168.113.253.
 
-#### Installation
+### Installation
 
 ```bash
 sudo apt-get install squid
 ```
 
-#### Configuration
+### Configuration
 
 Edit the configuration file located in `/etc/squid3/squid.conf`.
 
@@ -61,17 +61,17 @@ redirect_children 200
 
 Note: In later Squid releases, `redirect_program`, `redirect_children`, and `redirect_rewrites_host_header` were renamed to `url_rewrite_program`, `url_rewrite_children`, and `url_rewrite_host_header`. Use those names if you're on a newer version than 3.3.8.
 
-### Setting up the Web Server
+## Setting up the Web Server
 
 In this section, Nginx will be installed on your computer. You can install Apache if you'd like to.
 
-#### Installation
+### Installation
 
 ```bash
 sudo apt-get install nginx
 ```
 
-#### Configuration
+### Configuration
 
 Since Squid runs with the user `proxy`, Nginx should also run with the same user in order to serve the images. So we need to change the first line in the file located in `/etc/nginx/nginx.conf`.
 
@@ -89,7 +89,7 @@ sudo chmod 775 /usr/share/nginx/html/april-fool
 
 Restart Nginx after you complete the steps above.
 
-### Setting up the Image Script
+## Setting up the Image Script
 
 Install libwww-perl and imagemagick with the following command:
 
@@ -178,7 +178,7 @@ After editing this file, restart the Squid server with the following command:
 sudo service squid3 restart
 ```
 
-### Setting up Routing on the Proxy Machine
+## Setting up Routing on the Proxy Machine
 
 The OpenWrt router is the clients' gateway, but it's too underpowered to download and flip the images itself, so it forwards all HTTP traffic to this Ubuntu machine. Run the following commands on the Ubuntu machine so it forwards that traffic and hands it to Squid:
 
@@ -199,7 +199,7 @@ sudo iptables -t nat -A POSTROUTING -j MASQUERADE
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 3128
 ```
 
-### Setting up Routing on the OpenWrt Router
+## Setting up Routing on the OpenWrt Router
 
 The router is the gateway for the 192.168.1.0/24 LAN, reachable at 192.168.1.1. Because it isn't powerful enough to flip the images itself, all we do here is redirect the clients' HTTP traffic to the Squid server at 192.168.113.253. So we need to set up iptables on the router.
 
@@ -233,7 +233,7 @@ That's it, you're done, enjoy. Here's the screenshot XD.
 
 ![Flipped image][1] 
 
-### Cleaning Up
+## Cleaning Up
 
 You will end up with a lot of images in your `/usr/share/nginx/html/april-fool` directory. Simply add this to your /etc/crontab file:
 
@@ -243,7 +243,7 @@ You will end up with a lot of images in your `/usr/share/nginx/html/april-fool` 
 
 This will clear the /usr/share/nginx/html/april-fool/ directory every 10 minutes.
 
-### Reference
+## Reference
 
   * [Pete's original Upside-Down-Ternet](http://www.ex-parrot.com/pete/upside-down-ternet.html)
   * [Ubuntu Community: Upside-Down-Ternet HowTo](https://help.ubuntu.com/community/Upside-Down-TernetHowTo)

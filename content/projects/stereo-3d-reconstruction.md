@@ -1,5 +1,6 @@
 ---
 title: Stereo 3D Reconstruction
+subtitle: 'Toward 3D Object Reconstruction from Stereo Images'
 slug: stereo-3d-reconstruction
 author: Haozhe Xie
 type: project
@@ -17,8 +18,6 @@ tags:
 - Point Cloud
 ---
 
-#### Toward 3D Object Reconstruction from Stereo Images
-
 Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Xiaojun Tong, Wenxiu Sun
 
 {{< badge-arxiv id="1910.08223" >}}
@@ -26,7 +25,7 @@ Haozhe Xie, Hongxun Yao, Shangchen Zhou, Shengping Zhang, Xiaojun Tong, Wenxiu S
 
 ![Teaser](/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Overview.webp)
 
-##### Abstract
+## Abstract
 
 Inferring the complete 3D shape of an object from an RGB image has shown impressive results, however, existing methods rely primarily on recognizing the most similar 3D model from the training set to solve the problem. These methods suffer from poor generalization and may lead to low-quality reconstructions for unseen objects. Nowadays, stereo cameras are pervasive in emerging devices such as dual-lens smartphones and robots, which enables the use of the two-view nature of stereo images to explore the 3D structure and thus improve the reconstruction performance. In this paper, we propose a new deep learning framework for reconstructing the 3D shape of an object from a pair of stereo images, which reasons about the 3D structure of the object by taking bidirectional disparities and feature correspondences between the two views into account. Besides, we present a large-scale synthetic benchmarking dataset, namely StereoShapeNet, containing 1,052,976 pairs of stereo images rendered from ShapeNet along with the corresponding bidirectional depth and disparity maps. Experimental results on the StereoShapeNet benchmark demonstrate that the proposed framework outperforms the state-of-the-art methods.
 
@@ -56,6 +55,6 @@ Inferring the complete 3D shape of an object from an RGB image has shown impress
 {{% /column %}}
 {{% /row %}}
 
-##### License
+## License
 
 This project is open sourced under MIT license.

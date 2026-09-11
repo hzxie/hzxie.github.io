@@ -23,7 +23,7 @@ This is where the **CFFI** half of the title comes in. A *Foreign Function Inter
 
 The running example is a color transform for data augmentation (per-channel color scaling plus brightness, contrast, and gamma), applied entirely on the GPU.
 
-### How the pieces fit together
+## How the pieces fit together
 
 Before writing any code, it helps to see how the parts relate. A CFFI CUDA extension is built in three layers, plus some build glue:
 
@@ -55,7 +55,7 @@ The project layout looks like this:
 
 At runtime the call path is: Python → `color_transform_cuda` (C) → `color_transform_cuda_kernel` (CUDA host code) → `color_augmentation` (the device kernel that runs on every pixel). We will build it in that order, starting from the build script.
 
-### Create the Build Script
+## Create the Build Script
 
 `build.py` is the recipe the FFI follows to turn our sources into an importable module. Note that it does **not** compile the CUDA itself; it compiles the C interface and links against the CUDA object that `nvcc` produced earlier (we get to that in the final step).
 
@@ -100,7 +100,7 @@ A few things worth pointing out:
 - `extra_objects` points at `build/augmentation_cuda_kernel.o`, the precompiled CUDA kernel. This is the link that joins the two halves of the build.
 - `name='_ext.augmentation'` is where the compiled module lands, which is why, later on, we `import augmentation` from the `_ext` folder.
 
-### Create the CUDA Interface
+## Create the CUDA Interface
 
 This file is the FFI boundary: the signature of `color_transform_cuda` here is exactly what becomes callable from Python. Its job is pure marshalling (turning PyTorch tensors into the raw pointers the kernel expects) and nothing more. We name it `augmentation_cuda.c`.
 
@@ -153,7 +153,7 @@ int color_transform_cuda(THCudaTensor* input, THCudaTensor* output,
     float contrast, float gamma);
 ```
 
-### Create the CUDA Core
+## Create the CUDA Core
 
 The file `augmentation_cuda_kernel.cu` holds the actual GPU code, and it comes in two halves: a host-side launcher (`color_transform_cuda_kernel`, ordinary CPU code that configures and starts the GPU work) and the device-side kernel (`color_augmentation`, the code each GPU thread runs).
 
@@ -281,7 +281,7 @@ int color_transform_cuda_kernel(float* input, float* output, int n_channels, int
     float color_r, float color_g, float color_b, float brightness, float contrast, float gamma);
 ```
 
-### Build &amp; Run
+## Build &amp; Run
 
 With every source in place, the build is the two-step process the architecture implied: compile the CUDA kernel with `nvcc` into an object file, then let `build.py` compile the C interface and link that object in.
 
@@ -333,7 +333,7 @@ from data_augmentation import Augmentation
 output = Augmentation().color_transform(input, rnd)
 ```
 
-### References
+## References
 
   * https://github.com/chrischoy/pytorch-custom-cuda-tutorial/
   * https://developer.nvidia.com/how-to-cuda-python

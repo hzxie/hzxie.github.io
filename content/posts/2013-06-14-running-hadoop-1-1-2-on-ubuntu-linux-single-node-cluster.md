@@ -25,9 +25,9 @@ Ubuntu 13.04
 
 Apache Hadoop 1.1.2 (Released on February 15th, 2013)
 
-### Prerequisites
+## Prerequisites
 
-#### Oracle Java 7
+### Oracle Java 7
 
 Hadoop requires a working Java 1.5+ (aka Java 5) installation. In this tutorial, I will describe the installation of Java 1.7.0 Update 21.
 
@@ -56,7 +56,7 @@ Java(TM) SE Runtime Environment (build 1.7.0_21-b11)
 Java HotSpot(TM) Server VM (build 23.21-b01, mixed mode)
 ```
 
-#### Configuring SSH
+### Configuring SSH
 
 Hadoop requires SSH access to manage its nodes, i.e. remote machines plus your local machine if you want to use Hadoop on it (which is what we want to do in this short tutorial). For our single-node setup of Hadoop, we, therefore, need to configure SSH access to localhost for the user you use on the system.
 
@@ -102,19 +102,19 @@ If the SSH connect should fail, these general tips might help:
   * Enable debugging with `ssh -vvv localhost` and investigate the error in detail.
   * Check the SSH server configuration in `/etc/ssh/sshd_config`, in particular, the options `PubkeyAuthentication` (which should be set to `yes`) and `AllowUsers` (if this option is active, add the `hduser` user to it). If you made any changes to the SSH server configuration file, you can force a configuration to reload with `sudo /etc/init.d/ssh reload`.
 
-### Hadoop
+## Hadoop
 
-#### Installation
+### Installation
 
 [Download Hadoop][3] from the [Apache Download Mirrors][3] and extract the contents of the Hadoop package to a location of your choice. I picked `/opt/hadoop`.
 
-#### Update $HOME/.bashrc
+### Update $HOME/.bashrc
 
 ```bash
 export HADOOP_PREFIX=/opt/hadoop
 ```
 
-### Excursus: Hadoop Distributed File System (HDFS)
+## Excursus: Hadoop Distributed File System (HDFS)
 
 Before we continue let us briefly learn a bit more about Hadoop’s distributed file system.
 
@@ -122,7 +122,7 @@ Before we continue let us briefly learn a bit more about Hadoop’s distributed 
 >
 > — [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)
 
-#### Configuration
+### Configuration
 
 Our goal in this tutorial is a single-node setup of Hadoop. More information of what we do in this section is available on the [Hadoop Wiki][4].
 
@@ -193,7 +193,7 @@ In file `conf/hdfs-site.xml`:
 
 See [Getting Started with Hadoop][4] and the documentation in [Hadoop’s API Overview][6] if you have any questions about Hadoop’s configuration options.
 
-#### Formatting the HDFS filesystem via the NameNode
+### Formatting the HDFS filesystem via the NameNode
 
 The first step to starting up your Hadoop installation is formatting the Hadoop filesystem which is implemented on top of the local filesystem of your “cluster” (which includes only your local machine if you followed this tutorial). You need to do this the first time you set up a Hadoop cluster.
 
@@ -237,7 +237,7 @@ SHUTDOWN_MSG: Shutting down NameNode at XieHaozhe-Think/127.0.1.1
 ************************************************************/
 ```
 
-#### Starting your single-node cluster
+### Starting your single-node cluster
 
 Run the command:
 
@@ -269,7 +269,7 @@ hzxie@XieHaozhe-Think:/opt/hadoop/bin$ jps
 4755 JobTracker
 ```
 
-#### Stopping your single-node cluster
+### Stopping your single-node cluster
 
 Run the command
 
@@ -290,7 +290,7 @@ localhost: stopping datanode
 localhost: stopping secondarynamenode
 ```
 
-### Hadoop Web Interfaces
+## Hadoop Web Interfaces
 
 Hadoop comes with several web interfaces which are by default (see `conf/hadoop-default.xml`) available at these locations:
 
@@ -300,7 +300,7 @@ Hadoop comes with several web interfaces which are by default (see `conf/hadoop-
 
 These web interfaces provide concise information about what’s happening in your Hadoop cluster. You might want to give them a try.
 
-### Conclusion
+## Conclusion
 
 You now have a working single-node, pseudo-distributed Hadoop cluster running on HDFS. The natural next step is to run an actual MapReduce job against it; the classic WordCount example is a good place to start. Keep in mind that everything above targets the Hadoop 1.x line, so on a current 3.x release the daemons, ports, and configuration keys all differ (see the official guide below).
 

@@ -12,7 +12,7 @@ tags:
   - HTTP
 ---
 
-### What's HTTP?
+## What's HTTP?
 
 HTTP stands for Hypertext Transfer Protocol. It's the network protocol used to deliver virtually all files and other data (collectively called resources) on the World Wide Web, whether they're HTML files, image files, query results, or anything else.
 
@@ -22,7 +22,7 @@ A browser is an HTTP client: it sends requests to an HTTP server (a Web server),
 
 > **Note:** This article describes **HTTP/1.1**, still the best version to learn the protocol's fundamentals on. Since it was written, **HTTP/2** (2015) and **HTTP/3** (2022) have been standardized, and the spec moved from the original RFC 2616 to [RFC 9110–9112](https://www.rfc-editor.org/rfc/rfc9110) (2022). The verbs, status codes, headers, and caching rules below carry over to every version. HTTP/1.1 itself added persistent connections, chunked transfer-coding, and fine-grained caching headers over HTTP/1.0.
 
-### HTTP Actions
+## HTTP Actions
 
 URLs reveal the identity of the particular host with which we want to communicate, but the action that should be performed on the host is specified via HTTP verbs. Of course, there are several actions that a client would like the host to perform. HTTP has formalized on a few that capture the essentials that are universally applicable for all kinds of applications.
 
@@ -41,15 +41,15 @@ There are some lesser used verbs that HTTP also supports:
   * TRACE: used to retrieve the hops that a request takes to round trip from the server. Each intermediate proxy or gateway would inject its IP or DNS name into the Via header field. This can be used for diagnostic purposes.
   * OPTIONS: used to retrieve the server capabilities. On the client-side, it can be used to modify the request based on what the server can support.
 
-### Status Codes
+## Status Codes
 
 With URLs and verbs, the client can initiate requests to the server. In return, the server responds with status codes and message payloads. The status code is important and tells the client how to interpret the server response. The HTTP spec defines certain number ranges for specific types of responses:
 
-#### 1xx: Informational Messages
+### 1xx: Informational Messages
 
 This class of codes was introduced in HTTP/1.1 and is purely provisional. The server can send a Expect: 100-continue message, telling the client to continue sending the remainder of the request, or ignore if it has already sent it. HTTP/1.0 clients are supposed to ignore this header.
 
-#### 2xx: Successful
+### 2xx: Successful
 
 This tells the client that the request was successfully processed. **The most common code is 200 OK**. For a GET request, the server sends the resource in the message body. There are other less frequently used codes:
 
@@ -58,7 +58,7 @@ This tells the client that the request was successfully processed. **The most co
   * 205 Reset Content: indicates to the client to reset its document view.
   * 206 Partial Content: indicates that the response only contains partial content. Additional headers indicate the exact range and content expiration information.
 
-#### 3xx: Redirection
+### 3xx: Redirection
 
 This requires the client to take additional action. The most common use-case is to jump to a different URL in order to fetch the resource.
 
@@ -67,7 +67,7 @@ This requires the client to take additional action. The most common use-case is 
   * 303 See Other: the response to the request can be found at another URL and should be retrieved with a GET. It's typically used to redirect to a result page after a POST.
   * 304 Not Modified: the server has determined that the resource has not changed and the client should use its cached copy. This relies on the fact that the client is sending ETag (Entity Tag) information that is a hash of the content. The server compares this with its own computed ETag to check for modifications.
 
-#### 4xx: Client Error
+### 4xx: Client Error
 
 These codes are used when the server thinks that the client is at fault, either by requesting an invalid resource or making a bad request. **The most popular code in this class is 404 Not Found**, which I think everyone will identify with. 404 indicates that the resource is invalid and does not exist on the server. The other codes in this class include:
 
@@ -78,14 +78,14 @@ These codes are used when the server thinks that the client is at fault, either 
   * 405 Method Not Allowed: invalid HTTP verb used in the request line, or the server does not support that verb.
   * 409 Conflict: the server could not complete the request because the client is trying to modify a resource that is newer than the client's time-stamp. Conflicts arise mostly for PUT requests during collaborative edits on a resource.
 
-#### 5xx: Server Error
+### 5xx: Server Error
 
 This class of codes are used to indicate a server failure while processing the request. **The most commonly used error code is 500 Internal Server Error**. The others in this class are:
 
   * 501 Not Implemented: the server does not yet support the requested functionality.
   * 503 Service Unavailable: this could happen if an internal system on the server has failed or the server is overloaded. Typically, the server won't even respond and the request will timeout.
 
-### Request and Response Message Formats
+## Request and Response Message Formats
 
 Let's now look at the content of these messages. The HTTP specification states that a request or response message has the following generic structure:
 
@@ -109,7 +109,7 @@ A message can contain one or more headers, which fall into four groups:
 
 We'll look at request and response messages first, then at the headers shared between them.
 
-#### Request Messages
+### Request Messages
 
 The request message has the same general structure as above, except for the request line which looks like this:
 
@@ -167,7 +167,7 @@ request-header = Accept
 
 The _`Accept`_ prefixed headers indicate the acceptable media types, languages, and character sets for the client. `From`, `Host`, `Referer` and `User-Agent` identify details about the client that initiated the request. The `If-` prefixed headers are used to make a request more conditional, and the server returns the resource only if the condition matches. Otherwise, it returns a `304 Not Modified`. The condition can be based on a timestamp or an ETag (a hash of the entity).
 
-#### Response Messages
+### Response Messages
 
 The response message starts with a status line instead of a request line:
 
@@ -211,7 +211,7 @@ response-header = Accept-Ranges
   * `Location` is used when sending a redirection and contains the new URL.
   * `Server` identifies the server generating the message.
 
-#### General Headers
+### General Headers
 
 There are a few headers (general headers) that are shared by both request and response messages:
 
@@ -227,7 +227,7 @@ general-header = Cache-Control
                | Warning
 ```
 
-#### Entity Headers
+### Entity Headers
 
 Request and Response messages may also include entity headers to provide meta-information about the content (aka Message Body or Entity). These headers include:
 
@@ -244,13 +244,13 @@ entity-header = Allow
               | Last-Modified
 ```
 
-### Caching
+## Caching
 
 The browser cache helps pages load more quickly. The first time you load a web page, it is loaded straight from the web server; the browser then saves a copy of the page and all its images in a file on your machine. The next time you visit that page, your browser opens it from your hard drive rather than the server.
 
 Sometimes a stale cache shows an outdated page. When that happens, you can bypass the cache and force a fresh fetch by pressing <kbd>Ctrl</kbd> + <kbd>F5</kbd>, which adds two fields to the request headers: `Pragma: no-cache` and `Cache-Control: no-cache`. Which resources get cached, and for how long, is governed by a handful of headers.
 
-#### Cache-Control/Pragma
+### Cache-Control/Pragma
 
 This field is a command to control the cache in browsers and proxy servers. Here's the value of the fields:
 
@@ -265,13 +265,13 @@ Cache-Control can be supported in most browsers. It has higher priority, which m
 
 Pragma is similar to Cache-Control; it tells the servers not to use the cache.
 
-#### Expires
+### Expires
 
 The common format of Expires is Expires: Tue, 15 Jul 2014 15:23:33 GMT. When this time is exceeded, the cache will become invalid.
 
 If the cache is invalid, the browsers can not use this cache. They must send requests to the servers.
 
-#### Last-Modified/ETag
+### Last-Modified/ETag
 
 The field Last-Modified is used in the server to indicate when the resource was modified recently. For static resources, it will contain this field automatically. For dynamic resources, such as a Servlet, you can supply it through the getLastModified() method.
 
@@ -279,7 +279,7 @@ Usually, the response headers will contain Last-Modified field, telling the brow
 
 ETag serves the same purpose with finer granularity: the server assigns each resource an opaque identifier, and the browser sends it back in an If-None-Match header to ask whether its copy is still current. It is more precise than a timestamp, but computing it costs the server some extra work.
 
-### Tools to View HTTP Traffic
+## Tools to View HTTP Traffic
 
 Several tools let you inspect HTTP traffic directly:
 

@@ -16,7 +16,7 @@ tags:
 
 This post assumes you already know the basics of using a HashMap; if not, start with the official [Java docs](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html). The walkthrough below uses the pre-Java-8 source as its baseline; wherever Java 8+ changed the implementation, an inline _Note_ flags it.
 
-### What is Hashing
+## What is Hashing
 
 [Hashing](https://en.wikipedia.org/wiki/Hash_function) in its simplest form is a way to assign a unique code for any variable/object after applying any formula/algorithm to its properties. A true Hashing function must follow this rule:
 
@@ -24,7 +24,7 @@ This post assumes you already know the basics of using a HashMap; if not, start 
 
 _Note: All objects in java inherit a default implementation of hashCode() function defined in Object class. This function produces a hash code by typically converting the internal address of the object into an integer, thus producing different hash codes for all different objects._
 
-### About Entry Class
+## About Entry Class
 
 A map, by definition, is "an object that maps keys to values". So there must be some mechanism in HashMap to store these key-value pairs. It does this through an inner class Entry, which looks like this:
 
@@ -43,7 +43,7 @@ Surely Entry class has key and value mapping stored as attributes. Key has been 
 
 ![HashMap-Structure][1]
 
-### What put() method actually does
+## What put() method actually does
 
 Before going into put() method’s implementation, it is very important to learn that instances of the Entry class are stored in an array. HashMap class defines this variable as:
 
@@ -112,7 +112,7 @@ What if we add another value object with the same key as entered before. Logical
 
 In this way, HashMap ensures the uniqueness of keys.
 
-### How get() method works internally
+## How get() method works internally
 
 Now we have got the idea, of how key-value pairs are stored in HashMap. The next big question is: what happens when an object is passed in the get() method of HashMap? How the value object is determined?
 
@@ -156,7 +156,7 @@ public V get(Object key) {
 
 Above code is same as put() method till if (e.hash == hash && ((k = e.key) == key || key.equals(k))), after this simply value object is returned.
 
-### Load Factor and Resizing
+## Load Factor and Resizing
 
 ```java
 /**
@@ -180,13 +180,13 @@ Hence to avoid rehashing the data structure as elements grow it is the **best pr
 
 _Note (Java 8+): This infinite-loop scenario is specific to the pre-Java-8 resize logic. Java 8 rewrote `resize()` to split each bucket into a "low" and "high" list while preserving the original insertion order (instead of reversing it via head insertion), which eliminates the cyclic-linked-list problem. **HashMap is still not thread-safe**; however, concurrent writes can lose updates or corrupt state, so use `ConcurrentHashMap` for multi-threaded access._
 
-### HashTable and ConcurrentHashMap
+## HashTable and ConcurrentHashMap
 
 This is another question which is getting popular due to the increasing popularity of ConcurrentHashMap. Since we know Hashtable is synchronized but ConcurrentHashMap provides better concurrency by only locking the portion of the map determined by concurrency level. ConcurrentHashMap was introduced as an alternative to HashTable and can be used in place of it, but HashTable provides stronger thread safety than ConcurrentHashMap.
 
 ConcurrentHashMap does not allow null keys or null values while HashMap allows null keys.
 
-### References
+## References
 
   * [How HashMap Works in Java – HowToDoInJava](https://howtodoinjava.com/java/collections/hashmap/how-hashmap-works-in-java/)
   * [HashMap Internal Implementation – DZone](https://dzone.com/articles/hashmap-internal)

@@ -1,5 +1,6 @@
 ---
 title: CityDreamer4D
+subtitle: 'Compositional Generative Model of Unbounded 4D Cities'
 slug: city-dreamer-4d
 author: Haozhe Xie
 type: project
@@ -19,8 +20,6 @@ tags:
 
 {{% row %}}
 {{% column class="col-lg-10 col-md-9 col-8" %}}
-#### Compositional Generative Model of Unbounded 4D Cities
-
 [Haozhe Xie](https://infinitescript.com), [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
 
 S-Lab, Nanyang Technological University
@@ -40,11 +39,11 @@ S-Lab, Nanyang Technological University
 
 {{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
 
-##### Spotlight Video
+## Spotlight Video
 
 {{< youtube PF6W0Nd27Tk >}}
 
-##### Abstract
+## Abstract
 
 3D scene generation has garnered growing attention in recent years and has made significant progress.
 Generating 4D cities is more challenging than 3D scenes due to the presence of structurally complex, visually diverse objects like buildings and vehicles, and heightened human sensitivity to distortions in urban environments.
@@ -106,12 +105,12 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
     })
 </script>
 
-##### Related Works
+## Related Works
 
 - [CityDreamer: Compositional Generative Model of Unbounded 3D Cities](city-dreamer.md)
 - [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation](gaussian-city.md)
 
-##### Acknowledgments
+## Acknowledgments
 
 This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOET2EP20221- 0012, MOE-T2EP20223-0002), and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
 

@@ -16,7 +16,7 @@ Tornado is one of the most popular web frameworks for Python, which is based on 
 
 > **Note:** This post has been **updated for modern Tornado (6.x)**, which runs on Python 3 and is built around native `async`/`await` coroutines. It was originally written for Tornado 4 in 2017; since then the old `@tornado.web.asynchronous` decorator has been removed (in Tornado 6.0), and the `@tornado.gen.coroutine` + `yield` style is no longer recommended.
 
-### The Problem: A Blocking Handler Freezes Everything
+## The Problem: A Blocking Handler Freezes Everything
 
 For example, this is the wrong way of writing a handler:
 
@@ -42,7 +42,7 @@ class ComplexHandler(tornado.web.RequestHandler):
 
 Note that `time.sleep(5)` blocks the entire event loop. Tornado runs every handler on a single thread and processes one callback at a time, so while `get_complex_result()` is sleeping, *nothing else runs*, not even an unrelated request to `MainHandler`. You can observe this by firing two requests at once: the second one only begins after the first returns, roughly five seconds later. This is exactly the trap the [Asynchronous and non-Blocking I/O](https://www.tornadoweb.org/en/stable/guide/async.html) guide warns about: a single slow call drags down the whole server.
 
-### The Fix: Native `async` / `await` Coroutines
+## The Fix: Native `async` / `await` Coroutines
 
 The solution is to write the handler as a native coroutine with `async` / `await`.
 
@@ -64,7 +64,7 @@ class ComplexHandler(tornado.web.RequestHandler):
 
 When the coroutine hits `await asyncio.sleep(5)`, it *suspends* itself and hands control back to the event loop, which is then free to serve other requests; once the five seconds elapse, the loop resumes the coroutine right where it left off. As a result, the application can handle requests in `MainHandler` and `ComplexHandler` simultaneously.
 
-### Blocking Libraries: Offload to a Thread Pool
+## Blocking Libraries: Offload to a Thread Pool
 
 There is one important caveat, though: `await` is not magic. It only helps when the thing you await is itself non-blocking. Writing `await time.sleep(5)` would not even work (`None` is not awaitable), and calling a blocking library inside an `async def` handler still freezes the whole loop. Many third-party packages (synchronous database drivers, `requests`, heavy file or CPU work) simply have no async-aware version. For those, a `ThreadPoolExecutor` lets you push the blocking call off the event loop's thread.
 
@@ -95,7 +95,7 @@ class ComplexHandler(tornado.web.RequestHandler):
 
 Keep in mind that threads sidestep blocking I/O but not CPU-bound work: because of Python's GIL, only one thread executes Python bytecode at a time. The thread-pool trick is therefore ideal for I/O-bound blocking calls (network, disk, a synchronous DB driver) and far less useful for heavy computation, which is better moved to a separate process.
 
-### References
+## References
 
   * [Coroutines and concurrency (Tornado User's Guide)](https://www.tornadoweb.org/en/stable/guide/coroutines.html)
   * [`tornado.concurrent`: Work with `Future` objects](https://www.tornadoweb.org/en/stable/concurrent.html)

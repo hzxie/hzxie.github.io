@@ -24,7 +24,7 @@ In this tutorial we build the smallest useful Spring MVC application: a controll
   * Tomcat 11 (Jakarta EE 11, Servlet 6.1)
   * Maven 3.9
 
-### Creating the Project
+## Creating the Project
 
 Spring MVC needs no IDE-specific tooling: a plain Maven web project is enough. Generate one with the webapp archetype:
 
@@ -40,7 +40,7 @@ mvn archetype:generate \
 
 This lays out the standard web project: a `pom.xml`, `src/main/webapp/WEB-INF/web.xml`, and an `index.jsp`. Import it into any IDE (IntelliJ IDEA, Eclipse, VS Code) as a Maven project, or stay on the command line; the rest of this tutorial only touches files, not menus.
 
-### Maven Dependencies
+## Maven Dependencies
 
 Replace the generated dependency list with the following `pom.xml`:
 
@@ -86,7 +86,7 @@ Replace the generated dependency list with the following `pom.xml`:
 
 The whole app needs exactly one Spring dependency. `spring-webmvc` transitively brings in `spring-core`, `spring-web` and `spring-context`, so the original list of four separate Spring artifacts collapses to one. The Servlet API is marked `provided` because Tomcat supplies it at runtime. Bundling it into the WAR would clash with the container's own copy. Everything now targets the `jakarta.*` namespace, the single biggest change since 2014, when Spring still built on `javax.servlet`.
 
-### Web Application Descriptor
+## Web Application Descriptor
 
 `web.xml` is the servlet container's entry point. Put this at `src/main/webapp/WEB-INF/web.xml`:
 
@@ -117,7 +117,7 @@ The whole app needs exactly one Spring dependency. `spring-webmvc` transitively 
 
 Two things changed from the 2014 version. The namespace moved from `java.sun.com/xml/ns/javaee` to `jakarta.ee/xml/ns/jakartaee`, and the descriptor version is now `6.0`. And rather than register a `ContextLoaderListener` plus a servlet that loaded the same XML twice, a single `DispatcherServlet` owns the only application context; for a one-servlet app the root context was always redundant. `<load-on-startup>1</load-on-startup>` builds that context when Tomcat starts instead of on the first request, and mapping the servlet to `/` makes it the front controller for the whole app.
 
-### Spring Configuration
+## Spring Configuration
 
 This file configures the `DispatcherServlet`'s context. It lives at `/WEB-INF/dispatcher-servlet.xml`:
 
@@ -149,7 +149,7 @@ This file configures the `DispatcherServlet`'s context. It lives at `/WEB-INF/di
 
 `<context:component-scan>` tells Spring to scan the controller package and register any `@Controller` it finds, so you never declare controllers as beans by hand. `<mvc:annotation-driven>` switches on the annotation-based programming model (`@GetMapping`, `@RequestParam` and friends), which is best made explicit. The `InternalResourceViewResolver` turns the name a controller returns into a real file: return `"helloworld"` and it renders `/WEB-INF/views/helloworld.jsp`. Note that the schema URLs are now unversioned `https` links, so the same configuration keeps validating as you bump Spring.
 
-### The Controller
+## The Controller
 
 Spring has supported annotation-based controllers since Spring 3, so the controller is a plain class with a couple of annotations. This one echoes back a request parameter:
 
@@ -176,7 +176,7 @@ public class HelloWorldController {
 
 `@Controller` marks the class so component-scan picks it up. `@GetMapping("/hello")` maps HTTP GET requests for `/hello` to this method. It is the modern shorthand for the original `@RequestMapping("/hello")`, which matched every HTTP method indiscriminately. `@RequestParam` binds the query-string parameter `name` onto the argument; `required = false` plus a `defaultValue` means `/hello` with no parameter still works and greets the world. The method puts `name` on the `Model` and returns the view name `helloworld`, which the resolver expands to `helloworld.jsp`.
 
-### The View
+## The View
 
 The view lives at `src/main/webapp/WEB-INF/views/helloworld.jsp`:
 
@@ -196,7 +196,7 @@ The view lives at `src/main/webapp/WEB-INF/views/helloworld.jsp`:
 
 `${name}` is an EL expression that reads the `name` attribute the controller put on the model. Keeping JSPs under `WEB-INF` means the container won't serve them directly; they're only reachable through the controller. On Tomcat 11 these are Jakarta Pages, but the page directive and EL syntax are unchanged from the JSP you would have written in 2014.
 
-### Running the Application
+## Running the Application
 
 Build the WAR:
 
@@ -214,11 +214,11 @@ greets you by name, while `http://localhost:8080/spring/hello` falls back to the
 
 ![Hello World greeting rendered by Spring MVC][1]
 
-### Conclusion
+## Conclusion
 
 A dozen lines of XML and a four-line controller are all Spring MVC needs to turn an HTTP request into a rendered page. Every larger application keeps the same shape (a `DispatcherServlet` out front, beans discovered by component-scan, a view resolver mapping names to templates) and grows by adding controllers, services, and richer views. From here you might swap the JSP for Thymeleaf, return JSON with `@RestController`, or move the XML into a `@Configuration` class once the wiring feels familiar.
 
-### References
+## References
 
   * [Spring Web MVC: DispatcherServlet](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html)
   * [Spring Web MVC: Mapping Requests](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html)

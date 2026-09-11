@@ -14,7 +14,7 @@ tags:
 
 Over the past few days, I attempted to set up 802.1X authentication on Arch Linux, a wired identity authentication protocol widely used in enterprise environments and well-supported on Windows and Ubuntu. However, when it came to Arch Linux, a series of strange issues emerged. To make matters more interesting, the machine in question has two onboard NICs, a Realtek `r8169` and an Intel `e1000e`, and each ended up causing a different kind of trouble: the former during authentication, the latter during DHCP. This post will detail the problems I encountered and the debugging process.
 
-### WPA-Supplicant for 802.1X Authentication
+## WPA-Supplicant for 802.1X Authentication
 
 On Arch Linux, 802.1X authentication is handled by `wpa_supplicant`. To begin, you need to test your protocol configuration and user credentials by manually running `wpa_supplicant`. If you haven’t installed it yet, use the following command:  
 
@@ -56,7 +56,7 @@ EAPOL: Supplicant port status: Authorized
 EAPOL authentication completed - result=SUCCESS
 ```
 
-#### Troubleshooting
+### Troubleshooting
 
 Unfortunately, I wasn’t so lucky and encountered the following log. It would hang for a long time at `EAPOL: startWhen --> 0`, eventually followed by the message `EAP authentication failed`.
 
@@ -111,7 +111,7 @@ modprobe r8168
 
 However, this solution didn’t work for me. Downgrading to the Linux-LTS kernel was the only solution that worked.
 
-### Request for IP Address
+## Request for IP Address
 
 Once `wpa_supplicant` successfully authenticates, you can use `dhcpcd` to request an IP address from the DHCP server with the following command:  
 
@@ -163,7 +163,7 @@ supports-priv-flags: yes
 
 No matter what I tried, the `e1000e` would not obtain a lease from the NTU DHCP server, even though it worked fine behind a TP-Link router, so the NIC itself was healthy. After exhausting my patience, I gave up debugging it and simply swapped in a different NIC, which picked up an IP address from the NTU DHCP server right away.
 
-### Automatic Authentication
+## Automatic Authentication
 
 The procedure above can be automated with the following bash script, which handles authentication and IP address request automatically.
 
@@ -202,13 +202,13 @@ network:
 
 Run `netplan apply` to apply this configuration.
 
-### Conclusion
+## Conclusion
 
 - Use `wpa_supplicant` for 802.1X authentication.
 - If authentication or DHCP fails, check the compatibility of your NIC with the Linux kernel.
 - Use netplan to automate 802.1X authentication.
 
-### Afterthoughts
+## Afterthoughts
 
 I noticed that traffic on StackOverflow has significantly dropped since the launch of ChatGPT [^4]. It seems that defeating StackOverflow doesn’t mean creating the next StackOverflow. ChatGPT has certainly improved the speed of information retrieval. I was stuck for a long time with `wpa_supplicant`, but ChatGPT suggested that the issue might be with the NIC driver, which ultimately helped me resolve the problem.
 

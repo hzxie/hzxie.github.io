@@ -14,7 +14,7 @@ tags:
 
 Git is cryptographically secure, but it's not foolproof. If you take work from others on the internet and want to verify that commits are actually from a trusted source, Git can sign and verify work with GPG.
 
-### Generate a GPG Key
+## Generate a GPG Key
 
 To sign anything, you first need GPG installed and a personal key. Check whether you already have one:
 
@@ -36,7 +36,7 @@ If the list is empty, generate a key. On GPG 2.1 and later, `--full-generate-key
 gpg --full-generate-key   # "gpg --gen-key" on older versions
 ```
 
-### Tell Git to Sign with Your Key
+## Tell Git to Sign with Your Key
 
 Copy the ID of the key you want to use (here it is `3DBF9592`) and point Git at it:
 
@@ -47,7 +47,7 @@ git config --global commit.gpgsign true   # sign every commit automatically
 
 With `commit.gpgsign` enabled, Git signs your commits by default. You can also sign on demand with `git commit -S`, and sign a tag with `git tag -s`.
 
-### Add the Key to GitHub
+## Add the Key to GitHub
 
 Export the public key in ASCII-armored form:
 
@@ -59,7 +59,7 @@ Copy everything from `-----BEGIN PGP PUBLIC KEY BLOCK-----` to `-----END PGP PUB
 
 ![GitHub GPG settings](/2016/03/GitHub-GPG-Settings.webp)
 
-### Verify the Signature
+## Verify the Signature
 
 After committing, check the signature locally:
 
@@ -69,7 +69,7 @@ git log --show-signature -1
 
 Once the key is on your account, GitHub shows a green **Verified** badge next to every commit and tag whose signature it can match.
 
-### References
+## References
 
   * [Git Tools - Signing Your Work (Pro Git)](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work)
   * [Generating a new GPG key (GitHub Docs)](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key)

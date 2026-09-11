@@ -14,7 +14,7 @@ tags:
   - iOS
 ---
 
-### Background
+## Background
 
 On Valentine's day 2021 I put together a small static website, [Infinite Love](https://love.haozhexie.com), to hold a handful of pictures. Because it is static, adding a new photo means editing the source and redeploying, not something you want to do from your phone. So I set out to wrap it in an iOS app with a proper "new post" button.
 
@@ -30,7 +30,7 @@ By the end we'll have an app with three tabs (a scrollable **Story** feed that l
 
 Note: this tutorial is based on macOS 12.4, Xcode 13.4.1, and iOS 15.5, so some details may differ on newer versions.
 
-### Set up Environment in XCode
+## Set up Environment in XCode
 
   * Open Xcode and either click “Create a new Xcode project” in Xcode’s startup window, or choose File > New > Project.
   * In the template selector, select iOS as the platform, select the App template and then click Next.
@@ -38,11 +38,11 @@ Note: this tutorial is based on macOS 12.4, Xcode 13.4.1, and iOS 15.5, so some 
 
 For more information, please refer to [the official documentation](https://developer.apple.com/tutorials/swiftui/creating-and-combining-views).
 
-### User Interface Design with SwiftUI
+## User Interface Design with SwiftUI
 
-#### App Icon and Launch Screen 
+### App Icon and Launch Screen 
 
-##### App Icon
+#### App Icon
 
 Create the app icon at [App Icon Generator](https://appicon.co/#app-icon) and download the archive file containing different sizes of icons.
 
@@ -50,7 +50,7 @@ Open Assets in the left sidebar in the Xcode project and drag `Assets.xcassets` 
 
 ![XCode-Create-App-Icon][1] 
 
-##### Launch Screen
+#### Launch Screen
 
 To create the launch screen, add a new file to the project with Launch Screen as its template.
 
@@ -68,7 +68,7 @@ The image path can be set in the right sidebar. To make it fill every screen siz
 
 For more information, please refer to [the video](https://www.youtube.com/watch?v=Ey0_kbAeWKg).
 
-#### Views and Tab Bars (Bottom Navigation)
+### Views and Tab Bars (Bottom Navigation)
 
 In the iOS app, we create three views, named "`StoryView`", "`NewPostView`", and "`SettingsView`". The implementation is shown below.
 
@@ -94,7 +94,7 @@ struct SettingsView: View {
 
 To switch between views, we need to create a tab bar at the screen's bottom. There are two ways to create a tab bar. The one is to use the default one provided by Swift UI, and the other is to create a custom one. 
 
-##### Default Tab Bar
+#### Default Tab Bar
 
 {{% row %}}
 {{% column class="col-xl-9 col-md-8" %}}
@@ -131,7 +131,7 @@ The icon name in the button navigation can be found in the [SF Symbols](https://
 
 ![SwiftUI-SF-Symbols][5] 
 
-##### Custom Tab Bar
+#### Custom Tab Bar
 
 If we want to add a button in the center of the tab bar, we need to implement a custom tab bar. More explanation can be found in [this video](https://www.youtube.com/watch?v=v19fln0e_qQ).
 
@@ -247,7 +247,7 @@ struct CustomTabView: View {
 {{% /column %}}
 {{% /row %}}
   
-##### Custom Image List 
+#### Custom Image List 
 
 To display the image list in `StoryView`, we define a new class, named `Post`.
 
@@ -304,7 +304,7 @@ struct StoryView: View {
 {{% /column %}}
 {{% /row %}}
 
-### Deploy the App on Your iPhone
+## Deploy the App on Your iPhone
 
 There are several ways to deploy the app on an iPhone, depending on who you want to reach and whether you have a paid Apple Developer subscription.
 
@@ -317,13 +317,13 @@ For non-market app distribution, you can simply connect your iPhone to your Mac 
 
 ![XCode-Non-Market-Distribution][6] 
 
-### Closing Thoughts
+## Closing Thoughts
 
 That's the whole arc, from an empty Xcode project to an app running on a real iPhone. Coming from web development, SwiftUI felt surprisingly familiar: declaring a view as a function of its state isn't far from how component-based front-end frameworks work, and niceties like automatic dark-mode support meant a lot of polish came for free.
 
 I'll be honest, this one never grew past a personal experiment and didn't make it to the App Store. But as a first contact with iOS it was well worth it: a low-stakes way to see how the pieces (views, navigation, data models, and code signing) fit together. If you've only ever built for the web, an afternoon project like this is a good way to get a feel for the platform.
 
-### References
+## References
 
   * https://www.appcoda.com/learnswift/
   * https://developer.apple.com/tutorials/swiftui/interfacing-with-uikit

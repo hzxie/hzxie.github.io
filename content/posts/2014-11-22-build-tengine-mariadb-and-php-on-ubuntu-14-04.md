@@ -13,7 +13,7 @@ tags:
   - Nginx
 ---
 
-### Introduction
+## Introduction
 
 Nginx is one of the most popular web servers in the world and is responsible for hosting some of the largest and highest-traffic sites on the internet. Tengine is a branch of Nginx which is created by [Alibaba Inc](http://www.alibaba.com).
 
@@ -21,21 +21,21 @@ MariaDB is a database server developed by some of the original authors of MySQL 
 
 > **Note:** This guide is from 2014 and builds every component from source on Ubuntu 14.04, which has long since reached end-of-life. On a current system you would install Tengine/Nginx, MariaDB, and PHP from the official APT repositories and manage them with `systemd` instead of the SysV `init.d` scripts shown below. It's kept here as a historical walkthrough.
 
-### Prerequisites
+## Prerequisites
 
 Before you begin this guide, you should have a regular, non-root user with `sudo` privileges configured on your server.
 
 We will build all components from the source code. Of course, it's OK for you to install them using the `apt-get` command. All steps have been tested on Ubuntu 14.04.
 
-### Install Tengine
+## Install Tengine
 
-#### Install Required Packages
+### Install Required Packages
 
 ```bash
 apt-get install libpcre++-dev libssl-dev zlib1g-dev
 ```
 
-#### Download and Compile the Source Code
+### Download and Compile the Source Code
 
 ```bash
 wget http://tengine.taobao.org/download/tengine-2.1.2.tar.gz
@@ -61,7 +61,7 @@ make -j$(nproc)
 make install
 ```
 
-#### Set File Permissions
+### Set File Permissions
 
 We will create some temporary files in the folder /var/tmp, so we must create it before starting Tengine. Besides, for security, we need to create an account for the Tengine webserver.
 
@@ -76,7 +76,7 @@ chmod 700 -R /var/tmp/nginx
 chmod 777 -R /usr/local/nginx/logs
 ```
 
-#### Start Tengine Manually
+### Start Tengine Manually
 
 Now, we have installed Tengine on your Ubuntu. I suggest you create a symbolic link for Nginx.
 
@@ -106,7 +106,7 @@ You can restart Tengine using
 nginx -s reload
 ```
 
-#### Register Tengine as a Service
+### Register Tengine as a Service
 
 Maybe, it's quite inconvenient to use the command mentioned above. So you can use the service command provided by Ubuntu.
 
@@ -135,15 +135,15 @@ Now, you can start/stop Tengine using
 service nginx start/stop
 ```
 
-### Install MariaDB
+## Install MariaDB
 
-#### Install Required Packages
+### Install Required Packages
 
 ```bash
 apt-get install cmake g++ openssl libssl-dev libncurses5-dev libboost-dev bison
 ```
 
-#### Download and Compile the Source Code
+### Download and Compile the Source Code
 
 ```bash
 wget http://mirrors.hustunique.com/mariadb/mariadb-10.0.14/source/mariadb-10.0.14.tar.gz
@@ -154,14 +154,14 @@ make -j$(nproc)
 make install
 ```
 
-#### Set File Permissions
+### Set File Permissions
 
 ```bash
 useradd -s /sbin/nologin mysql
 chown mysql:mysql /usr/local/mysql/data -R
 ```
 
-#### Register MariaDB as a Service
+### Register MariaDB as a Service
 
 ```bash
 cd /usr/local/mysql
@@ -171,7 +171,7 @@ chmod 755 /etc/init.d/mysql
 ln -s /usr/local/mysql/bin/mysql /usr/bin/mysql
 ```
 
-#### Initial Setup MariaDB
+### Initial Setup MariaDB
 
 ```bash
 /usr/local/mysql/scripts/mysql_install_db --user=mysql
@@ -211,16 +211,16 @@ MariaDB [(none)] > exit
 Bye
 ```
 
-### Install PHP
+## Install PHP
 
-#### Install Required Packages
+### Install Required Packages
 
 ```bash
 apt-get install libgmp-dev libreadline6-dev libxslt1.1 libxslt1-dev \
     libbz2-dev libcurl4-openssl-dev libjpeg-dev libpng12-dev libfreetype6-dev libmcrypt-dev
 ```
 
-#### Download and Compile the Source Code
+### Download and Compile the Source Code
 
 ```bash
 wget http://php.net/distributions/php-5.6.3.tar.gz
@@ -294,7 +294,7 @@ make -j$(nproc)
 make install
 ```
 
-##### Errors and Solutions
+#### Errors and Solutions
 
 While using `configure`, you may come across the following issues:
 
@@ -304,7 +304,7 @@ While using `configure`, you may come across the following issues:
 **Issue #2**: configure: error: Cannot find libmysqlclient under /usr/local/mysql  
 **Solution**: ln -s /usr/local/mysql/lib /usr/local/mysql/lib64
 
-#### Register PHP-FPM as a Service
+### Register PHP-FPM as a Service
 
 For convenience, we create symbolic links for PHP.
 
@@ -440,7 +440,7 @@ Now, you can start the PHP-FPM service using:
 service php-fpm start
 ```
 
-### Make PHP Work with Tengine
+## Make PHP Work with Tengine
 
 This is the important step to make PHP work in Tengine. First of all, we need to edit the configuration file of Tengine.
 
@@ -491,7 +491,7 @@ Now, open your browser, you will get the PHP information page.
 
 ![PHP-Inf][2] 
 
-### Install phpMyAdmin
+## Install phpMyAdmin
 
 To test MariaDB and PHP, we will install phpMyAdmin. If you are sure that your MariaDB and PHP work normally, you can skip this section.
 
@@ -506,7 +506,7 @@ Now, open your browser, access `http://localhost/phpmyadmin`. You will get into 
 
 ![PHPMyAdmi][3] 
 
-### Rewrite in Nginx (Tengine)
+## Rewrite in Nginx (Tengine)
 
 After migrating to Nginx, you will find that URL rewriting does not work. In Apache httpd, the URL rewrite depends on the .htaccess file. In Nginx, you need to add URL rewrite rules in nginx.conf.
 
@@ -538,7 +538,7 @@ server {
 
 As this guide was an introduction to Tengine, PHP-FPM, and MariaDB, there’s a lot more to write about it. For example, the multi-user or multi-site environment. But also running this efficiently on a LowEndBox. Possibly even making the installation easier and configuring SSL. That’s for the future, though 😉
 
-### Reference
+## Reference
 
   * [The Tengine Web Server](https://tengine.taobao.org/)
   * [Deployment (MariaDB Documentation)](https://mariadb.com/kb/en/getting-installing-and-upgrading-mariadb/)

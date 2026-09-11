@@ -18,7 +18,7 @@ Once the services, DAO, and supporting classes are tested, it's time for the con
 
 > **Note:** This post has been **updated for Spring Framework 7.0 and JUnit 6**. It was originally written in 2014 against Spring 4 with JUnit 4 (`SpringJUnit4ClassRunner` and `MockitoAnnotations.initMocks`). The test class now runs on JUnit Jupiter with Mockito's `MockitoExtension`, the JSON content-type assertion was corrected (modern Spring no longer appends `;charset=UTF-8`), and every dependency has been bumped to its current GA line.
 
-### Getting Ready
+## Getting Ready
 
 We can pull in the test dependencies by adding the following declarations to the `pom.xml` of our example application:
 
@@ -62,7 +62,7 @@ We can pull in the test dependencies by adding the following declarations to the
 
 Here `${spring.version}` is the Spring Framework version your project already manages (`7.0.8` at the time of writing). JSON serialization itself is handled by Jackson, which a Spring MVC web application already has on its classpath via `spring-webmvc`, so there is no extra dependency to add for that.
 
-### The Controller Under Test
+## The Controller Under Test
 
 Let's start from the thing we want to test. `AccountsController` has two endpoints: one renders the login page, and one validates a submitted account and returns the result as JSON.
 
@@ -106,7 +106,7 @@ public class AccountsController {
 
 The controller depends on `UserService` to decide whether an account is valid. Note that `loginAction` hashes the raw password with MD5 before handing it to the service. We'll have to mirror that in the test.
 
-### How the Spring MVC Test Framework Works
+## How the Spring MVC Test Framework Works
 
 Every test we write follows the same two steps: send a request to the controller method, then verify the response. The framework gives us three "core" classes for exactly that:
 
@@ -116,7 +116,7 @@ Every test we write follows the same two steps: send a request to the controller
 
 Importing these statically keeps the tests readable, so the snippets below assume `import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;` and the matching `MockMvcResultMatchers.*`, plus Mockito's and JUnit's static helpers.
 
-### Setting Up the Test Class
+## Setting Up the Test Class
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -140,9 +140,9 @@ class AccountControllerTest {
 
 `MockMvcBuilders.standaloneSetup(accountsController)` builds a `MockMvc` instance around a single controller without loading a Spring application context. This keeps the test a true unit test, and it's why the original `@ContextConfiguration` and `test-spring-context.xml` are gone. They were never needed for standalone testing.
 
-### Writing the Tests
+## Writing the Tests
 
-#### Rendering the Login Page
+### Rendering the Login Page
 
 The `loginView` method handles `GET /accounts/login` and returns the name of the view to render. So the test sends that request, asserts the status is `200 OK`, and asserts the resolved view name:
 
@@ -160,7 +160,7 @@ void rendersLoginView() throws Exception {
 
 Calling `andReturn()` hands back the `MvcResult` so we can make further plain JUnit assertions, such as confirming a `ModelAndView` was actually produced.
 
-#### Accepting a Valid Login
+### Accepting a Valid Login
 
 `loginAction` posts a username and password, calls `UserService` to validate the account, and returns a JSON object. To test the success path we stub the service to return a `User`, then assert each field of the JSON response.
 
@@ -187,7 +187,7 @@ void acceptsValidLogin() throws Exception {
 
 Each `jsonPath("$.field").value(...)` reaches into the JSON body and asserts a single field. `$` is the document root. Note the content type is `application/json`: modern Spring drops the trailing `;charset=UTF-8` that older tutorials assert, since UTF-8 is already the default.
 
-#### Rejecting an Invalid Login
+### Rejecting an Invalid Login
 
 The real payoff of unit-testing controllers is exercising the *branches* a browser test makes painful. Here we stub the service to reject the credentials and confirm the controller reports failure, and we use `verify` to prove the controller actually consulted the service:
 
@@ -209,7 +209,7 @@ void rejectsInvalidLogin() throws Exception {
 
 > **Tip:** Spring 6.2+ also ships `MockMvcTester`, a fluent, AssertJ-based API (`assertThat(mockMvc.get()...)`). It's worth adopting on new code, but the classic `perform(...).andExpect(...)` style above remains fully supported and is the clearest starting point.
 
-### Summary
+## Summary
 
 We've written unit tests for Spring MVC controllers with the Spring MVC Test framework. Along the way we covered how to:
 
@@ -218,7 +218,7 @@ We've written unit tests for Spring MVC controllers with the Spring MVC Test fra
   * test a method that renders a view, and
   * test a method that handles a form submission, including both its success and failure branches.
 
-### References
+## References
 
   * [Spring Framework Reference: MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)
   * [JUnit User Guide](https://docs.junit.org/current/user-guide/)

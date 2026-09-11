@@ -16,9 +16,9 @@ This post explains how to install Raspberry Pi OS and set up a Raspberry Pi from
 
 > **Note:** This post has been **updated for Raspberry Pi OS and Raspberry Pi Imager**. Raspbian was renamed *Raspberry Pi OS* in 2020, and the old "download a `.zip`, unzip the `.img`, then flash it with Win32 Disk Imager" routine has been replaced by the official **Raspberry Pi Imager**, which downloads and writes the image in one step and can pre-configure SSH, Wi-Fi, and your user account before the first boot.
 
-### Install Raspberry Pi OS
+## Install Raspberry Pi OS
 
-#### Write the Image with Raspberry Pi Imager
+### Write the Image with Raspberry Pi Imager
 
 Raspberry Pi OS is the Raspberry Pi Foundation's officially supported operating system. The easiest way to install it is **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**, available for Windows, macOS, and Linux.
 
@@ -33,7 +33,7 @@ That last step replaces a lot of the manual fiddling the old workflow required. 
 
 Click **Write**, wait for Imager to download and flash the image, then move the card to your Pi. Connect power (plus a monitor, keyboard, and mouse if you are not going headless) and it will boot into Raspberry Pi OS.
 
-#### Troubleshooting: No HDMI Output
+### Troubleshooting: No HDMI Output
 
 Modern Raspberry Pi OS auto-detects displays, so you usually do not need to touch any video settings. If your monitor stays blank, you can force a safe HDMI mode by editing `config.txt` on the boot partition. On Raspberry Pi OS *Bookworm* and later this file lives at `/boot/firmware/config.txt` (it was `/boot/config.txt` on older releases):
 
@@ -43,9 +43,9 @@ hdmi_safe=1
 
 `hdmi_safe=1` enables a conservative, widely compatible HDMI mode, which is enough for most "blank screen" cases. The older `hdmi_group`, `hdmi_mode`, and `config_hdmi_boost` tuning is legacy and is ignored on Raspberry Pi 4 and newer, which drive HDMI through the KMS display driver.
 
-### Set Up the Pi
+## Set Up the Pi
 
-#### raspi-config
+### raspi-config
 
 Most settings can be tweaked from a single tool called `raspi-config`. If you did not configure everything in Imager, run it from a terminal:
 
@@ -66,7 +66,7 @@ To set your **timezone and language**, go to *Localisation Options*. You no long
 
 Use the arrow keys to move, *Tab* to jump to `<Select>` / `<Finish>`, and *Enter* to confirm.
 
-### Extend SD Card Life with tmpfs
+## Extend SD Card Life with tmpfs
 
 SD cards have a finite number of write cycles. If you plan to run a Raspberry Pi 24/7, you can reduce wear by keeping frequently-written, disposable files in RAM instead of on the card.
 
@@ -87,7 +87,7 @@ Keep one caveat in mind: anything stored on a `tmpfs` mount is **lost on reboot*
 
 On recent Raspberry Pi OS releases, `/run` (and often `/tmp`) are already mounted as tmpfs by default, so you can drop those lines if they are present. With these settings in place, your SD card should last considerably longer. Enjoy your Raspberry Pi.
 
-### References
+## References
 
 - [Getting started (Raspberry Pi Documentation)](https://www.raspberrypi.com/documentation/computers/getting-started.html)
 - [Raspberry Pi Imager (Raspberry Pi Software)](https://www.raspberrypi.com/software/)

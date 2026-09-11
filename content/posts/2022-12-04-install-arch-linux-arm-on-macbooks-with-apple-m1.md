@@ -16,19 +16,19 @@ Arch Linux ARM is a simple and lightweight Linux distribution that is actually t
 
 In this tutorial, we provide the detailed procedure to install Arch Linux ARM on a Macbook Pro (with Apple M1 Pro) running VMware Fusion 13.0.
 
-### Prerequisites
+## Prerequisites
 
-#### Get Arch Linux ARM (aarch64) ISO
+### Get Arch Linux ARM (aarch64) ISO
 
 The ISO file for Apple Silicon can be downloaded [here](https://archboot.com/iso/aarch64/).
 
-#### Create a New Virtual Machine in VMware Fusion
+### Create a New Virtual Machine in VMware Fusion
 
 ![VMware-Fusion-Create-VM][1]
 
 For detailed information, please refer to the [VMware Knowledge Base](https://kb.vmware.com/s/article/1013810).
 
-#### Enter the Command-Line Installation
+### Enter the Command-Line Installation
 
 In VMware Fusion, boot from the downloaded ISO and choose the first option (Archboot Arch Linux AA64) to start the installation.
 
@@ -47,13 +47,13 @@ Choose the last option (Exit Install) in the main menu to enter the command-line
 
 ![Archboot-Main-Menu][5]
 
-### Install Basic Linux System
+## Install Basic Linux System
 
 Before starting, please make sure that the virtual machine has connected to the Internet.
 
 ![Archboot-Command-Line][6]
 
-#### Create the Disk Partitions
+### Create the Disk Partitions
 
 First, use `fdisk -l` to list the available disks.
 
@@ -114,7 +114,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-#### Create the File System
+### Create the File System
 
 We have already set up an EFI partition on `/dev/nvme0n1p1` for the GPT-based partition table. The following command creates an ext4 file system on the second partition of the disk.
 
@@ -122,7 +122,7 @@ We have already set up an EFI partition on `/dev/nvme0n1p1` for the GPT-based pa
 mkfs.ext4 /dev/nvme0n1p2
 ```
 
-#### Mount Partitions
+### Mount Partitions
 
 Mount `/dev/nvme0n1p2` and `/dev/nvme0n1p1` to `/mnt` and `/mnt/boot` respectively. 
 
@@ -132,13 +132,13 @@ root@archboot / # mkdir /mnt/boot
 root@archboot / # mount /dev/nvme0n1p1 /mnt/boot
 ```
 
-#### Set up the Arch Linux Mirror
+### Set up the Arch Linux Mirror
 
 Edit the `/etc/pacman.d/mirrorlist` to choose the mirror of Arch Linux. For Chinese users, I recommend using `https://mirrors.tencent.com/archlinuxarm/$arch/$repo`.
 
 Don't forget to use `pacman -Syy` to update the mirror cache after editing `/etc/pacman.d/mirrorlist`.
 
-#### Set up the Basic Linux System
+### Set up the Basic Linux System
 
 Use the following command to set up the basic Linux system.
 
@@ -150,7 +150,7 @@ Use the default options by hitting "Enter" multiple times.
 
 ![Archboot-Pacstrap][7]
 
-#### Generate the File System Table (fstab)
+### Generate the File System Table (fstab)
 
 Use the following command to generate the fstab file at `/mnt/etc/fstab`.
 
@@ -158,7 +158,7 @@ Use the following command to generate the fstab file at `/mnt/etc/fstab`.
 genfstab -U -p /mnt >> /mnt/etc/fstab
 ```
 
-### Install the Basic Linux
+## Install the Basic Linux
 
 Use `arch-chroot` to enter the newly set up system. For more information on chroot, please refer to <a href="https://en.wikipedia.org/wiki/Chroot" target="_blank" rel="noreferrer noopener">Wikipedia</a>.
 
@@ -166,7 +166,7 @@ Use `arch-chroot` to enter the newly set up system. For more information on chro
 arch-chroot /mnt /bin/bash
 ```
 
-#### Set up Timezone
+### Set up Timezone
 
 The following command is used to set the local time to Asia/Shanghai. Please change to the proper timezone according to your country.
 
@@ -182,7 +182,7 @@ To make sure that the time is consistent with the time in BIOS, add the followin
 LOCAL
 ```
 
-#### Set up Keyboard and Font
+### Set up Keyboard and Font
 
 Add the following lines to `/etc/vconsole.conf`.
 
@@ -191,7 +191,7 @@ KEYMAP=us
 FONT=
 ```
 
-#### Set up Locale
+### Set up Locale
 
 Remove the # symbol before the line `en_US.UTF-8` in the file `/etc/locale.gen` to enable the support of `en_US.UTF-8`. If you need to display Simplified Chinese in the installed Arch Linux, remove the # symbol before the line `zh_CN.UTF-8`.
 
@@ -204,13 +204,13 @@ locale-gen
 echo LANG=en_US.UTF-8 >> /etc/locale.conf
 ```
 
-#### Set up Hostname
+### Set up Hostname
 
 ```bash
 echo "ArchLinux-VM" > /etc/hostname
 ```
 
-#### Set up Password for Users
+### Set up Password for Users
 
 The following command is used for setting the password for root.
 
@@ -225,7 +225,7 @@ useradd -m -g users -G wheel -s /bin/bash archuser
 passwd archuser
 ```
 
-#### Set up the ramdisk Environment
+### Set up the ramdisk Environment
 
 Use the following command to set up the ramdisk environment.
 
@@ -236,7 +236,7 @@ pacman -S linux mkinitcpio
 mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k `ls /lib/modules`
 ```
 
-#### Install Boot Loader
+### Install Boot Loader
 
 ```bash
 pacman -S grub efibootmgr
@@ -256,7 +256,7 @@ Then, use the following command to generate the GRUB config file.
 grub-mkconfig > /boot/grub/grub.cfg
 ```
 
-#### Reboot
+### Reboot
 
 Before rebooting the system, we need to install `dhcpcd` to ensure that an IP address can be obtained after reboot.
 
@@ -277,7 +277,7 @@ After reboot, a command-line-based login screen should appear as expected.
 
 ![ArchLinux-Login-Cmd][10]
 
-### Install Applications on Linux
+## Install Applications on Linux
 
 After rebooting, you need to connect to the Internet manually.
 
@@ -342,7 +342,7 @@ pacman -S networkmanager
 systemctl enable NetworkManager
 ```
 
-#### Set up Desktop Environment
+### Set up Desktop Environment
 
 Use the following command to install the GNOME desktop environment.
 
@@ -366,7 +366,7 @@ Now, the installation is finished.
 
 ![ArchLinux-GNOME][11]
 
-### References
+## References
 
   * https://pkgbuild.com/~tpowa/archboot/web/archboot.html
   * https://zhuanlan.zhihu.com/p/556656377

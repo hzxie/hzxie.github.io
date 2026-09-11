@@ -13,7 +13,7 @@ tags:
   - Decision Tree
 ---
 
-### What’s a decision tree?
+## What’s a decision tree?
 
 A decision tree is a flowchart-like structure in which each internal node represents a "test" on an attribute (e.g. whether `Income` is below 50K), each branch represents an outcome of that test, and each leaf node holds a prediction: a class label for classification, or a value for regression. A path from the root to a leaf is therefore a chain of conditions that ends in a decision.
 
@@ -40,11 +40,11 @@ Income
 
 To predict an unseen person such as Sally (`Age` 33, `Income` 55K), we route her down the tree: `Income > 50K`, then `Age ≤ 50`, landing in the `200K-299K` leaf.
 
-### Metrics
+## Metrics
 
-#### Information Gain
+### Information Gain
 
-##### What’s entropy?
+#### What’s entropy?
 
 Entropy (very common in Information Theory) characterizes the impurity of an arbitrary collection of examples.
 
@@ -56,7 +56,7 @@ For example, for the set $R = \{a, a, a, b, b, b, b, b\}$
 
 $$entropy(R)=-\frac{3}{8}\log_2\frac{3}{8}-\frac{5}{8}\log_2\frac{5}{8}$$
 
-##### What’s information gain?
+#### What’s information gain?
 
 In general terms, the expected information gain is the change in information entropy H from a prior state to a state that takes some information as given:
 
@@ -68,16 +68,16 @@ The entropy after splitting: $\text{Entropy}(D|A)=-\frac{17}{30}(\frac{13}{17}\l
 
 So the information gain should be: $\text{IG}(D,A)=\text{Entropy}(D)-\text{Entropy}(D|A)\approx0.381$
 
-#### Information Gain Ratio
+### Information Gain Ratio
 
-##### The problem with the information gain approach
+#### The problem with the information gain approach
 
   * Biased towards tests with many outcomes (attributes having a large number of values)
   * E.g: attribute acting as a unique identifier 
       * Produce a large number of partitions (1 tuple per partition)
       * Each resulting partition D is pure, i.e. entropy(D)=0, so the information gain is maximized 
 
-##### What’s the information gain ratio?
+#### What’s the information gain ratio?
 
 The information gain ratio overcomes the bias of information gain, and it applies a kind of normalization to information gain using a split information value.
 
@@ -95,7 +95,7 @@ Let's take the second image in this article as an example:
   * $\text{SplitInfo_A}(D)=-\frac{17}{30}\log_2\frac{17}{30}-\frac{13}{30}\log_2\frac{13}{30}\approx0.987$
   * $\text{GainRatio}(D, A)=\frac{\text{IG}(D, A)}{\text{SplitInfo_A}(D)}\approx0.386$
 
-#### Gini Impurity
+### Gini Impurity
 
 The Gini index is used in CART. Using the notation previously described, the Gini index measures the impurity of D, a data partition or set of training tuples, as:
 
@@ -111,9 +111,9 @@ Still take the image above as an example:
   * $\text{Gini}(D_2)=1-(\frac{12}{13})^2-(\frac{1}{13})^2=\frac{24}{169}\approx0.142$
   * $\text{Gini}(D)=\frac{|D_1|}{D}\text{Gini}(D_1)+\frac{|D_2|}{D}\text{Gini}(D_2)=\frac{176}{663}\approx0.265$
 
-### Decision Tree Algorithms
+## Decision Tree Algorithms
 
-#### ID3 Algorithm
+### ID3 Algorithm
 
 ID3 (Iterative Dichotomiser 3) is an algorithm used to generate a decision tree from a dataset.
 
@@ -175,17 +175,17 @@ Outlook
                └─ Weak   → Yes
 ```
 
-#### C4.5 Algorithm
+### C4.5 Algorithm
 
 C4.5 builds decision trees from a set of training data in the same way as ID3, **using an extension to information gain known as a gain ratio**.
 
-##### Improvements from the ID3 algorithm
+#### Improvements from the ID3 algorithm
 
   * Handling both continuous and discrete attributes;
   * Handling training data with missing attribute values - C4.5 allows attribute values to be marked as ? for missing;
   * Pruning trees after creation
 
-#### CART Algorithm
+### CART Algorithm
 
 The CART (Classification & Regression Trees) algorithm is a **binary decision tree** algorithm. It recursively partitions data into 2 subsets so that cases within each subset are more homogeneous. Allows consideration of misclassification costs, prior distributions, and cost-complexity pruning.
 
@@ -219,7 +219,7 @@ So the Gini Index for this attribute should be:
   * $\text{Gini}(\text{House=No})=1-(\frac{4}{7})^2-(\frac{3}{7})^2=\frac{24}{49}$
   * $\text{Gini}(\text{House})=\frac{3}{10}\times{0}+\frac{7}{10}\times\frac{24}{49}=\frac{12}{35}$
 
-##### How to deal with attributes with more than two values?
+#### How to deal with attributes with more than two values?
 
 We calculate the Gini Index for the following splits:
 
@@ -229,7 +229,7 @@ We calculate the Gini Index for the following splits:
 
 Then choose the split with a minimum Gini index.
 
-##### How to deal with continuous attributes?
+#### How to deal with continuous attributes?
 
 For efficient computation: for each attribute,
 
@@ -377,22 +377,22 @@ So the value (Tax Income = 97) with minimum Gini index will be chosen as a split
 
 The values will be split into two nodes: Tax Income > 97 and Tax Income <= 97.
 
-### Notes on Overfitting
+## Notes on Overfitting
 
 Overfitting results in decision trees that are more complex than necessary. Training error no longer provides a good estimate of how well the tree will perform on previously unseen records.
 
-#### Estimating Generalization Errors
+### Estimating Generalization Errors
 
 Need new ways for estimating errors.
 
   * Re‐substitution errors: error on training (Σe(t))
   * Generalization errors: error on testing (Σe’(t))
 
-##### Optimistic approach
+#### Optimistic approach
 
 Generalization errors: error on testing: e’(t) = e(t)
 
-##### Pessimistic approach
+#### Pessimistic approach
 
 For each leaf node: e’(t) = (e(t)+0.5)
 
@@ -404,9 +404,9 @@ For a tree with 30 leaf nodes and 10 errors on training (out of 1000 instances):
 
 Generalization error = (10 + 30 × 0.5) / 1000 = 2.5%
 
-#### How to Address Overfitting
+### How to Address Overfitting
 
-##### Pre‐Pruning (Early Stopping Rule)
+#### Pre‐Pruning (Early Stopping Rule)
 
   * Stop the algorithm before it becomes a fully‐grown tree
   * Typical stopping conditions for a node 
@@ -417,14 +417,14 @@ Generalization error = (10 + 30 × 0.5) / 1000 = 2.5%
       * Stop if the class distribution of instances is independent of the available features (e.g., using χ2 test)
       * Stop if expanding the current node does not improve impurity measures (e.g., Gini or information gain) 
 
-##### Post‐pruning
+#### Post‐pruning
 
   * Grow the decision tree to its entirety
   * Trim the nodes of the decision tree in a bottom‐up fashion
   * If generalization error improves after trimming, replace the sub‐tree by a leaf node 
       * The class label of a leaf node is determined from the majority class of instances in the sub‐tree 
 
-### References
+## References
 
   * [Decision tree (Wikipedia)](https://en.wikipedia.org/wiki/Decision_tree)
   * [Decision tree learning (Wikipedia)](https://en.wikipedia.org/wiki/Decision_tree_learning)

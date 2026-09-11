@@ -12,7 +12,7 @@ tags:
 - Visual Basic
 ---
 
-##### Introduction
+## Introduction
 
 **Carbon Footprint Calculator** (碳足迹计算器) is a desktop application I built in March 2010 using Visual Basic 6.0, an early project I built in middle school. The goal was to help people understand the environmental cost of everyday activities and encourage concrete steps to reduce CO₂ emissions.
 
@@ -20,7 +20,7 @@ In 2010, the application won the **second prize** in the Visual Basic Programmin
 
 You can download the application from [this link](https://cloud.haozhexie.com/s/KwCW/qnysry50), but please note that the application is in **Simplified Chinese**.
 
-##### Features
+## Features
 
 The app has two calculation modes.
 
@@ -30,6 +30,6 @@ The app has two calculation modes.
 
 The app also includes a Tips screen that cycles through a randomized library of practical environmental advice on topics like energy efficiency, public transit, and waste reduction.
 
-##### Screenshots
+## Screenshots
 
 {{< gallery width="col-12" urls="/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-01.webp,/projects/Carbon-Footprint-Calculator/Carbon-Footprint-Calculator-02.webp" >}}

@@ -42,7 +42,7 @@ hero:
     - "3D Vision"
 ---
 
-##### Biography
+## Biography
 
 I am currently the R&D Lead of [Dexmate](https://www.dexmate.ai/)'s Singapore Office, following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
 
@@ -54,7 +54,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
   <span><strong>We are actively building our Singapore team</strong> and are looking for researchers and engineers with strong backgrounds in robotics and 3D vision. Please feel free to reach out if you are interested.</span>
 </div>
 
-##### Featured Publications
+## Featured Publications
 
 {{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Understanding" >}}
 
@@ -116,7 +116,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images" authors="Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang" pdf="https://arxiv.org/pdf/1901.11153" project="pix2vox.md" code="https://github.com/hzxie/Pix2Vox" gh-repo="hzxie/Pix2Vox" conf="ICCV 2019" img="/highlights/research-pix2vox.webp" tags="3D Object" >}}
 
-##### Research Experience
+## Research Experience
 
 {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
@@ -144,7 +144,7 @@ Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
 Worked with [Dr. Hong Shang](https://people.ucas.ac.cn/~hongshang).
 Outstanding Contributor (2022H1) & Excellent Individual (2022H2)
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end col-logo" %}}![TecentAILab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![Tencent AI Lab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
 {{% /row %}}
 
 
@@ -158,18 +158,40 @@ Outstanding Intern (2019H2)
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![SenseTime nofancybox](/logos/sensetime.webp){{% /column %}}
 {{% /row %}}
 
-##### Invited Talks
+## Invited Talks
 
 {{< entries >}}
-{{< entry label="Mar 2026" >}}**[MMLab@NTU Special Session on Embodied Intelligence](//gateway.infinitescript.com?f=DynamicVLA.pdf)**. WiseModel, Online. [[News]](https://news.qq.com/rain/a/20260315A0661N00){{< /entry >}}
-{{< entry label="Mar 2025" >}}**[Toward World Models: From 3D to 4D City Generation](//gateway.infinitescript.com?f=Toward-World-Models.pdf)**. 3D Computer Vision (3D 视觉工坊), Online. [[Video playback]](https://www.bilibili.com/video/BV1mAQgYGEx7){{< /entry >}}
-{{< entry label="May 2022" >}}**[3D Object and Scene Reconstruction Meets Neural Networks](//gateway.infinitescript.com?f=3D-Object-and-Scene-Reconstruction.pdf)**. Faculty of Computing, Harbin Institute of Technology, Harbin, China. [[News]](http://today.hit.edu.cn/article/2022/05/19/94983){{< /entry >}}
-{{< entry label="Jul 2019" >}}**[Deep Learning Fundamentals](//gateway.infinitescript.com?f=Deep-Learning-Fundamentals.pdf)**. Zhejiang Institute of Research and Innovation, The University of Hong Kong, Hangzhou, China. [[News]](http://www.ziri.hku.hk/news/details/37.html){{< /entry >}}
-{{< entry label="Aug 2014" >}}**[Computer Fundamentals](//gateway.infinitescript.com?f=Computer-Fundamentals.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
-{{< entry label="Aug 2012" >}}**[Data Structure](//gateway.infinitescript.com?f=Data-Structure.pdf)**. Hangzhou No.14 High School, Hangzhou, China.{{< /entry >}}
+{{< entry label="Mar 2026"
+    title="MMLab@NTU Special Session on Embodied Intelligence"
+    org="WiseModel" venue="Online"
+    slides="//gateway.infinitescript.com?f=DynamicVLA.pdf"
+    news="https://news.qq.com/rain/a/20260315A0661N00" />}}
+{{< entry label="Mar 2025"
+    title="Toward World Models: From 3D to 4D City Generation"
+    org="3D Computer Vision (3D 视觉工坊)" venue="Online"
+    slides="//gateway.infinitescript.com?f=Toward-World-Models.pdf"
+    video="https://www.bilibili.com/video/BV1mAQgYGEx7" />}}
+{{< entry label="May 2022"
+    title="3D Object and Scene Reconstruction Meets Neural Networks"
+    org="Faculty of Computing, Harbin Institute of Technology" venue="Harbin, China"
+    slides="//gateway.infinitescript.com?f=3D-Object-and-Scene-Reconstruction.pdf"
+    news="http://today.hit.edu.cn/article/2022/05/19/94983" />}}
+{{< entry label="Jul 2019"
+    title="Deep Learning Fundamentals"
+    org="Zhejiang Institute of Research and Innovation, The University of Hong Kong" venue="Hangzhou, China"
+    slides="//gateway.infinitescript.com?f=Deep-Learning-Fundamentals.pdf"
+    news="http://www.ziri.hku.hk/news/details/37.html" />}}
+{{< entry label="Aug 2014"
+    title="Computer Fundamentals"
+    org="Hangzhou No.14 High School" venue="Hangzhou, China"
+    slides="//gateway.infinitescript.com?f=Computer-Fundamentals.pdf" />}}
+{{< entry label="Aug 2012"
+    title="Data Structure"
+    org="Hangzhou No.14 High School" venue="Hangzhou, China"
+    slides="//gateway.infinitescript.com?f=Data-Structure.pdf" />}}
 {{< /entries >}}
 
-##### Academic Services
+## Academic Services
 
 {{< entries class="services" >}}
 {{< entry label="Co-organizer" >}}
@@ -180,7 +202,7 @@ Outstanding Intern (2019H2)
 {{< entry label="Journal Reviewer" >}}TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR{{< /entry >}}
 {{< /entries >}}
 
-##### Teaching
+## Teaching
 
 {{< entries >}}
 {{< entry label="Spring 2025" >}}**NTU AI6126**: Advanced Computer Vision (Teaching Assistant){{< /entry >}}

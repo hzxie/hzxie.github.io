@@ -17,11 +17,11 @@ Gnome 42 has a fantastic new feature that allows Linux users to share their desk
 
 Without this feature, an alternative solution is [xrdp](https://github.com/neutrinolabs/xrdp). However, `xrdp` cannot provide a consistent desktop environment as used in current Linux.
 
-### Enable Automatic Login and Disable Screen Lock
+## Enable Automatic Login and Disable Screen Lock
 
 For the remote desktop to work on GNOME, we have to **enable automatic login** and **disable automatic screen lock**. Otherwise, it is unable to connect to the Linux PC remotely from Windows 10/11 using the Remote Desktop Connection app.
 
-### Enable Remote Desktop
+## Enable Remote Desktop
 
 For Ubuntu 22.04 (or other Linux distributions with GNOME>=42), the RDP-based remote desktop can be enabled from Settings ➜ Sharing ➜ Remote Desktop.
 
@@ -49,7 +49,7 @@ The image below shows the Arch Linux desktop connected from Microsoft Remote Des
 
 ![ArchLinux-RDP][3]
 
-### References
+## References
 
   * https://linuxhint.com/enable-remote-desktop-ubuntu-access-from-windows/
   * https://www.addictivetips.com/ubuntu-linux-tips/how-to-use-the-new-gnome-shell-remote-desktop-feature/

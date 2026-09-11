@@ -16,7 +16,7 @@ tags:
 
 This tutorial introduces how to install QQ/TIM in Linux with Wine, which had been tested on ArchLinux with Wine 2.4.
 
-### Prerequisites
+## Prerequisites
 
 Before starting, you need to get the latest Wine. I'm not sure whether QQ/TIM can run on a lower version of Wine. In ArchLinux, you can easily get the latest Wine using the following command:
 
@@ -47,7 +47,7 @@ mkdir -p $HOME/.cache/winetricks/msls31
 wget ftp://ftp.iop.org/pub/ESXP6/instmsiw.exe -O $HOME/.cache/winetricks/msls31/InstMsiW.exe
 ```
 
-### Initialize Wine Environment
+## Initialize Wine Environment
 
 To create a 32-bit WINE system, you need to open a terminal and run the following command:
 
@@ -59,7 +59,7 @@ Then you need to run `winecfg` in the terminal and change the Windows version to
 
 ![Winecfg-Windows-Version][1] 
 
-### Install Core Fonts
+## Install Core Fonts
 
 Next, we are going to install essential fonts for Wine.
 
@@ -69,7 +69,7 @@ winetricks corefonts cjkfonts
 
 where `corefonts` stands for MS Arial, Courier, Times fonts, and `cjkfonts` denotes all Chinese, Japanese, and Korean fonts and alias.
 
-### Install Windows Components
+## Install Windows Components
 
 Then, we need to install components that are needed by QQ / TIM.
 
@@ -81,7 +81,7 @@ where `msxml6` represents MS XML Core Services 6.0 SP1, `riched20` and `riched30
 
 You are supposed to be asked to fill in information during the MSXML6 installation.
 
-### Install QQ / TIM
+## Install QQ / TIM
 
 In this section, we are about to install QQ / TIM. We assume that you have already gotten installers from the [official website](https://im.qq.com). Run your installer with the following command:
 
@@ -114,7 +114,7 @@ LC_ALL=zh_CN.utf8 wine ~/.wine/drive_c/Program\ Files/Tencent/QQ/Bin/QQ-Security
 
 Click the "应用" button.
 
-### Create Shortcut
+## Create Shortcut
 
 Now you can start QQ using the following commands:
 
@@ -143,7 +143,7 @@ Name[zh_CN]=TIM
 
 ![TIM-WIndow][5] 
 
-### Known Issues
+## Known Issues
 
   * Cannot use remember password function.
 

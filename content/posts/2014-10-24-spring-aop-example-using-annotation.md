@@ -17,13 +17,13 @@ Spring Framework is developed on two core concepts – Dependency Injection and 
 
 > **Note:** This post has been **updated for Spring Framework 7.0**. The original 2014 version targeted Spring 4.1 with AspectJ 1.8 and the `aspectjrt` + `aspectjtools` dependencies; it now uses `aspectjweaver` 1.9.25 on the current Spring 7.0 GA line. Because Spring 7 builds on Jakarta EE, the servlet types in the examples now come from `jakarta.servlet.*` rather than `javax.servlet.*`. The AOP concepts and `@AspectJ` annotations themselves are unchanged.
 
-### Aspect-Oriented Programming Overview
+## Aspect-Oriented Programming Overview
 
 Most of the enterprise applications have some common crosscutting concerns that are applicable to different types of Objects and modules. Some of the common crosscutting concerns are logging, transaction management, data validation, etc. In Object-Oriented Programming, modularity of application is achieved by Classes whereas in Aspect-Oriented Programming application modularity is achieved by Aspects and they are configured to cut across different classes.
 
 AOP takes out the direct dependency of crosscutting tasks from classes that we can’t achieve through a normal object-oriented programming model. For example, we can have a separate class for logging but again the functional classes will have to call these methods to achieve logging across the application.
 
-### Aspect-Oriented Programming Core Concepts
+## Aspect-Oriented Programming Core Concepts
 
 Before we dive into the implementation of AOP in Spring Framework, we should understand the core concepts of AOP.
 
@@ -35,7 +35,7 @@ Before we dive into the implementation of AOP in Spring Framework, we should und
   6. **AOP proxy**: Spring AOP creates proxy classes that combine the target object with the advice invocations; these are the AOP proxy classes. A JDK dynamic proxy is used when the target implements an interface, and a CGLIB proxy otherwise (CGLIB has been bundled with Spring since 3.2, so no extra dependency is needed).
   7. **Weaving**: This is the process of linking aspects with other objects to create the advised proxy objects. It can happen at compile time, load time, or runtime; Spring AOP performs weaving at runtime.
 
-### AOP Advice Types
+## AOP Advice Types
 
 Based on the execution strategy of advice, they are of the following types.
 
@@ -47,7 +47,7 @@ Based on the execution strategy of advice, they are of the following types.
 
 The points mentioned above may sound confusing but when we will look at the implementation of Spring AOP, things will be more clear. Let’s start creating a simple Spring project with AOP implementations. Spring provides support for using AspectJ annotations to create aspects and we will be using that for simplicity. All the above AOP annotations are defined in `org.aspectj.lang.annotation` package.
 
-### Spring AOP AspectJ Dependencies
+## Spring AOP AspectJ Dependencies
 
 ```xml
 <properties>
@@ -67,7 +67,7 @@ The points mentioned above may sound confusing but when we will look at the impl
 
 For proxy-based Spring AOP you only need `aspectjweaver` on the classpath; the older `aspectjrt` + `aspectjtools` pair is meant for compile-time or load-time weaving with the AspectJ compiler, which Spring AOP does not use. The original post pinned Spring 4.1.1 and AspectJ 1.8.2; both are now bumped to the current GA lines (Spring 7.0.8, AspectJ 1.9.25), and the unrelated Hibernate/Druid properties have been dropped since no example here touches them. You can get the full configuration on [GitHub](https://github.com/hzxie/voj/blob/master/web/pom.xml).
 
-### Spring Bean Configuration with AOP
+## Spring Bean Configuration with AOP
 
 If you are using Spring Tool Suite, you have the option to create a "Spring Bean Configuration File" and choose the AOP schema namespace; with any other IDE you can simply add it to the Spring bean configuration file.
 
@@ -83,7 +83,7 @@ If you are using Spring Tool Suite, you have the option to create a "Spring Bean
 
 You can see that I have a lot of aspects defined in the spring bean configuration file, it’s time to look into that one by one.
 
-### Controller Class
+## Controller Class
 
 ```java
 @Controller
@@ -97,7 +97,7 @@ public class DefaultController {
 }
 ```
 
-### Before and After Aspect Example
+## Before and After Aspect Example
 
 ```java
 @Aspect
@@ -123,7 +123,7 @@ Important points in the above aspect class are:
 
 We will look for advice in action in a test class after we have looked into all the different types of advice.
 
-### Around Aspect Example
+## Around Aspect Example
 
 As explained earlier, Around advice surrounds the join point method, so we can run code both before and after it, and even decide whether to invoke the target method at all or alter its return value. This is the most powerful advice type and should be used sparingly. Rather than redefine the whole class, add this method to the `ViewAspect` we started above:
 
@@ -139,7 +139,7 @@ public ModelAndView aroundView(ProceedingJoinPoint proceedingJoinPoint) throws T
 
 Around advice must take a `ProceedingJoinPoint` as its first argument and call `proceed()` to invoke the advised method. If that method returns a value, it is the advice's responsibility to return it to the caller (for `void` methods the advice may return `null`). Because the advice wraps the target, it controls the method's input, output, and whether it executes at all.
 
-### Passing Parameters to AOP Advice
+## Passing Parameters to AOP Advice
 
 In Spring AOP you can also bind arguments of the intercepted method into the advice. The `args()` part of the pointcut below captures the `HttpSession` argument and passes it straight into the advice method, which is handy when the advice needs the caller's data. Again, add this method to `ViewAspect`:
 
@@ -155,7 +155,7 @@ public ModelAndView injectProfile(ProceedingJoinPoint proceedingJoinPoint, HttpS
 
 This advice intercepts every `*View(..)` method in the controller package that takes an `HttpSession` as its **last** argument (that is what `args(.., session)` requires), reads the logged-in `User` from the session, and exposes it to the view as `profile`.
 
-### Testing the Aspects in Action
+## Testing the Aspects in Action
 
 Now we can deliver on the promise made earlier: the advice only fires when the bean is obtained from the Spring container, because that is when you get the AOP proxy rather than the raw object. The test below loads the context, pulls `DefaultController` out of it, and calls `indexView()` through the proxy:
 
@@ -194,11 +194,11 @@ After invoking the *View() method
 
 If you had instead written `new DefaultController().indexView(...)`, none of these messages would appear: there is no proxy, so there is nothing to weave the advice into. That is the practical meaning of "advice applies only to beans fetched from the container."
 
-### Conclusion
+## Conclusion
 
 We covered the core AOP vocabulary (aspect, join point, pointcut, advice, weaving), the five advice types, and how to wire them up with `@AspectJ` annotations and a single `<aop:aspectj-autoproxy/>` switch. The complete, runnable Spring project these snippets come from lives in the [voj repository](https://github.com/hzxie/voj) on GitHub.
 
-### Reference
+## Reference
 
   * [Aspect Oriented Programming with Spring](https://docs.spring.io/spring-framework/reference/core/aop.html): official Spring Framework reference
   * [@AspectJ support](https://docs.spring.io/spring-framework/reference/core/aop/ataspectj.html): declaring aspects, pointcuts, and advice

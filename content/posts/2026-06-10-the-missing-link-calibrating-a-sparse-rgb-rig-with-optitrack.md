@@ -20,7 +20,7 @@ What changed my mind was running into a problem where AI could tell me the theor
 This post is about calibrating a room-scale sparse RGB camera array so that 3D positions tracked by a motion capture system can be projected onto each camera's image.
 
 
-### Background
+## Background
 
 The setup uses **OptiTrack** for 3D motion capture: precise, high-frequency 3D positions of retroreflective markers. The goal is to project those positions onto the image plane of any RGB camera in the room, which means each camera needs to have its pose expressed in the OptiTrack world coordinate system.
 
@@ -34,7 +34,7 @@ The OptiTrack system also comes with twelve **Prime x22** infrared cameras that 
 
 ![OptiTrack Capture Preview](/2026/06/OptiTrack-Infrared-Preview.webp "Frames Captured by OptiTrack Infrared Cameras (Gamma Correction Applied)")
 
-### Hardware and Calibration Target
+## Hardware and Calibration Target
 
 **Cameras.** The RGB side is eight [ZED One](https://www.stereolabs.com/en-gb/store/products/zed-one) cameras (1920 × 1080, color). The motion capture side is twelve [OptiTrack Prime x22](https://www.optitrack.com/cameras/primex-22) infrared cameras (2048 × 1088, monochrome). The two systems record on different machines with different clocks. How their frames get matched up is covered in the next section.
 
@@ -44,7 +44,7 @@ At each corner of the board, a **retroreflective OptiTrack marker** is attached.
 
 ![Calibration board](/2026/06/ArUco-Board.webp "(Left) ArUco Board (Right) ArUco Detection")
 
-### Synchronized Capture
+## Synchronized Capture
 
 Before any calibration can happen, both systems have to record the same moments, and we have to know exactly which frame corresponds to which. The board moves at a few hundred mm/s while being carried, so a single OptiTrack frame (16.7 ms) of misalignment already shifts it by several millimeters. A mismatch of a dozen frames would produce errors larger than everything else in this post combined.
 
@@ -134,9 +134,9 @@ opt_frame = np.round(opt_time * motive_fps).astype(np.int64)
 
 The fit residuals are at the millisecond level, well inside one OptiTrack frame, and the decoded QR times double as an independent verification that the matched frames really were captured at the same instant. The output is a per-frame table mapping every ZED frame to its OptiTrack frame, which is what the calibration pipeline below consumes.
 
-### The Calibration Pipeline
+## The Calibration Pipeline
 
-#### Overview
+### Overview
 
 The goal is to express each ZED camera's pose in the OptiTrack world coordinate system (the frame in which OptiTrack reports 3D positions). The whole pipeline is one script with four inputs: the OptiTrack camera calibration (`.mcal`), the infrared images, the Motive CSV with tracked marker positions, and the ZED images with their factory intrinsics, plus the frame-correspondence table produced by the synchronization step above.
 
@@ -153,7 +153,7 @@ The pipeline uses each source to fix the other's weakness: the IR-based ArUco po
 
 ![Calibration Pipeline](/2026/06/Calib-Pipeline.webp "Overview of the Calibration Pipeline")
 
-#### Step 1: Board Poses from the Infrared Cameras
+### Step 1: Board Poses from the Infrared Cameras
 
 The IR camera poses come straight from the `.mcal` file, with one correction: Motive exports each camera's orientation in an OpenGL-style convention (+Y up, −Z forward), so each rotation is right-multiplied by a `diag(1, -1, -1)` flip, negating the Y and Z axes, before the extrinsics make sense to OpenCV. With that fixed, every infrared image goes through ArUco detection, and for each frame the board pose is fitted jointly across all IR cameras that see it: detected corners are undistorted, every corner observed by at least two cameras is triangulated[^2], a Procrustes fit[^3] against the known board geometry gives an initial pose, and a joint Levenberg–Marquardt refinement minimizes reprojection error across all observing cameras, dropping cameras whose residuals stay large.
 
@@ -162,14 +162,14 @@ Initializing by triangulation rather than per-camera PnP is deliberate: a planar
 Each fitted pose is then **verified against the tracked markers**: every marker must lie within 150 mm of one of the board's physical corners. Poses that disagree are rejected. This is what the four markers are really for. The surviving ~3,900 poses still carry the `.mcal` noise (the IR reprojection residual is around 7–8 px), which is fine: they are never used individually, only in aggregate, in the next step.
 
 
-#### Step 2: Where Are the Markers, Exactly?
+### Step 2: Where Are the Markers, Exactly?
 
 For each verified frame, the tracked marker positions are transformed into the board frame. Per frame they scatter by a couple of centimeters (the `.mcal` noise again), but the scatter is largely random, so the **median over ~3,900 poses pins each marker down to millimeter level**. The recovered positions pass the physical sanity check: four points at the four board corners, sitting about 2.5 cm above the surface, which matches the ball-tipped pins they're mounted on.
 
 Once the marker offsets are known, the markers alone are enough: a simple Procrustes fit of the four calibrated offsets to the four tracked positions yields the board pose for **every** frame, at the full OptiTrack frame rate, with sub-millimeter internal consistency, including frames where no infrared image was saved. The board pose is no longer limited by the `.mcal` quality at all.
 
 
-#### Step 3: Keeping Only the Frames You Can Trust
+### Step 3: Keeping Only the Frames You Can Trust
 
 This step came out of data analysis rather than design, and it improved the results more than anything else. Binning the reprojection residuals against everything measurable exposed two clean structures:
 
@@ -179,14 +179,14 @@ This step came out of data analysis rather than design, and it improved the resu
 The general lesson: frames where the systems disagree don't have to be explained; they have to be excluded. The calibration needs accurate frames, not all frames.
 
 
-#### Step 4: Fitting Each Camera
+### Step 4: Fitting Each Camera
 
 With a precise board pose per frame and a cleaned frame set, each ZED camera is fitted independently. Per-frame PnP gives candidate camera poses through the chain formula above; the median position cluster of those candidates provides a robust initialization, and a single robust least-squares solve (soft-L1 loss) over all board corners in all of the camera's frames optimizes the 6-DOF pose. Frames whose residual stays far above the camera's median are trimmed once, and the solve is repeated.
 
 Before any of this, 20% of frames are split off as a holdout set that the optimization never touches.
 
 
-#### Step 5: Joint Refinement
+### Step 5: Joint Refinement
 
 Up to here, each frame's board pose comes from the four markers alone. The final stage re-estimates every frame's board pose from everything that observed that instant (the infrared cameras, the markers, and all eight ZED cameras), alternating with per-camera pose refits.
 
@@ -195,7 +195,7 @@ One detail matters a lot: the marker term must stay dominant in this optimizatio
 The holdout stays clean throughout: a holdout frame's pose is never refined with its own ZED detections, and the final evaluation is always against poses derived purely from the tracked markers, the same world any consumer of this calibration will use.
 
 
-### Results
+## Results
 
 Final reprojection errors, with the holdout set evaluated against board poses derived purely from the tracked markers:
 
@@ -216,7 +216,7 @@ All eight cameras come in below 5 px on holdout, averaging under 3 px. At the ty
 
 **On intrinsics.** The ZED factory intrinsics are used exactly as shipped; the calibration solves for poses only. Subpixel corner refinement was also tested and changed nothing measurable, so corner detection is not where the remaining error lives.
 
-### Lessons Learned
+## Lessons Learned
 
 **Bin your residuals against everything.** The single most productive debugging tool was not theorizing about error sources but slicing the reprojection residuals against every variable available: board speed, distance, position in the image, tag size, time. Both of the big wins in Step 3 fell out of a table within minutes of making it.
 
@@ -227,7 +227,7 @@ All eight cameras come in below 5 px on holdout, averaging under 3 px. At the ty
 **Verify against an independent measurement.** Before their positions on the board were calibrated, the markers couldn't provide a usable board pose on their own, but they could already serve as a referee: every IR-fitted pose has to agree with them or it's thrown out. The check is cheap, and it catches failure modes that are invisible from reprojection error alone.
 
 
-### Limitations, and What I'd Do Differently
+## Limitations, and What I'd Do Differently
 
 The remaining error is systematic rather than noise: running more frames through the same pipeline won't reduce it. Getting below the current level is a capture problem, not an algorithm problem.
 
@@ -237,7 +237,7 @@ The remaining error is systematic rather than noise: running more frames through
 - **A deliberate capture protocol.** Since only static-board frames contribute, slowly sweeping the board around is mostly wasted motion. The efficient protocol is place, pause, move: set the board down, hold for a few seconds, relocate, and cover each camera's central field of view at several distances and orientations.
 
 
-### Conclusion
+## Conclusion
 
 The approach here sidesteps the co-visibility problem by using the OptiTrack infrastructure as a calibration scaffold. Instead of requiring cameras to share a common field of view, the calibration board acts as a physical link visible to all three observers at once: to the RGB cameras and the infrared cameras through the ArUco pattern, and to the tracking system through its markers. The infrared cameras calibrate where the markers sit on the board, the markers then anchor the board's pose in every frame, and each ZED camera is calibrated against that marker-anchored trajectory, with no direct overlap between ZED cameras required.
 

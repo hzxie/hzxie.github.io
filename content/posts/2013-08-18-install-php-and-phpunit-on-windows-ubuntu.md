@@ -16,7 +16,7 @@ tags:
 
 PHPUnit is the de-facto testing framework for PHP. This guide gets PHP and PHPUnit running on Windows and Ubuntu, then writes and runs a first test to confirm the setup works.
 
-### Install PHP
+## Install PHP
 
 PHPUnit 13 requires **PHP 8.4 or newer**, and PHP 8.5 is the current stable release, so install that if you can.
 
@@ -49,7 +49,7 @@ Zend Engine v4.5.7, Copyright (c) Zend Technologies
 
 If this fails, something is wrong with the PHP install or your `PATH`. Fix it before continuing.
 
-### Install PHPUnit
+## Install PHPUnit
 
 There are two common ways to install PHPUnit. Use **Composer** when you want PHPUnit scoped to a single project (the usual choice), or the **PHAR** when you want one standalone executable on the machine.
 
@@ -87,7 +87,7 @@ php phpunit-13.phar --version
 
 Either way, the output should be something like `PHPUnit 13.2.1 by Sebastian Bergmann and contributors.`
 
-### Write and run your first test
+## Write and run your first test
 
 Installing the tool is only half the job. Let's prove the setup works with a tiny test, using the Composer install from above.
 
@@ -183,13 +183,13 @@ OK (2 tests, 2 assertions)
 
 Two dots, two passing tests. PHPUnit is working, and you have a project layout to build on.
 
-### Troubleshooting
+## Troubleshooting
 
 * **`composer: command not found`** — install Composer first; see the [Composer download page](https://getcomposer.org/download/).
 * **`phpunit/phpunit ... requires php >= 8.4.1`** — your PHP is too old for PHPUnit 13. Either upgrade PHP, or pin an older line that still supports your version (for example `composer require --dev phpunit/phpunit ^11`).
 * **"Class not found" / no tests run** — double-check the `autoload` paths in `composer.json` and rerun `composer dump-autoload`.
 
-### References
+## References
 
 * [Download PHP for Windows](https://www.php.net/downloads.php?os=windows)
 * [Install Composer](https://getcomposer.org/download/)

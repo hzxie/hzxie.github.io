@@ -1,5 +1,6 @@
 ---
 title: CityDreamer
+subtitle: 'Compositional Generative Model of Unbounded 3D Cities'
 slug: city-dreamer
 author: Haozhe Xie
 type: project
@@ -19,8 +20,6 @@ tags:
 
 {{% row %}}
 {{% column class="col-lg-10 col-md-9 col-8" %}}
-#### CityDreamer: Compositional Generative Model of Unbounded 3D Cities
-
 [Haozhe Xie](https://infinitescript.com), [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
 
 S-Lab, Nanyang Technological University
@@ -42,7 +41,7 @@ S-Lab, Nanyang Technological University
 
 ![Teaser](/projects/CityDreamer/CityDreamer-Teaser.webp)
 
-##### Abstract
+## Abstract
 
 In recent years, extensive research has focused on 3D natural scene generation, but the domain of 3D city generation has not received as much exploration. This is due to the greater challenges posed by 3D city generation, mainly because humans are more sensitive to structural distortions in urban environments. Additionally, generating 3D cities is more complex than 3D natural scenes since buildings, as objects of the same class, exhibit a wider range of appearances compared to the relatively consistent appearance of objects like trees in natural scenes. To address these challenges, we propose CityDreamer, a compositional generative model designed specifically for unbounded 3D cities, which separates the generation of building instances from other background objects, such as roads, green lands, and water areas, into distinct modules. Furthermore, we construct two datasets, OSM and GoogleEarth, containing a vast amount of real-world city imagery to enhance the realism of the generated 3D cities both in their layout and appearance. Through extensive experiments, CityDreamer has proven its superiority over state-of-the-art methods in generating a wide range of lifelike 3D cities.
 
@@ -76,7 +75,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{% /column %}}
 {{% /row %}}
 
-##### Gallery
+## Gallery
 
 {{% row %}}
 {{% column class="col-md-6" %}}
@@ -87,7 +86,7 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 {{% /column %}}
 {{% /row %}}
 
-##### Spotlight Video
+## Spotlight Video
 
 {{< youtube te4zinLTYz0 >}}
 
@@ -105,12 +104,12 @@ In recent years, extensive research has focused on 3D natural scene generation, 
     })
 </script>
 
-##### Related Works
+## Related Works
 
 - [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation](gaussian-city.md)
 - [CityDreamer4D: Compositional Generative Model of Unbounded 4D Cities](city-dreamer-4d.md)
 
-##### Acknowledgments
+## Acknowledgments
 
 This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOE-T2EP20221-0012), NTU NAP, and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
 

@@ -1,5 +1,6 @@
 ---
 title: Pix2Vox
+subtitle: 'Context-aware 3D Reconstruction from Single and Multi-view Images'
 author: Haozhe Xie
 type: project
 date: 2019-04-30T14:58:00+00:00
@@ -15,8 +16,6 @@ tags:
 - Context-aware Fusion
 ---
 
-#### Pix2Vox: Context-aware 3D Reconstruction from Single and Multi-view Images
-
 Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang, Wenxiu Sun
 
 {{< badge-arxiv id="1901.11153" >}}
@@ -24,7 +23,7 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Shengping Zhang, Wenxiu 
 
 ![Teaser](/projects/Pix2Vox/Pix2Vox-Overview.webp)
 
-##### Abstract
+## Abstract
 
 Recovering the 3D representation of an object from single-view or multi-view RGB images by deep neural networks has attracted increasing attention in the past few years. Several mainstream works (e.g., 3D-R2N2) use recurrent neural networks (RNNs) to fuse multiple feature maps extracted from input images sequentially. However, when given the same set of input images with different orders, RNN-based approaches are unable to produce consistent reconstruction results. Moreover, due to long-term memory loss, RNNs cannot fully exploit input images to refine reconstruction results. To solve these problems, we propose a novel framework for single-view and multi-view 3D reconstruction, named Pix2Vox. By using a well-designed encoder-decoder, it generates a coarse 3D volume from each input image. Then, a context-aware fusion module is introduced to adaptively select high-quality reconstructions for each part (e.g., table legs) from different coarse 3D volumes to obtain a fused 3D volume. Finally, a refiner further refines the fused 3D volume to generate the final output. Experimental results on the ShapeNet and Pix3D benchmarks indicate that the proposed Pix2Vox outperforms state-of-the-arts by a large margin. Furthermore, the proposed method is 24 times faster than 3D-R2N2 in terms of backward inference time. The experiments on ShapeNet unseen 3D categories have shown the superior generalization abilities of our method.
 
@@ -52,7 +51,7 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 {{% /column %}}
 {{% /row %}}
 
-##### Spotlight Video
+## Spotlight Video
 
 {{< youtube 2cOwdcqgZ3c >}}
 
@@ -70,7 +69,7 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
     })
 </script>
 
-##### Gallary
+## Gallary
 
 Click the images below to show the corresponding reconstruction result.
 
@@ -126,6 +125,6 @@ $("#c").css({ "width": width, "height": width * 0.5 })
 $("#renderings li:first-child > img").click()
 </script>
 
-##### License
+## License
 
 This project is open-sourced under MIT license.

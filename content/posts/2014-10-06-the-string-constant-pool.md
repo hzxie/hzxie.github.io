@@ -14,7 +14,7 @@ tags:
 
 The String Constant Pool is a JVM-wide cache of string literals: when different parts of your code reference a string with the same content, they can share a single `String` object instead of allocating a new one each time. This is possible only because `String` is immutable in Java, combined with the String interning mechanism. In other words, the pool is an application of the Flyweight design pattern.
 
-### String Pool Examples
+## String Pool Examples
 
 ```java
 String s1 = "Hello";
@@ -30,7 +30,7 @@ System.out.println(s4 == s5);  // false
 System.out.println(s1 == s6);  // true
 ```
 
-### Explanation
+## Explanation
 
 The references of `s1`, `s2`, `s3`, and `s6` all point to the same pooled object, while `s4` and `s5` do not. Here is why:
 
@@ -46,11 +46,11 @@ Objects created with `new String(...)` live in the **heap**, while interned stri
 
 > **Note:** Where the string pool itself lives has changed across JVM versions. Up to Java 6 it sat in the **Method Area** (PermGen). Java 7 moved the pool into the **heap**, and Java 8 removed PermGen altogether. So on any modern JVM, both the pool and `new String(...)` objects reside in the heap, just in different regions.
 
-### Something about intern()
+## Something about intern()
 
 When the intern method is invoked, if the pool already contains a string equal to this String object as determined by the equals(Object) method, then the string from the pool is returned. Otherwise, this String object is added to the pool, and a reference to this String object is returned.
 
-### References
+## References
 
   * [`String#intern()` (Oracle Java SE documentation)](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#intern--)
   * [What Is Java String Pool (JournalDev)](https://www.journaldev.com/797/what-is-java-string-pool)

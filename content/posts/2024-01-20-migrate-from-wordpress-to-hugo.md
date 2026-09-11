@@ -15,7 +15,7 @@ tags:
 
 I recently switched from WordPress to Hugo. This post outlines the reasons behind my migration and provides a step-by-step guide on how to make the transition.
 
-### Rethinking Why Use WordPress
+## Rethinking Why Use WordPress
 
 I began using WordPress in 2009 when static site generators were not prevalent, and WordPress was the go-to CMS for nearly everyone.
 However, since my blog had infrequent updates but high readership, I started reconsidering the use of WordPress. 
@@ -24,14 +24,14 @@ However, since my blog had infrequent updates but high readership, I started rec
 The database-driven CMS, with WordPress being the most well-known, does not offer any features that cannot be achieved with static HTMLs but with a slower loading speed.
 Moreover, functionalities such as comments and search can now be replaced by existing solutions, such as the widely-used Disqus.
 
-### Why Choose Hugo?
+## Why Choose Hugo?
 
 There are various well-known static site generators today, including Jekyll, Hexo, and Hugo. 
 Many articles compare these three generators.
 Upon a brief review of these articles, I discovered that both Hexo and Hugo are suitable options, whereas Jekyll tends to slow down as website content grows.
 Personally, I opted for Hugo due to my preference for the Go language; my intuition suggested it would be faster than Hexo, which is based on JavaScript.
 
-### New Hugo Theme: Citrus Glow
+## New Hugo Theme: Citrus Glow
 
 While using WordPress, I developed my own theme called Logger, which is available on [GitHub](https://github.com/hzxie/Logger). Upon transitioning to Hugo, **I rewrote this theme in Hugo and open-sourced it on [GitLab](https://gitlab.com/hzxie/citrus-glow)**.
 
@@ -52,9 +52,9 @@ I've compiled a list of articles I referred to while learning to write this them
 - [LaTeX Support](https://mertbakir.gitlab.io/hugo/math-typesetting-in-hugo/): Hugo did not have built-in support for LaTeX in Markdown. Consequently, many bloggers opted for [katex](https://katex.org/) to handle LaTeX rendering. However, in my experience, I have found that [MathJAX](https://www.mathjax.org/) offers significantly better support for LaTeX, especially for complex equations.
 - [In-site Search](https://ruddra.com/amp/add-search-functionality-hugo/): How to implement an in-site search for Hugo. Through my experience, I've discovered that [fuse.js](https://www.fusejs.io/) outperforms [lunr.js](https://lunrjs.com/). Consequently, I've integrated fuse.js into the theme I created. For more accurate search results, you may also explore using [Algolia](https://harrycresswell.com/writing/hugo-algolia-2/).
 
-### How I Migrated 100 Pages from WordPress
+## How I Migrated 100 Pages from WordPress
 
-#### Export WordPress Posts to Markdown
+### Export WordPress Posts to Markdown
 
 The [Hugo official migration tutorial](https://gohugo.io/tools/migrations/) recommends using "wordpress-to-hugo-exporter" to export posts from WordPress. 
 It's important to note that this plugin is not officially provided by Hugo.
@@ -76,7 +76,7 @@ with open(sys.argv[1]) as fp:
 ...
 {{< /gist >}}
 
-#### Keep URLs Unchanged
+### Keep URLs Unchanged
 
 After transitioning to Hugo, another crucial issue is ensuring that the previous URLs remain as unchanged as possible. 
 On one hand, the new URLs of posts should stay consistent with those in WordPress. 
@@ -104,7 +104,7 @@ server {
 }
 ```
 
-#### Deployment and Loading Time
+### Deployment and Loading Time
 
 Upon transitioning to Hugo, the loading time, as indicated by [Service Status](https://status.infinitescript.com), exhibited a notable decrease from 300 ms to 100 ms.
 
@@ -209,7 +209,7 @@ jobs:
         uses: actions/deploy-pages@v3
 ```
 
-### Final Thoughts
+## Final Thoughts
 
 Migrating around 100 posts from a WordPress site I had run since 2009 took a weekend of scripting and a few more evenings of proofreading the converted Markdown. In hindsight, the effort paid off: the site now loads about three times faster, costs nothing to host on GitHub Pages and UpYun, and no longer needs database backups, plugin updates, or security patches. Writing in plain Markdown and letting Git track every revision also turns out to be far more pleasant than the WordPress editor ever was.
 

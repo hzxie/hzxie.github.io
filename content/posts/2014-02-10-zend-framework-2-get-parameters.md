@@ -17,7 +17,7 @@ The easiest way to read request parameters in a Zend Framework 2 controller is t
 
 > **Note:** Zend Framework 2 has been deprecated. The project moved to the Linux Foundation in 2019 and lives on as [Laminas](https://getlaminas.org/); the `Zend\` namespace became `Laminas\`, so the plugin shown here is now `Laminas\Mvc\Controller\Plugin\Params` (in the `laminas/laminas-mvc` package). The API is unchanged, so the examples below still apply after that rename.
 
-### Get a single value
+## Get a single value
 
 To get the value of a named parameter in a controller, you will need to select the appropriate method for the type of parameter you are looking for and pass in the name.
 
@@ -29,7 +29,7 @@ $this->params()->fromHeader('paramname'); // From header
 $this->params()->fromFiles('paramname'); // From file being uploaded
 ```
 
-#### Default values
+### Default values
 
 All of these methods also support default values that will be returned if no parameter with the given name is found.
 
@@ -40,7 +40,7 @@ $orderBy = $this->params()->fromQuery('orderby', 'name');
 When visiting <http://example.com/?orderby=birthdate>, _$orderBy_ will have the value **_birthdate_**.  
 When visiting <http://example.com/>, _$orderBy_ will have the _default_ value **_name_**.
 
-### Get all parameters
+## Get all parameters
 
 To get all parameters of one type, just don't pass in anything and the Params plugin will return an array of values with their names as keys.
 
@@ -57,7 +57,7 @@ array(
 );
 ```
 
-### Not using the Params plugin
+## Not using the Params plugin
 
 If you check the [source code][3] for the Params plugin, you will see that it's just a thin wrapper around other controllers to allow for more consistent parameter retrieval. If you for some reason want/need to access them directly, you can see in the source code how it's done.
 

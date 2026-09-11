@@ -23,7 +23,7 @@ The four are really just combinations of two independent choices:
 
 One note before we start: despite the parentheses you often see, `include` and `require` are *language constructs*, not functions. Both `require 'core.php';` and `require('core.php');` work, but the manual recommends the parenthesis-free form, which is what I'll use throughout.
 
-### include
+## include
 
 `include` pulls a file into the current script and executes its code at the point where the statement appears. It takes a single argument: the path to the file you want to include.
 
@@ -48,7 +48,7 @@ foreach ($products as $product) {
 
 If the file can't be found, `include` raises an `E_WARNING` and the script continues. That makes it the right choice when a missing file should degrade gracefully rather than take down the page.
 
-### include_once
+## include_once
 
 `include_once` behaves exactly like `include`, except PHP loads the file at most once per request. If the same file has already been included, the second call is silently skipped:
 
@@ -61,7 +61,7 @@ foreach ($products as $product) {
 
 The main reason to reach for `_once` is to avoid re-running code that must not run twice, most commonly a file that defines functions or classes. Including such a file a second time would trigger a fatal "cannot redeclare" error, and `include_once` guards against exactly that.
 
-### require
+## require
 
 `require` is identical to `include` with one difference: if the file is missing, it halts the script with a fatal error instead of a warning. As the name suggests, the file is required for the application to work.
 
@@ -71,7 +71,7 @@ Since PHP 8.0 that failure is an `Error` exception (it was an `E_COMPILE_ERROR` 
 require 'core.php';
 ```
 
-### require_once
+## require_once
 
 `require_once` combines `require` and `include_once`: the file must exist (or the script dies), and it is loaded at most once. It's the strictest of the four, and the one I reach for most when wiring up a page.
 
@@ -85,7 +85,7 @@ Going back to the template example, `require_once` is what you usually want for 
 <?php require_once "footer.php"; ?>
 ```
 
-### Summary
+## Summary
 
 Here is the whole picture at a glance:
 
@@ -102,7 +102,7 @@ As a rule of thumb:
 
 When in doubt, prefer `require_once`: failing loudly and loading once is almost always what you want.
 
-### Reference
+## Reference
 
 * [include (PHP Manual)](https://www.php.net/manual/en/function.include.php)
 * [require (PHP Manual)](https://www.php.net/manual/en/function.require.php)

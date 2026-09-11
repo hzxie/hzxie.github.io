@@ -17,11 +17,11 @@ Consistent hashing is a special kind of hashing such that when a hash table is r
 
 Consistent hashing achieves the same goals as Rendezvous hashing (also called HRW Hashing). The two techniques use different algorithms and were devised independently and contemporaneously.
 
-### Problem with Distributed Cache
+## Problem with Distributed Cache
 
 The need for consistent hashing arose from limitations experienced while running collections of caching machines - web caches, for example. If you have a collection of n cache machines then a common way of load balancing across them is to put object o in cache machine number hash(o) mod n. This works well until you add or remove cache machines (for whatever reason), for then n changes and every object is hashed to a new location. This can be catastrophic, since the originating content servers are swamped with requests from the cache machines. It's as if the cache had suddenly disappeared. This is exactly the problem consistent hashing is designed to avoid.
 
-### Consistent Hashing
+## Consistent Hashing
 
 Consistent hashing was first described in the 1997 paper [_Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web_](https://dl.acm.org/doi/10.1145/258533.258660) by David Karger _et al_. It is used in distributed storage systems like [Amazon Dynamo][1], [memcached][2], [Project Voldemort][3] and [Riak][4].
 
@@ -35,7 +35,7 @@ Suppose we have 4 data objects and we calculate the hash value of each one and p
 
 According to the consistent hash algorithm, the data object A will be located in Server 1, the data object D will be located in Server 3, and the data objects B and C will be located in Server 2.
 
-#### Error Tolerance and Scalability
+### Error Tolerance and Scalability
 
 In this section, we are going to talk about the error tolerance and scalability in a consistent hashing algorithm.
 
@@ -53,7 +53,7 @@ What if we add a server to the hash ring?
 
 We'll find that only the data object B is relocated to Server 4.
 
-#### Virtual Nodes
+### Virtual Nodes
 
 So far the algorithm seems to work well. However, the size of the intervals assigned to each cache is pretty hit-and-miss. Since server positions are essentially random, we can end up with a very non-uniform distribution of objects between caches. In the figure below, for example, Server 1 stores most of the data objects, which decreases the performance of the hash ring.
 
@@ -65,11 +65,11 @@ The solution is to introduce "virtual nodes", which are replicas of cache points
 
 Any data object that lands on Memcached Server 1#1, Memcached Server 1#2, or Memcached Server 1#3 is actually stored on Memcached Server 1. Spreading each physical server across many points on the ring evens out the distribution of objects between caches.
 
-### Usage
+## Usage
 
 So how can you use consistent hashing? You are most likely to meet it in a library, rather than having to code it yourself. For example, as mentioned above, Memcached, a distributed memory object caching system, now has clients that support consistent hashing. Last.fm's ketama by Richard Jones was the first, and there is now a Java implementation by Dustin Sallings. It is interesting to note that only the client needs to implement the consistent hashing algorithm; the Memcached server itself is unchanged. Other systems that employ consistent hashing include [Chord][11], a distributed hash table, and Amazon's Dynamo, a key-value store.
 
-### References
+## References
 
   * [Consistent Hashing (Coding Labs)](https://blog.codinglabs.org/articles/consistent-hashing.html)
   * [Consistent hashing (Wikipedia)](https://en.wikipedia.org/wiki/Consistent_hashing)

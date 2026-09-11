@@ -19,13 +19,13 @@ Server-Sent Events (SSE) let a server push a continuous stream of updates to the
 
 > **Note:** This post has been updated for current Spring (5.x/6.x), with or without Spring Boot. `SseEmitter` is a plain Spring MVC feature and needs no extra dependency. It was originally written against the Spring 4.2 RC2 milestone build before it reached Maven Central, so the original walked through configuring a milestone repository and enabling async support by hand; neither is needed now.
 
-### What are Server-Sent Events?
+## What are Server-Sent Events?
 
 Server-Sent Events are a [W3C/WHATWG standard](https://html.spec.whatwg.org/multipage/server-sent-events.html) describing how a server keeps sending data to a client after the initial connection is established. The response uses the `text/event-stream` content type, and the browser consumes it through the `EventSource` JavaScript API. Unlike WebSockets, the channel is one-way (server to client only), which makes it a natural fit for notifications, progress updates, and live feeds.
 
 Every modern browser supports SSE. The notable exception was Internet Explorer, which never implemented `EventSource`; since IE is now end-of-life, this rarely matters in practice. If you must support a legacy client, Spring's [WebSocket messaging with SockJS fallback](https://docs.spring.io/spring-framework/reference/web/websocket/fallback.html) is the usual alternative.
 
-### Streaming from a Spring controller
+## Streaming from a Spring controller
 
 A controller method returns an `SseEmitter` instead of a normal response body. Spring keeps the request open and streams whatever you write to the emitter, formatted as SSE events.
 
@@ -51,7 +51,7 @@ sseEmitter.complete();
 
 `SseEmitter` is part of Spring MVC (`spring-webmvc`), so you do not need Spring Boot for any of this. The only environment difference is async support: a classic `web.xml` deployment has to enable it on the dispatcher servlet (`<async-supported>true</async-supported>`), whereas Spring Boot registers the servlet for you with async already on. That, plus an embedded server and managed dependency versions, is all Boot buys you here; the streaming code is identical either way.
 
-### Pushing events from a message queue
+## Pushing events from a message queue
 
 That "another thread" is the interesting part of any real application. In a [project of mine](https://github.com/hzxie/voj) I use [ActiveMQ](https://activemq.apache.org) to talk to a separate judging process. When a result lands on the queue, ActiveMQ invokes my `onMessage()` listener, and I want to push that result to whichever browser is waiting for it. The catch is that the code receiving the message (a JMS listener) is nowhere near the code holding the `SseEmitter` (the controller). Spring's application events connect the two without coupling them.
 
@@ -134,7 +134,7 @@ public SseEmitter getRealTimeMessages(@RequestParam long submissionId) {
 
 Those `onCompletion` / `onTimeout` / `onError` callbacks are easy to forget and important to get right. When a browser closes the tab or the connection times out, the emitter is finished, but its entry stays in the map; without removing it, every disconnected client leaks an `SseEmitter`. (`ConcurrentHashMap` gives the thread-safe access this needs, since the listener thread and request threads touch the map concurrently.)
 
-### Consuming the stream in the browser
+## Consuming the stream in the browser
 
 On the browser side there is no library to install. Open an `EventSource` against the endpoint and handle each message as it arrives:
 
@@ -149,11 +149,11 @@ Each `send(...)` on the server fires one `onmessage` on the client, in order, un
 
 ![Server-Sent Events streaming to the browser](/2015/07/Sever-Sent-Event.webp)
 
-### Conclusion
+## Conclusion
 
 `SseEmitter` paired with application events gives you a clean, push-based pipeline: the component that produces data (a JMS listener, a scheduled job, anything) publishes an event and stays ignorant of HTTP, while a small listener fans those events out to the connected clients. The one thing to stay disciplined about is emitter lifecycle. The full working example lives in the [VOJ project](https://github.com/hzxie/voj) on GitHub.
 
-### References
+## References
 
   * [Web MVC asynchronous requests and SSE (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html)
   * [Better application events in Spring Framework 4.2 (Spring Blog)](https://spring.io/blog/2015/02/11/better-application-events-in-spring-framework-4-2)

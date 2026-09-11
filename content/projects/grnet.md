@@ -1,5 +1,6 @@
 ---
 title: GRNet
+subtitle: 'Gridding Residual Network for Dense Point Cloud Completion'
 author: Haozhe Xie
 type: project
 date: 2020-07-03T06:42:00+00:00
@@ -14,8 +15,6 @@ tags:
 - Point Cloud Completion
 ---
 
-#### GRNet: Gridding Residual Network for Dense Point Cloud Completion
-
 Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Sun
 
 {{< badge-arxiv id="2006.03761" >}}
@@ -23,7 +22,7 @@ Haozhe Xie, Hongxun Yao, Shangchen Zhou, Jiageng Mao, Shengping Zhang, Wenxiu Su
 
 ![Teaser](/projects/GRNet/GRNet-Overview.webp)
 
-##### Abstract
+## Abstract
 
 Estimating the complete 3D point cloud from an incomplete one is a key problem in many vision and robotics applications. Mainstream methods (e.g., PCN and TopNet) use Multi-layer Perceptrons (MLPs) to directly process point clouds, which may cause the loss of details because the structural and context of point clouds are not fully considered. To solve this problem, we introduce 3D grids as intermediate representations to regularize unordered point clouds. We therefore propose a novel Gridding Residual Network (GRNet) for point cloud completion. In particular, we devise two novel differentiable layers, named Gridding and Gridding Reverse, to convert between point clouds and 3D grids without losing structural information. We also present the differentiable Cubic Feature Sampling layer to extract features of neighboring points, which preserves context information. In addition, we design a new loss function, namely Gridding Loss, to calculate the L1 distance between the 3D grids of the predicted and ground truth point clouds, which is helpful to recover details. Experimental results indicate that the proposed GRNet performs favorably against state-of-the-art methods on the ShapeNet, Completion3D, and KITTI benchmarks.
 
@@ -56,7 +55,7 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
 {{% /column %}}
 {{% /row %}}
 
-##### Spotlight Video
+## Spotlight Video
 
 {{< youtube doalYIq5jNc >}}
 
@@ -74,6 +73,6 @@ Estimating the complete 3D point cloud from an incomplete one is a key problem i
     })
 </script>
 
-##### License
+## License
 
 This project is open sourced under MIT license.

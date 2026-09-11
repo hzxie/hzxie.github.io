@@ -14,15 +14,15 @@ tags:
 
 In computing, a regular expression is a specific pattern that provides concise and flexible means to "match" (specify and recognize) strings of text, such as particular characters, words, or patterns of characters. Common abbreviations for "regular expression" include regex and regexp.
 
-### Basic Concepts
+## Basic Concepts
 
 A regular expression, often called a pattern, is an expression that specifies a set of strings. To specify such sets of strings, rules are often more concise than lists of a set's members. For example, the set containing the three strings "Handel", "Händel", and "Haendel" can be specified by the pattern H(ä|ae?)ndel (or alternatively, it is said that the pattern matches each of the three strings). In most formalisms, if there exists at least one regex that matches a particular set then there exist an infinite number of such expressions. Most formalisms provide the following operations to construct regular expressions.
 
-#### Boolean "or"
+### Boolean "or"
 
 A vertical bar separates alternatives. For example, gray|grey can match "gray" or "grey".
 
-#### Quantification
+### Quantification
 
 A quantifier after a token (such as a character) or group specifies how often that preceding element is allowed to occur. The most common quantifiers are the question mark ?, the asterisk * (derived from the Kleene star), and the plus sign + (Kleene cross).
 
@@ -30,15 +30,15 @@ A quantifier after a token (such as a character) or group specifies how often th
 - \* The asterisk indicates there is zero or more of the preceding element. For example, ab*c matches "ac", "abc", "abbc", "abbbc", and so on.
 - \+ The plus sign indicates there is one or more of the preceding element. For example, ab+c matches "abc", "abbc", "abbbc", and so on, but not "ac".
 
-#### Grouping
+### Grouping
 
 Parentheses are used to define the scope and precedence of the operators (among other uses). For example, gray|grey and gr(a|e)y are equivalent patterns which both describe the set of "gray" or "grey".
 
-### Formal Language Theory
+## Formal Language Theory
 
 Regular expressions describe regular languages in formal language theory. They have the same expressive power as regular grammars.
 
-#### Formal Definition
+### Formal Definition
 
 Regular expressions consist of constants and operator symbols that denote sets of strings and operations over these sets, respectively. The following definition is standard, and found as such in most textbooks on formal language theory. Given a finite alphabet Σ, the following constants are defined as regular expressions:
 
@@ -60,7 +60,7 @@ To avoid parentheses it is assumed that the Kleene star has the highest priority
   * `(a|b)*` denotes the set of all strings with no symbols other than "a" and "b", including the empty string: {ε, "a", "b", "aa", "ab", "ba", "bb", "aaa", ...}
   * `ab*(c|ε)` denotes the set of strings starting with "a", then zero or more "b"s and finally optionally a "c": {"a", "ac", "ab", "abc", "abb", "abbc", ...}
 
-#### Expressive power and compactness
+### Expressive power and compactness
 
 The formal definition of regular expressions is purposely parsimonious and avoids defining the redundant quantifiers `?` and `+`, which can be expressed as follows: `a+` = `aa*`, and `a?` = `(a|ε)`. Sometimes the complement operator is added, to give a _generalized regular expression_; here _R<sup>c</sup>_ matches all strings over Σ* that do not match _R_. In principle, the complement operator is redundant, as it can always be circumscribed by using the other operators. However, the process for computing such a representation is complex, and the result may require expressions of a size that is double exponentially larger.
 
@@ -70,7 +70,7 @@ On the other hand, it is known that every deterministic finite automaton accepti
 
 Finally, it is worth noting that many real-world "regular expression" engines implement features that cannot be described by the regular expressions in the sense of formal language theory; see below for more on this.
 
-#### Deciding equivalence of regular expressions
+### Deciding equivalence of regular expressions
 
 As seen in many of the examples above, there is more than one way to construct a regular expression to achieve the same results.
 

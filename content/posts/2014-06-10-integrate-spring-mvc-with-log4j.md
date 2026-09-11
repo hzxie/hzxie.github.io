@@ -16,7 +16,7 @@ Integrating Log4j into a Spring MVC application is quite straightforward: includ
 
 > **Note:** This post targets **Log4j 1.x**, which reached end of life in August 2015 and has known vulnerabilities (e.g. CVE-2019-17571, CVE-2021-4104). Treat it as a reference for maintaining legacy projects only. For anything new, prefer **SLF4J + Logback** (the default in Spring Boot) or **Log4j 2.x**. Their configuration and API differ entirely from what's shown here, and the official link below now redirects to Log4j 2.
 
-### Add Log4j Library to Your Project
+## Add Log4j Library to Your Project
 
 Download the Log4j library from the [official website](http://logging.apache.org/log4j/), or via Maven :
 
@@ -28,7 +28,7 @@ Download the Log4j library from the [official website](http://logging.apache.org
 </dependency>
 ```
 
-### Create log4j.properties
+## Create log4j.properties
 
 Create a Log4j properties file (log4j.properties), and put it into the project class path. See the figure below:
 
@@ -59,7 +59,7 @@ A few keys are worth understanding before you copy this over:
   * An **appender** decides *where* a message goes. `ConsoleAppender` prints to stdout, while `DailyRollingFileAppender` writes to a file and rolls over to a new one every day according to `DatePattern`.
   * **`ConversionPattern`** decides *how* each line looks: `%p` is the level, `%d` the timestamp, `%c` the logger (class) name, and `%m%n` the message followed by a line break.
 
-### Use Log4j in Spring MVC
+## Use Log4j in Spring MVC
 
 Only two lines below are actually about Log4j, obtaining a `Logger` for the class and writing a message with `logger.info()`. Everything else is ordinary Spring MVC controller code:
 
@@ -81,7 +81,7 @@ public class AccountsController {
 }
 ```
 
-### Disable Log4j in Test Environment
+## Disable Log4j in Test Environment
 
 During unit tests you usually don't want Log4j flooding the console with `INFO` messages; it clutters the test output and slows the build down. The trick is to point the test run at a separate, silent Log4j configuration.
 

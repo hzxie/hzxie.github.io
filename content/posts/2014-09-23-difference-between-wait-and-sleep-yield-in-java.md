@@ -14,7 +14,7 @@ tags:
 
 The difference between wait() and sleep(), or between sleep() and yield(), is one of the oldest questions asked in Java interviews. All three pause the currently running thread, but they differ in who owns them, whether they release the lock, and how the thread wakes up again.
 
-### TL;DR
+## TL;DR
 
 | | `sleep()` | `yield()` | `wait()` |
 | --- | --- | --- | --- |
@@ -25,9 +25,9 @@ The difference between wait() and sleep(), or between sleep() and yield(), is on
 | Wakes up when | timeout expires or interrupted | the scheduler decides (maybe immediately) | `notify()`/`notifyAll()`, timeout, or interrupt |
 | Typical use | pause for a fixed time | hint to give up the CPU | coordination between threads |
 
-### JavaDoc Definition
+## JavaDoc Definition
 
-#### Thread Class
+### Thread Class
 
 **public static void sleep(long millis[, int nanos]) throws InterruptedException**
 
@@ -48,7 +48,7 @@ Yield is a heuristic attempt to improve relative progression between threads tha
 
 It is rarely appropriate to use this method. It may be useful for debugging or testing purposes, where it may help to reproduce bugs due to race conditions. It may also be useful when designing concurrency control constructs such as the ones in the java.util.concurrent.locks package.
 
-#### Object Class
+### Object Class
 
 **public final void wait([long timeout[, int nanos]]) throws InterruptedException**
 
@@ -89,7 +89,7 @@ IllegalArgumentException - if the value of timeout is negative or the value of n
 IllegalMonitorStateException - if the current thread is not the owner of this object's monitor.  
 InterruptedException - if any thread interrupted the current thread before or while the current thread was waiting for a notification. The interrupted status of the current thread is cleared when this exception is thrown.
 
-### OS’s Scheduler's Perspective
+## OS’s Scheduler's Perspective
 
 .sleep(n) says “I’m done with my timeslice, and please don’t give me another one for at least n milliseconds.” The OS doesn't even try to schedule the sleeping thread until the requested time has passed.
 
@@ -97,7 +97,7 @@ InterruptedException - if any thread interrupted the current thread before or wh
 
 .wait() says “I’m done with my timeslice. Don’t give me another timeslice until someone calls notify().” As with sleep, the OS won’t even try to schedule your task unless someone calls notify (or one of a few other wakeup scenarios occurs).
 
-### Difference between sleep() and wait() in Java
+## Difference between sleep() and wait() in Java
 
 Both put the current thread on hold, but they differ on almost every other axis:
 
@@ -126,7 +126,7 @@ Both put the current thread on hold, but they differ on almost every other axis:
   * sleep(): pausing for a known interval (time-based synchronization).
   * wait(): coordinating work between threads (inter-thread synchronization).
 
-#### Example
+### Example
 
 ```java
 public class ThreadTest implements Runnable {
@@ -184,7 +184,7 @@ The two outputs come from the same code, and the only thing that changes is whet
   * With `Thread.sleep(1000)`, `secondMethod()` keeps the monitor on `threadTest` while it sleeps. The spawned thread cannot enter `firstMethod()` (also `synchronized(this)`) until `secondMethod()` finishes, so `secondMethod()` runs first: `10 * 200 = 2000`, then `firstMethod()` adds 100 to give `2100`.
   * With `this.wait(1000)`, `secondMethod()` releases the monitor while it waits. The spawned thread immediately enters `firstMethod()`: `10 + 100 = 110`. When `wait()` returns and reacquires the monitor, `secondMethod()` runs: `110 * 200 = 22000`.
 
-### Difference between sleep() and yield() in Java
+## Difference between sleep() and yield() in Java
 
 Both are static methods on `Thread` that pause the current thread without releasing any lock, but the resemblance ends there:
 
@@ -193,7 +193,7 @@ Both are static methods on `Thread` that pause the current thread without releas
   * **Interruptible:** sleep() throws `InterruptedException`; yield() does not.
   * **Typical use:** sleep() to wait a known interval; yield() to hint the scheduler inside compute-heavy loops (rarely needed in practice).
 
-### Difference between yield() and wait() in Java
+## Difference between yield() and wait() in Java
 
 yield() method **pauses the currently executing** thread temporarily for giving a chance to the remaining waiting threads of the same priority to execute. If there is no waiting thread or all the waiting threads have a lower priority then the same thread will continue its execution. The yielded thread when it will get the chance for execution is decided by the thread scheduler whose behavior is vendor dependent. The yield() method doesn't guarantee that the current thread will pause or stop, but it does guarantee that the CPU will be relinquished by the current thread as a result of the call to Thread.yield() in Java.
 
@@ -208,7 +208,7 @@ Here is a list of differences between yield() and wait(), good to remember for J
 
 You rarely need yield(), but if you have a compute-heavy app with logical task boundaries, inserting a yield **might** improve system responsiveness (at the expense of time, context switches, even just to the OS and back, aren’t free). Measure and test against goals you care about, as always.
 
-### Reference
+## Reference
 
   * [Thread (Java Platform SE 8 API)](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html)
   * [Object (Java Platform SE 8 API)](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html)

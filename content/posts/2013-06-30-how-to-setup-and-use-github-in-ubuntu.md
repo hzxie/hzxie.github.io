@@ -14,9 +14,9 @@ tags:
 
 If you are or want to be an open-source developer, you must try GitHub. It is a new hosted Git repository service that's being called a "social network" for programmers. It is basically a distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
 
-### Setup SSH key
+## Setup SSH key
 
-#### Generate SSH Key
+### Generate SSH Key
 
 Suppose you have created your account at [GitHub][1] and now want to work with it from your terminal.
 
@@ -60,7 +60,7 @@ The key's randomart image is:
 +-----------------+
 ```
 
-#### Add your SSH Key to GitHub
+### Add your SSH Key to GitHub
 
 Look up your SSH key in id_rsa.pub file:
 
@@ -74,7 +74,7 @@ Click "Add SSH Key", and paste your SSH key.
 
 ![Github-SSH-Key][2] 
 
-#### Test connection to GitHub
+### Test connection to GitHub
 
 ```bash
 ssh -vT git@github.com
@@ -94,28 +94,28 @@ Or, you will get a welcome message:
 Hi zjhzxhz! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-### Install Git
+## Install Git
 
 ```bash
 sudo apt-get install git
 ```
 
-### Working with git
+## Working with git
 
-#### Cloning
+### Cloning
 
 ```bash
 git clone git@github.com:username/projectname.git
 ```
 
-#### Configuring Git
+### Configuring Git
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your@email.com"
 ```
 
-#### Committing and Pushing Changes
+### Committing and Pushing Changes
 
 After making some changes to the code, stage them, commit, and push to the remote:
 
@@ -125,7 +125,7 @@ git commit
 git push origin master
 ```
 
-#### Syncing Your Fork with Upstream
+### Syncing Your Fork with Upstream
 
 Occasionally you will want to sync up your fork with the main project and pull down any official changes. Running `git pull upstream master` is the equivalent of manually doing:
 

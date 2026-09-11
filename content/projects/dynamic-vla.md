@@ -1,5 +1,6 @@
 ---
 title: DynamicVLA
+subtitle: 'A Vision-Language-Action Model for Dynamic Object Manipulation'
 slug: dynamic-vla
 author: Haozhe Xie
 type: project
@@ -15,8 +16,6 @@ tags:
 - Robotics
 - Physical Intelligence
 ---
-
-#### DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation
 
 [Haozhe Xie*](https://infinitescript.com), [Beichen Wen*](https://wenbc21.github.io/), Jiarui Zheng, [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Haiwen Diao](https://paranioar.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
 
@@ -34,7 +33,7 @@ S-Lab, Nanyang Technological University
 
 {{< gallery width="col-md-6 col-lg-4" urls="/projects/DynamicVLA/Franka-Orange.webp,/projects/DynamicVLA/PiPER-Apple-Green.webp,/projects/DynamicVLA/PiPER-PingPong.webp,/projects/DynamicVLA/PiPER-FoodCan.webp,/projects/DynamicVLA/PiPER-Cola.webp,/projects/DynamicVLA/PiPER-Orange.webp,/projects/DynamicVLA/PiPER-Apple-Red.webp,/projects/DynamicVLA/Franka-Apple-Red.webp,/projects/DynamicVLA/Franka-Potato.webp,/projects/DynamicVLA/Franka-Jujube.webp,/projects/DynamicVLA/Franka-Lemon.webp,/projects/DynamicVLA/Franka-Avocado.webp" >}}
 
-##### Highlights
+## Highlights
 
 ![Teaser](/projects/DynamicVLA/DynamicVLA-Teaser.webp)
 
@@ -42,16 +41,16 @@ S-Lab, Nanyang Technological University
 - **(b)** DynamicVLA tackles these challenges with Latent-Aware Action Streaming and Continuous Inference, removing pauses and ensuring seamless action transitions for open-ended dynamic manipulation under high-speed motion.
 - **(c)** The Dynamic Object Manipulation (DOM) benchmark, built from scratch, features 2.8K scenes and 206 objects for evaluating Perception, Interaction, and Generalization, while its auto data collection pipeline enables efficient gathering of 200K synthetic and 2K real-world episodes.
 
-##### Comparison to the SOTA VLAs
+## Comparison to the SOTA VLAs
 
-###### Interaction
+### Interaction
 
 Prompt: *Pick up the rolling cylinder and place it onto the wooden block.*
 
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-Franka-Coffee-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-Franka-Coffee-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -72,7 +71,7 @@ Prompt: *Grasp the rolling roasted sesame container and place it onto the blue f
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-PiPER-Sesame-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-PiPER-Sesame-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -88,14 +87,14 @@ DynamicVLA ✅
 {{% /column %}}
 {{% /row %}}
 
-###### Perception
+### Perception
 
 Prompt: *Get hold of the moving tennis ball and position it into the paper bowl.*
 
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-Franka-Tennis-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-Franka-Tennis-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -116,7 +115,7 @@ Prompt: *Catch the rolling tennis ball and set it within the blue-taped area.*
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-PiPER-Tennis-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-PiPER-Tennis-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -132,14 +131,14 @@ DynamicVLA ✅
 {{% /column %}}
 {{% /row %}}
 
-###### Generalization
+### Generalization
 
 Prompt: *Grasp the rolling plastic bottle and put it into the wooden box.*
 
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-Franka-Plastic-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-Franka-Plastic-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -160,7 +159,7 @@ Prompt: *Pick up the white golf ball and position it inside the red-taped area.*
 {{% row class="text-center" %}}
 {{% column class="col-xl-3 col-md-6" %}}
 π 0.5 ❌
-![Golf](/projects/DynamicVLA/CMP-PiPER-Golf-Pi05.webp)
+![π 0.5](/projects/DynamicVLA/CMP-PiPER-Golf-Pi05.webp)
 {{% /column %}}
 {{% column class="col-xl-3 col-md-6" %}}
 SmolVLA ❌
@@ -176,7 +175,7 @@ DynamicVLA ✅
 {{% /column %}}
 {{% /row %}}
 
-##### Spotlight Video
+## Spotlight Video
 
 {{< youtube NmJnHcI04_Q >}}
 
@@ -188,7 +187,7 @@ DynamicVLA ✅
 {{% /column %}}
 {{% column class="col-xl-9 col-lg-8 col-md-7" %}}
 - [Paper](https://arxiv.org/pdf/2601.22153)
-- [Source Code](https://github.com/hzxie/Dynamic-VLA)
+- [Source Code](https://github.com/hzxie/DynamicVLA)
 - [DOM Dataset](https://huggingface.co/datasets/hzxie/DOM)
 
 **Citation**
@@ -211,7 +210,7 @@ DynamicVLA ✅
 {{% /column %}}
 {{% /row %}}
 
-##### Acknowledgments
+## Acknowledgments
 
 We thank Prof. David Hsu (NUS) and Prof. Shengping Zhang (HIT) for their support and for providing access to the Franka Emika Panda robot utilized in this work.
 This work was supported by the Singapore Ministry of Education under its Academic Research Fund Tier 2 (MOE-T2EP20221-0012, MOE-T2EP20223-0002), and by cash and in-kind contributions from NTU S-Lab and industry partner(s).

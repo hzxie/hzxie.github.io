@@ -17,7 +17,7 @@ In this post, we describe how to use JUnit 5 to test your Spring MVC application
 
 > **Note:** This post has been **updated for Spring 5+**, where JUnit 5 support is built into `spring-test`. It was originally written for the early JUnit 5.1 days, when you needed a pile of workarounds (the `spring-test-junit5` bridge, the JitPack repository, and a custom Surefire provider), none of which are necessary anymore.
 
-### Setup Maven Dependencies
+## Setup Maven Dependencies
 
 We can get the required dependencies by declaring the `junit-jupiter` (version 5.x) aggregator dependency in our `pom.xml` file. 
 This single artifact transitively pulls in `junit-jupiter-api` (the public API for writing tests), `junit-jupiter-engine` (the test engine), and `junit-jupiter-params` (parameterized tests).
@@ -46,7 +46,7 @@ Both dependencies use `<scope>test</scope>`, which keeps them off your applicati
 
 After we have declared the required dependencies, we need to configure the `Maven Surefire Plugin`. Let’s find out how we can do it.
 
-### Configure Maven Surefire Plugin
+## Configure Maven Surefire Plugin
 
 Surefire is the Maven plugin that runs your unit tests during the `test` phase of the build (i.e. when you call `mvn test`). It has native JUnit 5 support since version 2.22.0, so we no longer need to add the `junit-platform-surefire-provider` or any extra plugin dependencies. We just declare a recent version of the plugin:
 
@@ -60,7 +60,7 @@ Surefire is the Maven plugin that runs your unit tests during the `test` phase o
 
 We have now created a Maven project that can run unit tests that use JUnit 5. Let’s move on and write a simple unit test with JUnit 5.
 
-### Write Simple Tests
+## Write Simple Tests
 
 Before we can write unit tests that use JUnit 5, we have to know these two things:
 
@@ -134,7 +134,7 @@ The remaining annotations are pure JUnit 5. Note that they all live under `org.j
 
 Run `mvn test` and Surefire will discover and execute both methods.
 
-### References
+## References
 
   * [JUnit 5 Tutorial: Running Unit Tests With Maven](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/)
   * [Testing with JUnit Jupiter (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/support-classes.html#testcontext-junit-jupiter-extension)

@@ -17,7 +17,7 @@ tags:
 
 It has been a long time since I last wrote a blog post. In the past few days, I updated the architecture of Infinite Script to accelerate the speed for Chinese users. In this article, I share the new architecture of our website with you, illustrated in the figure above.
 
-### Optimizing a CDN for Static Content Delivery
+## Optimizing a CDN for Static Content Delivery
 
 Static content does not change over a period of time. If it does change, the changes are predictable. Static content includes images, CSS sheets, JavaScripts, and PDF files. Because of this, CDNs can cache a copy of the content at their edge servers. They can then serve it whenever a client requests it. CDNs are best at optimizing the delivery of static content from edge servers to users. Therefore, we use the CDN from [Alibaba Cloud](https://alibabacloud.com).
 
@@ -27,7 +27,7 @@ To solve this problem, we create a secondary cache server for edge servers in Ma
 
 The secondary cache server works with the same principle as the edge servers do. If the requested file does not exist on the server, it fetches the file from the server located in the US and then saves it on the disk. There is an `index.php` in the web root directory for handling uncached files.
 
-### Optimizing a CDN for Dynamic Content Delivery
+## Optimizing a CDN for Dynamic Content Delivery
 
 WordPress is based on PHP and relational databases (_e.g._, MySQL). The pages are dynamically generated when users request them. Generating pages from PHP is not time-consuming, however, connecting to the server hosting WordPress takes a long time for users in some regions of China.
 

@@ -1,4 +1,17 @@
 subtitle: 'Powered by Haozhe Xie'
+description: 'Haozhe Xie is a researcher and engineer working on 3D vision, generative world models, and robot learning. Papers, projects, and notes on building systems that see, understand, and act.'
+
+# Default share image used by Open Graph / Twitter Card when a page has none.
+images:
+  - '/teaser.webp'
+
+# Site owner, used for schema.org Person and article authorship.
+author:
+  name: 'Haozhe Xie'
+  nameNative: '谢浩哲'
+  jobTitle: 'R&D Lead of Singapore Office'
+  affiliation: 'Dexmate'
+  image: '/avatars/hzxie.webp'
 slider:
   slides:
   - image: '/teaser.webp'

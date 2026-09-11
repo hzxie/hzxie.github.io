@@ -24,7 +24,7 @@ You will get a link to the finished working example on GitHub at the end of the 
 
 > **Note:** This tutorial targets Angular 2 with the 2016 toolchain, `typings`, `SystemJS`, and Electron 1.x. Both `typings` and the manual `SystemJS` setup have since been deprecated; for a new project today you'd reach for the Angular CLI and a bundler instead. The integration concepts below still hold, so the post is kept as a historical walkthrough.
 
-### Prerequisites
+## Prerequisites
 
 Before starting, please make sure that `node`, `npm`, `typescript`, `typings` are installed.
 
@@ -32,7 +32,7 @@ Before starting, please make sure that `node`, `npm`, `typescript`, `typings` ar
 npm install -g typescript typings
 ```
 
-### Setup Electron with TypeScript
+## Setup Electron with TypeScript
 
 The first thing you want to do is to initialize your project using `package.json`:
 
@@ -60,7 +60,7 @@ The first thing you want to do is to initialize your project using `package.json
 }
 ```
 
-#### Typings
+### Typings
 
 The type definition files used by this project are managed by the "typings" TypeScript Definition Manager, version 1.0 or higher. It is not necessary to have "typings" installed just to run this application. If you haven't installed this, you'll need to install "typings" as a global NPM module:
 
@@ -77,7 +77,7 @@ typings install dt~node --save --global
 
 After that, a directory named `typings` and a file named `typings.json` are created.
 
-#### TypeScript
+### TypeScript
 
 Next, you’ll need to set up TypeScript. For this, you’ll need a `tsconfig.json` file in your root. I’ll just give you the file you’ll need here:
 
@@ -102,7 +102,7 @@ Next, you’ll need to set up TypeScript. For this, you’ll need a `tsconfig.js
 
 Please note the exclude option. This setting greatly improves performance when using Atom or IntelliJ for development.
 
-#### The Electron Shell with TypeScript
+### The Electron Shell with TypeScript
 
 Now comes the fun part. Instead of the usual JavaScript main process from Electron's quickstart, we'll write the shell as a TypeScript file, same `ready` / `window-all-closed` lifecycle, just with types and arrow functions. Create `main.ts`:
 
@@ -175,7 +175,7 @@ Finally, create an HTML file named `index.html` containing the following content
 </html>
 ```
 
-#### Running application
+### Running application
 
 ```bash
 npm install && npm start
@@ -185,7 +185,7 @@ and you should see something like the following:
 
 ![Electron-Quick-Start][2] 
 
-### Setup Electron with Angular 2
+## Setup Electron with Angular 2
 
 Building on the `package.json` from the Electron setup, update the `start` script so it runs the TypeScript watch compiler alongside Electron (via `concurrently`), and add the Angular runtime and its peer libraries as dependencies. Merge these keys into your existing `package.json`:
 
@@ -297,13 +297,13 @@ Then swap the static `<h1>Hello World!</h1>` in `<body>` for the Angular root el
 <my-app>Loading...</my-app>
 ```
 
-#### Simple Angular 2 application
+### Simple Angular 2 application
 
 This step is the standard Angular component setup and isn't Electron-specific; it mirrors the "first component" chapter of the [official Angular](https://angular.dev/) quickstart.
 
 Create an app subfolder in the project root directory to hold the following files:
 
-##### app/app.module.ts
+#### app/app.module.ts
 
 ```typescript
 import { NgModule }      from '@angular/core';
@@ -318,7 +318,7 @@ import { AppComponent }  from './app.component';
 export class AppModule { }
 ```
 
-##### app/app.component.ts
+#### app/app.component.ts
 
 ```typescript
 import { Component } from '@angular/core';
@@ -330,7 +330,7 @@ import { Component } from '@angular/core';
 export class AppComponent { }
 ```
 
-##### app/main.ts
+#### app/main.ts
 
 ```typescript
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
@@ -340,7 +340,7 @@ const platform = platformBrowserDynamic();
 platform.bootstrapModule(AppModule);
 ```
 
-#### Running application
+### Running application
 
 ```bash
 npm start
@@ -352,7 +352,7 @@ The **start** command compiles your TypeScript code and launches an Electron ins
 
 Also, note that the start command runs the TypeScript compiler in watch mode. Every time you change your code it should be enough just reloading Electron via "View ⟶ Reload" or with <kbd>Cmd</kbd> + <kbd>R</kbd> (<kbd>Ctrl</kbd> + <kbd>R</kbd> on Windows).
 
-### Talking to the OS from Angular
+## Talking to the OS from Angular
 
 So far the app only renders HTML, nothing you couldn't do in a plain browser. The reason to wrap Angular in Electron is that the same component code can reach Node.js and native OS APIs. Let's prove it by wiring a button to a native dialog.
 
@@ -382,7 +382,7 @@ Reload the window and click the button; a real OS dialog pops up, driven straigh
 
 > In Electron 1.x, `nodeIntegration` is enabled by default, so `require('electron')` works in the renderer out of the box. Newer Electron versions disable it; there you'd expose APIs through a preload script and the context bridge instead.
 
-### Troubleshooting
+## Troubleshooting
 
 If the compiler reports a `Duplicate identifier 'PropertyKey'` error, remove `"@types/core-js": "0.9.34"` from `devDependencies` in `package.json`, and make sure `tsconfig.json` excludes the generated type folders so the definitions aren't loaded twice:
 
@@ -393,15 +393,15 @@ If the compiler reports a `Duplicate identifier 'PropertyKey'` error, remove `"@
 ]
 ```
 
-### Conclusion
+## Conclusion
 
 You now have an Angular 2 application running inside Electron, with TypeScript recompiling on save and a component that calls native OS APIs. From here you can package the app for distribution with `electron-packager` (already in your `devDependencies`), or grow the UI into something real. The source code below builds this same skeleton into a small note-taking app.
 
-### Source Code
+## Source Code
 
 The source code for this tutorial is open-sourced on [GitLab](https://gitlab.com/hzxie/paper-note).
 
-### References
+## References
 
   * [Angular](https://angular.dev/)
   * [TypeScript](https://www.typescriptlang.org/)

@@ -18,7 +18,7 @@ In the previous article, we've talked about [AdaBoost](2016-09-15-adaboost.md) w
 
 Gradient boosting is a machine learning technique for regression and classification problems, which produces a prediction model in the form of an ensemble of weak prediction models, typically decision trees. It builds the model in a stage-wise fashion like other boosting methods do, and it generalizes them by allowing optimization of an arbitrary differentiable loss function.
 
-### Boosting Tree
+## Boosting Tree
 
 Boosting tree is based on additive model which can be represented as follows:
 
@@ -75,7 +75,7 @@ The procedure of boosting trees is listed below:
   3. Obtain boosting tree for regression problem  
     $f_M(x) = \sum_{m=1}^M T(x; \theta_m)$
 
-### An Example of Boosting Tree
+## An Example of Boosting Tree
 
 The training examples are given below:
 
@@ -154,7 +154,7 @@ $$f(x) = f_6(x) = f_5(x) + T_6(x) =
 8.95, & x \ge 6.5
 \end{cases}$$
 
-### Gradient Boosting
+## Gradient Boosting
 
 Look back at the boosting tree procedure: at every step we fit the new tree to the residual $r = y - f_{m-1}(x)$. This shortcut works *only* because we chose squared error as the loss. Differentiating it with respect to the current prediction gives
 
@@ -193,7 +193,7 @@ $$f_m(x) = f_{m-1}(x) + \nu \sum_{j=1}^J c_{mj} I(x \in R_{mj})$$
 
 A smaller $\nu$ takes more cautious steps (each tree corrects only a fraction of the residual), so more trees are needed, but the ensemble almost always generalizes better. The learning rate $\nu$ and the number of trees $M$ trade off against each other and are tuned together; this shrinkage is one of the main reasons gradient boosting resists overfitting.
 
-### References
+## References
 
   * Hang Li. Statistical Learning Methods. _Tsinghua University Press_ (2012)
   * Friedman, Jerome H. Greedy function approximation: a gradient boosting machine. _Annals of statistics_ (2001): 1189-1232.

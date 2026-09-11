@@ -16,7 +16,7 @@ An object is a chunk of memory bundled with the code that manipulates memory. In
 
 > **Note:** For brevity, several examples below place more than one class in a single code block. In real Java source, each `public` top-level class must live in its own file named after the class, so treat the helper classes (`Bowl`, `Pan`, `BowlTest`, and so on) as separate `.java` files.
 
-### Java's Initialization Mechanisms
+## Java's Initialization Mechanisms
 
 At the beginning of an object's life, the Java virtual machine (JVM) allocates enough memory on the heap to accommodate the object's instance variables. When that memory is first allocated, however, the data it contains is unpredictable. If the memory were used as is, the behavior of the object would also be unpredictable. To guard against such a scenario, Java makes certain that memory is initialized, at least to predictable default values, before it is used by any code.
 
@@ -29,7 +29,7 @@ All of these result in Java code that is executed automatically. When you alloca
 
 The rest of this post walks through each mechanism in turn, then shows how they combine, both within a single class and across an inheritance hierarchy.
 
-### Default Initial Values
+## Default Initial Values
 
 If you provide no explicit initialization to instance variables, they will be awarded predictable default initial values, which are based only on the type of the variable. The table below shows the default initial values for each of the variable types. (These are the default initial values for both instance and class variables. Local variables are not given default initial values. They must be initialized explicitly before they are used.)
 
@@ -47,7 +47,7 @@ If you provide no explicit initialization to instance variables, they will be aw
 
 If you don't explicitly initialize an instance variable, that variable will retain its default initial value when `new` returns its object reference.
 
-### Instance Variable Initializers and Constructors
+## Instance Variable Initializers and Constructors
 
 In the source file, a constructor looks like a method declaration in which the method has the same name as the class but has no return type. For example, here is a constructor declaration for class `Bowl`:
 
@@ -83,7 +83,7 @@ Here's the output:
 
 The first line of output shows the instance variables at their default values (`0` and `null`) before the constructor body assigns them; the second line shows the values after assignment. In other words, default initialization happens before any constructor code runs.
 
-### Static Variables
+## Static Variables
 
 When the data is static, the same thing happens: if it's a primitive and you don't initialize it, it gets the standard primitive default value; if it's a reference to an object, it's `null` unless you create a new object and attach your reference to it.
 
@@ -124,7 +124,7 @@ The constructor of CupBoard is invoked
 
 The static field `bowl` is initialized only once, when the `CupBoard` class is first loaded, even though we create two `CupBoard` objects. That's why `Bowl`'s constructor runs a single time while `CupBoard`'s constructor runs twice.
 
-### Static Initialization Blocks
+## Static Initialization Blocks
 
 A class can have any number of static initialization blocks, and they can appear anywhere in the class body. The runtime system guarantees that static initializers (both static variable initializers and static blocks) run in the order they appear in the source code. And don't forget: this code runs when the JVM loads the class, before any instance is created. Let's see an example.
 
@@ -175,7 +175,7 @@ This is constructor
 
 Notice that `bowl0` through `bowl3` (static fields and static blocks, interleaved) all run at class-load time in source order, before the instance field `bowl4` and the constructor body.
 
-### Static vs. Instance Initialization Order
+## Static vs. Instance Initialization Order
 
 Because static initializers run when the class is loaded and instance initializers run when an object is created, the statics always finish first. The following example makes the ordering explicit:
 
@@ -220,7 +220,7 @@ The constructor of CupBoard is invoked
 
 Even though the instance field `pan` is declared before the static field `bowl`, `bowl` is initialized first: static initialization happens once, at class-load time, before any instance initialization begins. Only then does the instance field `pan` initialize, followed by the constructor body.
 
-### Instance Initialization Blocks
+## Instance Initialization Blocks
 
 Like static blocks, a class can have instance initialization blocks, written as a bare `{ ... }` block in the class body. Instance block code runs every time an object is created, right after the static initialization (which runs only once) and just before the constructor body. Here's an example:
 
@@ -258,7 +258,7 @@ The constructor of Bowl invoked
 
 The static block runs a single time, when the class is loaded; for each of the two `Bowl` objects, the instance block runs first, then the constructor.
 
-### Initialization Order for Classes with Inheritance
+## Initialization Order for Classes with Inheritance
 
 The general order of initialization for classes with inheritance is:
 
@@ -325,7 +325,7 @@ The constructor of Bowl invoked #6
 The constructor of Bowl invoked #7
 ```
 
-### References
+## References
 
   * [Initializing Fields (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/javaOO/initial.html)
   * [Initialization of Classes and Interfaces, JLS §12.4 (Java Language Specification)](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4)

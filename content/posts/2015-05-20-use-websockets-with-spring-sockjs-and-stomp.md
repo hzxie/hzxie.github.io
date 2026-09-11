@@ -18,7 +18,7 @@ This guide walks you through building a "hello world" application that sends mes
 
 > **Note:** This post has been **updated for Spring 6/7**. The WebSocket setup now uses `@EnableWebSocketMessageBroker` Java configuration and the modern `@stomp/stompjs` client. The original 2015 version targeted Spring 4.1 with XML `<websocket:message-broker>` config and the legacy `Stomp.over()` API; both are obsolete and have been replaced throughout.
 
-### How the messages flow
+## How the messages flow
 
 Before the code, it helps to hold the round trip in your head, because every section below plugs into it:
 
@@ -27,7 +27,7 @@ Before the code, it helps to hold the round trip in your head, because every sec
 3. Spring routes that destination to a `@MessageMapping` (or `@SubscribeMapping`) controller method.
 4. The method's return value is sent back through the broker to whatever the client **subscribed** to: a per-user `/user/...` destination, or a `/topic` broadcast.
 
-### Maven Dependencies
+## Maven Dependencies
 
 First, add the Spring messaging and WebSocket modules to the POM:
 
@@ -46,7 +46,7 @@ First, add the Spring messaging and WebSocket modules to the POM:
 
 If you are on Spring Boot, pull in `spring-boot-starter-websocket` instead and let the Boot BOM manage the versions.
 
-### WebSocket Configuration
+## WebSocket Configuration
 
 Spring 4.1 configured the broker through an XML `<websocket:message-broker>` element. Modern Spring replaces that with a `@Configuration` class annotated `@EnableWebSocketMessageBroker`:
 
@@ -77,7 +77,7 @@ A few things worth calling out here:
   * `setApplicationDestinationPrefixes("/app")` and `setUserDestinationPrefix("/user")` define the prefixes the controller and client agree on below.
   * `HttpSessionHandshakeInterceptor` copies the HTTP session attributes into the WebSocket session during the handshake. By default the HTTP session is **not** carried into the WebSocket request, so without this interceptor the controller could not read session-scoped data.
 
-### Spring MVC Controller
+## Spring MVC Controller
 
 ```java
 @Controller
@@ -106,14 +106,14 @@ public class WebSocketController {
 
 The payload is a plain Java `record`: STOMP frames travel as JSON, so Jackson reads and writes the `key`/`value` components directly, and there is no need for the old `Serializable` plumbing.
 
-#### What each annotation does
+### What each annotation does
 
   1. `SimpMessageHeaderAccessor` gives you the WebSocket session, including the HTTP session attributes copied in by the handshake interceptor. That is how `authorizationAction` reaches `getSessionAttributes()`.
   2. `@SendToUser` routes the return value to a single subscriber's session-scoped destination. It only works because `setUserDestinationPrefix("/user")` is configured above.
   3. `@SubscribeMapping` returns a value **directly in response to a subscription**, skipping the broker. It is handy for "fetch once when the client subscribes" data rather than ongoing broadcasts.
   4. `@DestinationVariable` binds a path segment of the destination (`{submissionId}`) to a method argument, just like `@PathVariable` does for HTTP routes.
 
-### Client: SockJS and STOMP
+## Client: SockJS and STOMP
 
 On the browser side, use SockJS for the transport and the `@stomp/stompjs` `Client` for the protocol:
 
@@ -156,11 +156,11 @@ Each client destination lines up with a server handler, which is where the two h
   * `subscribe` to `/user/message/authorization` receives whatever `@SendToUser("/message/authorization")` returns, scoped to this session by the `/user` prefix.
   * `subscribe` to `/app/getRealTimeJudgeResult.action/${submissionId}` is answered by `@SubscribeMapping`, with the JSP-rendered `${submissionId}` flowing into the `@DestinationVariable`.
 
-### Conclusion
+## Conclusion
 
 That is the full round trip: a single SockJS connection, a STOMP layer on top, and a controller whose annotations mirror the client's `publish`/`subscribe` destinations. From here you can swap the in-memory broker for a real one, broadcast to `/topic` instead of a single user, or push server-side events as they happen. For the complete configuration and the broker-relay options, see the references below.
 
-### References
+## References
 
   * [STOMP Over WebSocket (Spring Framework Reference)](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html)
   * [Using WebSocket to Build an Interactive Web Application (Spring Guides)](https://spring.io/guides/gs/messaging-stomp-websocket)

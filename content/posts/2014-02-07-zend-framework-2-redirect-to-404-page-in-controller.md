@@ -19,7 +19,7 @@ I've been getting into trouble for several hours with redirecting to the 404 pag
 
 I asked about this on [Stack Overflow](https://stackoverflow.com/questions/21622849/use-the-same-error-handler-in-different-modules-in-zend-framework-2).
 
-### What Didn't Work
+## What Didn't Work
 
 Before that, I was using the following code:
 
@@ -30,7 +30,7 @@ return;
 
 This sets the HTTP status code to 404, which looks fine at first. But it only changes the response header; it doesn't dispatch the error controller, so once I built a custom 404 page I found that it never rendered.
 
-### The Solution
+## The Solution
 
 To actually render the 404 error page, return `notFoundAction()` instead:
 

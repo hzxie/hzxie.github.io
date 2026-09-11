@@ -30,11 +30,11 @@ The table below summarizes what actually changed between the two generations:
 | Scalability | ~4,000 nodes | ~10,000 nodes and beyond |
 | Cluster utilization | Idle reduce slots can't pick up map work, and vice versa | Fungible containers keep every node busy |
 
-### Hadoop 2: HDFS
+## Hadoop 2: HDFS
 
 HDFS is the Hadoop file system and comprises two major components: namespaces and blocks storage service. The namespace service manages operations on files and directories, such as creating and modifying files and directories. The block storage service implements data node cluster management, block operations and replication.
 
-#### NameNode and DataNodes
+### NameNode and DataNodes
 
 HDFS has a master/slave architecture. An HDFS cluster consists of a single NameNode, a master server that manages the file system namespace and regulates access to files by clients. In addition, there are a number of DataNodes, usually one per node in the cluster, which manage storage attached to the nodes that they run on. HDFS exposes a file system namespace and allows user data to be stored in files. Internally, a file is split into one or more blocks and these blocks are stored in a set of DataNodes. The NameNode executes file system namespace operations like opening, closing, and renaming files and directories. It also determines the mapping of blocks to DataNodes. The DataNodes are responsible for serving read and write requests from the file system’s clients. The DataNodes also perform block creation, deletion, and replication upon instruction from the NameNode.
 
@@ -44,13 +44,13 @@ The NameNode and DataNode are pieces of software designed to run on commodity ma
 
 The existence of a single NameNode in a cluster greatly simplifies the architecture of the system. The NameNode is the arbitrator and repository for all HDFS metadata. The system is designed in such a way that user data never flows through the NameNode.
 
-#### Data Replication
+### Data Replication
 
 HDFS is designed to reliably store very large files across machines in a large cluster. It stores each file as a sequence of blocks; all blocks in a file except the last block are the same size. The blocks of a file are replicated for fault tolerance. The block size and replication factor are configurable per file. An application can specify the number of replicas of a file. The replication factor can be specified at file creation time and can be changed later. Files in HDFS are write-once and have strictly one writer at any time.
 
 The NameNode makes all decisions regarding replication of blocks. It periodically receives a Heartbeat and a Blockreport from each of the DataNodes in the cluster. Receipt of a Heartbeat implies that the DataNode is functioning properly. A Blockreport contains a list of all blocks on a DataNode.
 
-### Hadoop 2: YARN
+## Hadoop 2: YARN
 
 As part of Hadoop 2.0, YARN (Yet Another Resource Negotiator) takes the resource management capabilities that were in MapReduce and packages them so they can be used by new engines. This also streamlines MapReduce to do what it does best, process data. With YARN, you can now run multiple applications in Hadoop, all sharing a common resource management. Many organizations are already building applications on YARN in order to bring them into Hadoop.
 
@@ -60,7 +60,7 @@ When enterprise data is made available in HDFS, it is important to have multiple
 
 Apache Hadoop YARN joins Hadoop Common (core libraries), Hadoop HDFS (storage) and Hadoop MapReduce (the MapReduce implementation) as the sub-projects of the Apache Hadoop which, itself, is a [Top Level Project](http://projects.apache.org/indexes/quick.html) in the Apache Software Foundation. Until this milestone, YARN was a part of the Hadoop MapReduce project and now is poised to stand up on its own as a sub-project of Hadoop.
 
-#### What YARN Does
+### What YARN Does
 
 YARN enhances the power of a Hadoop compute cluster in the following ways:
 
@@ -75,7 +75,7 @@ YARN enhances the power of a Hadoop compute cluster in the following ways:
   * **Agility**  
     With MapReduce becoming a user-land library, it can evolve independently of the underlying resource manager layer and in a much more agile manner.
 
-#### How YARN Works
+### How YARN Works
 
 The fundamental idea of YARN is to split up the two major responsibilities of the JobTracker/TaskTracker into separate entities:
 
@@ -86,11 +86,11 @@ The fundamental idea of YARN is to split up the two major responsibilities of th
 
 The ResourceManager and the NodeManager form the new, and generic, system for managing applications in a distributed manner. The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system. The per-application ApplicationMaster is a framework-specific entity and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks. The ResourceManager has a scheduler, which is responsible for allocating resources to the various running applications, according to constraints such as queue capacities, user-limits etc. The scheduler performs its scheduling function based on the resource requirements of the applications. The NodeManager is the per-machine slave, which is responsible for launching the applications’ containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the ResourceManager. Each ApplicationMaster has the responsibility of negotiating appropriate resource containers from the scheduler, tracking their status, and monitoring their progress. From the system perspective, the ApplicationMaster runs as a normal container.
 
-### Getting Hands-On: A Single-Node Cluster
+## Getting Hands-On: A Single-Node Cluster
 
 Concepts only get you so far. The quickest way to make HDFS and YARN concrete is to bring up a *pseudo-distributed* cluster (every daemon runs on your own machine) and push a real job through it. The commands below use Hadoop 2.5.0, but any 2.x release behaves the same way.
 
-#### Prerequisites
+### Prerequisites
 
 You need a JDK (Hadoop 2.x runs on Java 7) and passwordless SSH to `localhost`, because the start-up scripts `ssh` into each node to launch its daemons, even when that "node" is your own laptop:
 
@@ -105,7 +105,7 @@ chmod 0600 ~/.ssh/authorized_keys
 ssh localhost   # should connect without prompting for a password
 ```
 
-#### Install and Configure
+### Install and Configure
 
 Download a binary release, unpack it, and point `JAVA_HOME` at your JDK inside `etc/hadoop/hadoop-env.sh`:
 
@@ -161,7 +161,7 @@ A pseudo-distributed cluster needs four config files under `etc/hadoop/`, and ea
 </configuration>
 ```
 
-#### Format HDFS and Start the Daemons
+### Format HDFS and Start the Daemons
 
 Format the NameNode once (this initializes the metadata repository it keeps for the whole filesystem), then start HDFS and YARN:
 
@@ -187,7 +187,7 @@ You now have the two web UIs that the rest of this post described only in the ab
   * **NameNode** (<http://localhost:50070>): browse HDFS and watch DataNode block reports.
   * **ResourceManager** (<http://localhost:8088>): watch applications and containers in real time.
 
-### Running Your First Job and Watching YARN Work
+## Running Your First Job and Watching YARN Work
 
 Run the word-count example bundled with Hadoop. First stage some input in HDFS, then submit the job:
 

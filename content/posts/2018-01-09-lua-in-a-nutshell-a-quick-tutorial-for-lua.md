@@ -16,7 +16,7 @@ I'm reading source code written with Torch these days. [Torch](http://torch.ch/)
 
 So I summarize its grammar and provide a quick tutorial here.
 
-### Getting Started
+## Getting Started
 
 Like many languages, Lua is case-sensitive.
 
@@ -42,9 +42,9 @@ Also, you can run a Lua script with a file in the command line:
 lua hello.lua
 ```
 
-### Basics
+## Basics
 
-#### Comment
+### Comment
 
 ```lua
 -- This is a line comment
@@ -55,7 +55,7 @@ lua hello.lua
 --]]
 ```
 
-#### Variables
+### Variables
 
 The numbers in Lua are all doubles with 64 bits. And you can use the following expressions:
 
@@ -107,9 +107,9 @@ globalVar = 50
 local localVar = 'local variable'
 ```
 
-### Control Statements
+## Control Statements
 
-#### If-else Branches
+### If-else Branches
 
 ```lua
 if age == 40 and sex == 'Male' then
@@ -130,7 +130,7 @@ Besides `if-else` statements, we also present some other grammar of Lua:
   * The string concatenation operator in Lua is denoted by two dots ('..').
   * You can get `stdin` and `stdout` with `read` and `write` functions in `io` library
 
-#### While Loop
+### While Loop
 
 ```lua
 sum = 0
@@ -142,7 +142,7 @@ end
 print('sum = ', sum)
 ```
 
-#### For Loop
+### For Loop
 
 The following code calculates the sum of integers from 1 to 100:
 
@@ -172,7 +172,7 @@ for i = 100, 1, -2 do
 end
 ```
 
-#### Repeat Loop
+### Repeat Loop
 
 ```lua
 sum = 2
@@ -182,9 +182,9 @@ repeat
 until sum >1000
 ```
 
-### Functions
+## Functions
 
-#### Recursion
+### Recursion
 
 ```lua
 function fib(n)
@@ -193,7 +193,7 @@ function fib(n)
 end
 ```
 
-#### Closure
+### Closure
 
 ```lua
 function newCounter()
@@ -222,7 +222,7 @@ print(power2(4)) --> 4^2
 print(power3(5)) --> 5^3
 ```
 
-#### The Return Values of Functions
+### The Return Values of Functions
 
 Like Python, you can assign multiple values in one statement, for example:
 
@@ -245,7 +245,7 @@ a, b, c, d = f()
 
 The output in line 2 will be `nil` because x is not assigned a value when `f()` is invoked. Also, the variable `d` in line 6 will also be `nil`.
 
-### Table
+## Table
 
 Actually, _Table_ is a key-value data structure, as known as _Map_ in other programming languages. We can define a new Table as follows:
 
@@ -327,7 +327,7 @@ for k, v in pairs(t) do
 end
 ```
 
-### Meta Tables and Meta Methods
+## Meta Tables and Meta Methods
 
 Metatables and Metamethods are some of the most important grammars in Lua. Metatables allow us to change the behavior of a table. For instance, using metatables, we can define how Lua computes the expression `a + b`, where `a` and `b` are tables. Whenever Lua tries to add two tables, it checks whether either of them has a metatable and whether that metatable has an `__add` field. If Lua finds this field, it calls the corresponding value (the so-called metamethod, which should be a function) to compute the sum.
 
@@ -379,7 +379,7 @@ __newindex(a, b, c)       -> Corresponds to a.b = c
 __call(a, ...)            -> Corresponds to a(...)
 ```
 
-### Object-oriented Programming
+## Object-oriented Programming
 
 There is a function named `__index` in metamethods. If you want to make `b` as a property of `a`, you can do as follows:
 
@@ -442,7 +442,7 @@ function Student:toString()
 end
 ```
 
-### Modules
+## Modules
 
 We can include other Lua scripts with the function `require()`. Once a script is loaded, it will be executed automatically.
 
@@ -497,7 +497,7 @@ local myModel = (function ()
 end)()
 ```
 
-### References
+## References
 
   * https://www.lua.org/pil/
   * https://coolshell.cn/articles/10739.html

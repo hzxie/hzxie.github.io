@@ -17,7 +17,7 @@ In the [last post](2026-06-10-the-missing-link-calibrating-a-sparse-rgb-rig-with
 
 This post is the opposite case: a rig **worn on a person, moving every frame**. The goal is the same, but "the pose" is now a trajectory recovered at 20 Hz for the entire take, which changes which tools work. The rig is **[Homie](https://github.com/Ropedia/HOMIE-toolkit)**, [Ropedia](https://ropedia.com/blog/20251216_introducing_ropedia)'s four-camera egocentric setup for recording manipulation data: a person wears it, does a task with their hands, and we want every tracked object and finger marker to land on the right pixel.
 
-### Background
+## Background
 
 The rig has **four fisheye cameras**: a front pair looking down at the hands and work surface, and a back pair looking down and behind. The front pair overlaps heavily, the back pair overlaps each other, but **front and back share almost nothing**. They ship factory-rectified to 90° pinhole crops, but for pose estimation we use the **raw fisheye** frames to keep the full field of view.
 
@@ -27,7 +27,7 @@ The four cameras are calibrated once with [Kalibr](https://github.com/ethz-asl/k
 
 OptiTrack reports the 3D positions of retroreflective markers in a global world frame $W$ at 60 Hz. To project those onto a Homie image we need, for camera $c$ at time $t$, the world-to-camera transform $T_{W\to c}(t)$. A world point $p$ then lands at $\pi_c\!\big(T_{W\to c}(t)\,p\big)$, where $\pi_c$ is the Kannala–Brandt projection.
 
-### Why Not Pure Vision?
+## Why Not Pure Vision?
 
 The obvious instinct is to throw the four video streams at SLAM or structure-from-motion and read off the trajectory. We considered it, and it's the wrong tool here, for reasons specific to egocentric capture:
 
@@ -54,7 +54,7 @@ The board is visible only at the start and end and **nowhere across the middle o
 
 The conclusion wrote itself: don't estimate the rig's motion from what it sees. **Measure it directly.**
 
-### The Idea: Make the Rig a Tracked Body
+## The Idea: Make the Rig a Tracked Body
 
 OptiTrack is already in the room, running at 60 Hz, sub-millimeter. So we glue a small constellation of retroreflective markers onto the Homie chassis and register it in Motive as a rigid body, `Homie`. Now OptiTrack tracks the rig itself every frame, independent of what the cameras see.
 
@@ -68,7 +68,7 @@ A common worry: the markers are taped on by hand, so the body frame is arbitrary
 
 Hand-eye calibration is textbook (Tsai–Lenz[^1], Park[^2]). The work isn't the algorithm; it's making it *trustworthy* on a moving four-fisheye rig and knowing what the residual error means.
 
-### Hardware and Calibration Target
+## Hardware and Calibration Target
 
 **Cameras.** Four fisheye cameras at 1088 × 1280, Kannala–Brandt, calibrated together with Kalibr (intrinsics, distortion, inter-camera extrinsics), recording at 20 Hz.
 
@@ -76,17 +76,17 @@ Hand-eye calibration is textbook (Tsai–Lenz[^1], Park[^2]). The work isn't the
 
 **Rig body.** Five markers on the Homie chassis, registered as the `Homie` rigid body in Motive: five, not the minimum three, so the body keeps tracking when an arm or the head occludes one or two.
 
-### Synchronized Capture
+## Synchronized Capture
 
 Everything from the previous post about not trusting timestamps applies, and it matters *more* here because the rig moves fast: at 100 °/s, a 10 ms timing error is already a degree of pose error. The pipeline reuses the **QR-clock optical sync**: a nanosecond clock rendered on the Motive PC's monitor and decoded from the frames. Since the rig is worn and its cameras face the hands and the wearer's back, they never catch that monitor during the task, so at the start of the take the wearer briefly points one camera at it to capture the clock. From there the offset is folded into the sync table, mapping every Homie frame to an OptiTrack frame. Residual global delay is ~0 and the four cameras are mutually synced to under 2 ms.
 
 I don't trust "already folded in," so the calibration also solves a small **per-camera time offset** as a free parameter (below). The fitted values (**+2.0, +2.0, +3.3, +1.9 ms**) are small, confirming the sync did its job. Had they come back at tens of milliseconds, the calibration would have flagged a broken sync instead of silently baking in the error.
 
-### The Calibration Pipeline
+## The Calibration Pipeline
 
 The whole pipeline is one script that turns a single calibration take into the four hand-eye transforms $T_{c\to H}$, one per camera. It needs the Homie fisheye frames, the Motive export (the `Homie` body track and the board-marker positions), the Kalibr chain, and the sync table.
 
-#### Step 1: Board pose per camera, in fisheye
+### Step 1: Board pose per camera, in fisheye
 
 For each camera and frame, detect the ArUco board and recover $T_{B\to c}$, the pose of the board frame $B$ in the camera $c$. The board is planar and often seen obliquely through a fisheye lens, the textbook trap for PnP's two-fold planar ambiguity. So the corners are undistorted through the Kannala–Brandt model, then solved with **IPPE** (the planar PnP that returns *both* branches), keeping the lower-reprojection one:
 
@@ -99,7 +99,7 @@ n, rvecs, tvecs, errs = cv2.solvePnPGeneric(
 
 Frames with reprojection above 2 px are dropped on the spot; surviving wrong-branch frames are mopped up later by the robust loss in the joint solve.
 
-#### Step 2: Hand-eye initialization
+### Step 2: Hand-eye initialization
 
 Each camera now has a stream of paired transforms: $T_{H\to W}(t)$ from OptiTrack and $T_{B\to c}(t)$ from the board. The board is static, so these are exactly what `cv2.calibrateHandEye` wants, and the Park method gives a clean initial $T_{c\to H}$ per camera:
 
@@ -112,7 +112,7 @@ R_c2h, t_c2h = cv2.calibrateHandEye(
 
 A nice consequence of one shared static board: only **one** camera strictly needs to see it, since the rest are tied to it through the rig. In practice a good take has the wearer slowly turn in place so each camera sweeps across the **fixed** board, so all four collect hundreds of views, but the geometry degrades gracefully if one camera barely sees it.
 
-#### Step 3: One joint bundle adjustment
+### Step 3: One joint bundle adjustment
 
 The per-camera fits are independent and don't know the board is one physical object. The final step ties everything together in a single non-linear least squares over:
 
@@ -128,7 +128,7 @@ where $X_B$ are the known board corners and $u_{c,t}$ the detected pixels. The s
 
 One decisive choice: **fit only on low-angular-velocity frames.** The largest error source on a moving rig is residual time misalignment between camera and mocap, and its effect scales with rotation speed. Fitting on slow frames keeps that contamination out of the parameters, while *all* frames are used for evaluation, the separation that makes the next section honest.
 
-### Results
+## Results
 
 On a deliberate session (the wearer slowly turning so each camera sweeps the fixed board), 1,763 board views, the joint solve drops the overall median reprojection from **5.4 px** at init to **1.94 px**. One thing to read correctly: this reprojection is the *full-chain* residual (board corners pushed through OptiTrack's rig pose, the shared board pose, and the hand-eye transform), not the per-frame PnP fit that the 2 px filter in Step 1 used. It's a stiffer test, so these numbers can legitimately sit above that 2 px cutoff.
 
@@ -155,7 +155,7 @@ This is the OptiTrack-plus-sync quality floor made visible. Nearly still, error 
 
 ![Reprojection overlay](/2026/07/Homie-Reproj-Overlay.webp "Tracked objects and marker axes projected onto the four fisheye views")
 
-### Inference
+## Inference
 
 With $T_{c\to H}$ baked in, per-frame poses for any take need no images: only the `Homie` body track and the sync table. The one wrinkle: cameras (20 Hz) and OptiTrack (60 Hz) don't share timestamps, so the body pose is interpolated at each camera time with SLERP on rotation and linear on translation:
 
@@ -173,7 +173,7 @@ T_w2c = inv(T_c2w)                                    # world -> camera, for pro
 
 The output is a JSON of $T_{W\to c}$ for every frame and camera, in the OptiTrack world frame, in millimeters, exactly what a consumer needs to drop a tracked 3D point onto the right pixel.
 
-### Lessons Learned
+## Lessons Learned
 
 **Bin residuals against angular velocity.** Same lesson as last time, different axis: on a static rig the revealing variable was board speed; on a worn rig it's the rig's rotation speed. The binned table separates "how good is my calibration" (the slow bin) from "how good is my sync" (the slope), and tells you which to fix.
 
@@ -183,7 +183,7 @@ The output is a JSON of $T_{W\to c}$ for every frame and camera, in the OptiTrac
 
 **Decouple calibration from inference.** During calibration you control the scene and make every camera see the board; during the real task the board is essentially invisible, especially to the back cameras. Since the only thing carried over is the fixed $T_{c\to H}$, that brutal real-take visibility doesn't matter.
 
-### Limitations, and What I'd Do Differently
+## Limitations, and What I'd Do Differently
 
 The residual error here is capture, not algorithm; the diagnostics above already point at where it's worst. Four things I'd tighten next (all keep OptiTrack in the loop; this generates ground truth, it isn't live self-localization):
 
@@ -192,7 +192,7 @@ The residual error here is capture, not algorithm; the diagnostics above already
 - **Rolling shutter and motion blur.** At task speeds the fisheye rows aren't exposed at one instant; a per-row time model would help the fastest frames.
 - **A dedicated calibration protocol.** Pausing beats a continuous sweep: with the board fixed in the room, hold each camera steady on it in its central field at a few distances, the low-motion, low-distortion regime the fit trusts.
 
-### Conclusion
+## Conclusion
 
 The previous post linked static wall cameras to OptiTrack via a shared board. This one handles cameras that move every frame by flipping the strategy: instead of asking the cameras where they are, we make the rig a tracked object and ask OptiTrack. A one-time hand-eye calibration ties each fisheye to the rig body; from then on, every pose at every instant is a lookup and a multiply, drift-free and board-free.
 

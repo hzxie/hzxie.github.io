@@ -13,7 +13,7 @@ tags:
   - OpenWRT
 ---
 
-### Introduction
+## Introduction
 
 This tutorial is a HowTo for setting up IPv6 NAT (NAT66) on an OpenWrt router.
 
@@ -31,7 +31,7 @@ The environment used here:
 
 > **Note:** This was done on OpenWrt Chaos Calmer 15.05. In newer OpenWrt releases the `network.wan6.ifname` option was renamed to `network.wan6.device`, so adjust the commands below if you are on a recent build.
 
-### Install Dependencies for OpenWrt
+## Install Dependencies for OpenWrt
 
 Log in to the OpenWrt router via SSH and run the following commands:
 
@@ -44,7 +44,7 @@ opkg install iputils-tracepath6
 
 `kmod-ipt-nat6` is the kernel module that enables IPv6 NAT (it is not built into the stock firmware), `ip6tables` lets us add the masquerading rule, and `iputils-tracepath6` is used later to discover the upstream IPv6 gateway.
 
-### Setup IPv6 for Local-area Network
+## Setup IPv6 for Local-area Network
 
 Because we are not routing a public prefix, the LAN gets a private [ULA](https://en.wikipedia.org/wiki/Unique_local_address) address from the `fc00::/7` range. Edit `/etc/config/network` and add the following line to `config interface 'lan'`:
 
@@ -75,7 +75,7 @@ config dhcp 'lan'
 
 Here `dhcpv6 'server'` and `ra 'server'` make the router advertise itself and assign addresses, while `ndp 'hybrid'` proxies neighbor discovery between the LAN and WAN sides.
 
-### Setup Gateway for IPv6 Network
+## Setup Gateway for IPv6 Network
 
 This is the core of the setup. Add the following line to `/etc/firewall.user` so the router masquerades outgoing IPv6 traffic behind its WAN6 address:
 
@@ -103,7 +103,7 @@ Then make the script executable:
 chmod 755 /etc/hotplug.d/iface/90-ipv6
 ```
 
-### Complete Setup
+## Complete Setup
 
 Finish by restarting the router. Your computers on the LAN should now pick up an IPv6 address automatically and reach the IPv6 Internet through the router.
 
@@ -111,7 +111,7 @@ Finish by restarting the router. Your computers on the LAN should now pick up an
 
 Enjoy!
 
-### References
+## References
 
   * [NAT66 and IPv6 masquerading (OpenWrt Wiki)](https://openwrt.org/docs/guide-user/network/ipv6/ipv6.nat6)
 

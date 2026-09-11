@@ -12,13 +12,13 @@ tags:
   - Windows
 ---
 
-### Background
+## Background
 
 With Windows 11, Microsoft has removed several outdated apps and features, including the long-hated Internet Explorer. However, some proprietary apps and legacy sites still require Internet Explorer functionality to run.
 
 Several posts suggest **using the IE mode in Microsoft Edge**. However, it does not work for some websites: a few government service portals, for instance, still fail to load correctly in Edge's IE mode.
 
-### Solution
+## Solution
 
 **Step 1.** Create a VB script, named `ie.vbs` with the following content.
 

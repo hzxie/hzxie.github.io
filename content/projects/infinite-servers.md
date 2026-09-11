@@ -17,7 +17,7 @@ tags:
 
 {{< badge-link url="https://servers.infinitescript.com" icon="fas fa-globe" label="Live" value="servers.infinitescript.com" >}}
 
-##### Introduction
+## Introduction
 
 **Infinite Servers** is a self-hosted server fleet monitor built around a single design constraint: the agent must run completely unprivileged. Each monitored host installs a PHP script that runs as `nobody`, reads `/proc`, and pushes status every 15 seconds to a central dashboard. No root access, no persistent daemon with elevated privileges, no external database server.
 
@@ -28,7 +28,7 @@ This design was motivated by the security risks that plague popular alternatives
 
 Because Nezha agents run as root, CVE-2026-53519 alone is sufficient to own an entire fleet without ever touching the agent binary. Infinite Servers' agent has nothing to exploit: it cannot write files, cannot escalate privileges, and cannot be instructed to run commands. The worst an attacker can do is silence the telemetry feed.
 
-##### Architecture
+## Architecture
 
 **Infinite Servers** has two parts:
 
@@ -38,7 +38,7 @@ Because Nezha agents run as root, CVE-2026-53519 alone is sufficient to own an e
 
 The dashboard uses Server-Sent Events for live updates, so the browser receives a push the moment a new status packet arrives rather than polling on a timer.
 
-##### Agent Details
+## Agent Details
 
 Installation is a single script invocation on each host:
 
@@ -54,7 +54,7 @@ For environments that can't run the interactive installer, every prompt has an e
 
 A pull mode is also available for networks where outbound push isn't possible: serve `api/status.php` behind a web server on the agent host and set the `url` field in the dashboard's server config. Push mode is recommended for most deployments.
 
-##### Dashboard Details
+## Dashboard Details
 
 Servers are declared in `configs/web-servers.json`, a JSON file that maps a display name to a region code and a shared token. The region drives the flag emoji shown next to each host; optional `location` and `tags` fields add further context. The file is excluded from version control since it holds tokens.
 
@@ -62,6 +62,6 @@ History retention is controlled by two config keys: `history-interval` (how ofte
 
 The IP address shown for each host is configurable via `ip_mask`: setting `"x.x.*.*"` displays the first two octets and redacts the rest, which is useful when the dashboard is publicly accessible.
 
-##### Screenshots
+## Screenshots
 
 {{< gallery width="col-12" urls="/projects/Infinite-Servers/Compact-Dashboard.webp,/projects/Infinite-Servers/Comfy-Dashboard.webp,/projects/Infinite-Servers/Details.webp" >}}

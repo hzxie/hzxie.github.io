@@ -31,7 +31,7 @@ Mail::send("mails.reset", $data, function ($message) use ($email) {
 
 Zend Framework 2 has no equivalent shortcut, so we build it in two steps: a view template for the email body (Step 1), and a function that renders the template and sends the message (Step 2).
 
-### Step 1: Create an Email Template
+## Step 1: Create an Email Template
 
 The example here is a password-reset email for CourseOcean, an online course platform I built. Create the email body as a standard `.phtml` view script in the views folder, for example `/view/mails/reset.phtml`. It is an ordinary view template: the `<?=$this->username?>`, `<?=$this->email?>`, and `<?=$this->keycode?>` placeholders are view variables that we populate when rendering it in Step 2.
 
@@ -61,7 +61,7 @@ The markup itself is just an ordinary HTML email (inline styles omitted below fo
 </table>
 ```
 
-### Step 2: Complete Sending Email Function
+## Step 2: Complete Sending Email Function
 
 With the template ready, the sending function does four things: render the template to an HTML string, wrap that string in a MIME part marked as HTML, attach it to a mail message, and hand the message to a transport.
 
@@ -106,11 +106,11 @@ A few pieces are worth calling out:
   * **`Zend\Mime\Part` with `type = "text/html"`** is what makes this an HTML email rather than plain text. Without the explicit MIME type, the body is sent as `text/plain` and the markup shows up as raw tags.
   * **`Zend\Mail\Transport\Sendmail`** sends through the local `sendmail` binary. Swap in `Zend\Mail\Transport\Smtp` if you need to send through an SMTP server instead.
 
-### Conclusion
+## Conclusion
 
 There is more boilerplate here than Laravel's one-liner, but the pieces are reusable: keep the `PhpRenderer` setup in a helper and every templated email becomes a matter of picking a template and passing variables.
 
-### References
+## References
 
   * [Laminas Mail (laminas-mail, the maintained successor to Zend\Mail)](https://docs.laminas.dev/laminas-mail/)
   * [The PhpRenderer (laminas-view, formerly Zend\View)](https://docs.laminas.dev/laminas-view/php-renderer/)

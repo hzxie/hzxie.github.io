@@ -26,14 +26,14 @@ Clover has a completely different system of configuration with a decidedly steep
 
 Clover is also in beta stage, and is not guaranteed to work well for all systems. Development has been fast and furious, with many major changes appearing in the code all the time. Clover can be a moving target, difficult to pin down- almost, it seems, by design. Recent changes, however, have stabilized things enough to be a reliable alternative for those adventurous enough to learn something new.
 
-### Overview
+## Overview
 
   1. Download the OS X Yosemite Application from the Mac App Store
   2. Prepare a USB flash drive as Installer
   3. Install OS X Yosemite
   4. Install the bootloader and drivers to system drive
 
-### Download OS X Yosemite
+## Download OS X Yosemite
 
 The full operating system is a free download for anyone who has purchased Mac OS X Snow Leopard, Lion, or Mountain Lion. Download the Application from the Mac App Store using your Apple ID on any Mac or functional computer running Mac OS X 10.6.8 or later.
 
@@ -43,7 +43,7 @@ The full operating system is a free download for anyone who has purchased Mac OS
 
 The Application **Install OS X Yosemite** will appear in /Applications.
 
-### Prepare a USB Flash Drive as Installer
+## Prepare a USB Flash Drive as Installer
 
 This step extracts the OS X Installer contents, then installs Clover bootloader to the USB stick.
 
@@ -93,7 +93,7 @@ A few more changes need to be made to the default Clover installation:
 
 See attached **config.plist** for a working minimal configuration.
 
-### Install OS X Yosemite
+## Install OS X Yosemite
 
 Unlike UniBeast, this is a 3 part installation process. The system will reboot twice in order to finish the installation and the recovery partition.
 
@@ -133,7 +133,7 @@ The system will boot into the new drive, create the recovery partition, and comp
 13. When Clover boot screen is visible, choose **Yosemite**  
 14. The system will launch OS X Setup
 
-### Install the Bootloader and Drivers to System Drive
+## Install the Bootloader and Drivers to System Drive
 
 At this point, the easiest way to proceed is to install the bootloader, grab backups from the root of your USB drive, and copy the files that worked directly to the system drive's EFI partition. However, getting post-installation 100% right for your system is something that needs to be done on a case by case basis. No single Clover setup will work perfectly for every system. For best compatibility, it is recommended that the EFI partition also be reformatted to FAT32 instead of default HFS.
 
@@ -166,7 +166,7 @@ You've reached the end of the universal setup guide. If you have issues, please 
 
 ![Yosemite-Screensho][3]
 
-### Reference
+## Reference
 
   * http://www.tonymacx86.com/mavericks-desktop-guides/125632-how-install-os-x-mavericks-using-clover.html
   * http://www.tonymacx86.com/mavericks-desktop-guides/144426-how-install-os-x-yosemite-using-clover.html

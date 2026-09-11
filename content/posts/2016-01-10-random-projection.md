@@ -13,7 +13,7 @@ tags:
   - Dimensionality Reduction
 ---
 
-### Introduction
+## Introduction
 
 In mathematics and statistics, random projection is a technique used to reduce the dimensionality of a set of points which lie in Euclidean space. Random projection methods are known for their simplicity and low error rates compared with other dimensionality-reduction techniques, and experiments show that they preserve pairwise distances well.
 
@@ -23,7 +23,7 @@ Formally, we are looking for a map $f:\mathbf{R}^d\rightarrow\mathbf{R}^k$ such 
 
 This problem has various important applications in both theory and practice. In many tasks, the data points are drawn from a high-dimensional space; however, computations on high-dimensional data are usually hard due to the infamous "curse of dimensionality". The computational tasks can be greatly eased if we can project the data points onto a space of low dimension while the pairwise relations between the points are approximately preserved.
 
-### Johnson-Lindenstrauss Theorem
+## Johnson-Lindenstrauss Theorem
 
 The **Johnson-Lindenstrauss Theorem** states that it is possible to project $n$ points in a space of arbitrarily high dimension onto an $O(\log n)$-dimensional space, such that the pairwise distances between the points are approximately preserved.
 
@@ -37,7 +37,7 @@ $$(1-\epsilon)\vert\vert u-v\vert\vert ^2\le\vert\vert f(u)-f(v)\vert\vert ^2\le
 
 Furthermore, this map can be found in expected polynomial time.
 
-### The Random Projections
+## The Random Projections
 
 The map $f:\mathbf{R}^d\rightarrow\mathbf{R}^k$ is done by random projection. There are several ways of applying the random projection. We adopt the one in the original Johnson-Lindenstrauss paper.
 
@@ -58,7 +58,7 @@ Besides the uniform random subspace, there are other choices of random projectio
 
 In both cases, the matrix is also multiplied by a fixed scalar for normalization.
 
-### A Proof of the Theorem
+## A Proof of the Theorem
 
 We present a proof due to Dasgupta-Gupta, which is much simpler than the original proof of Johnson-Lindenstrauss. The proof is for the projection onto uniform random subspace. The idea of the proof is outlined as follows:
 
@@ -66,7 +66,7 @@ We present a proof due to Dasgupta-Gupta, which is much simpler than the origina
   2. A uniform random subspace of a fixed unit vector is identically distributed as a fixed subspace of a uniform random unit vector. We can fix the subspace as the first $k$ coordinates of the vector, thus it is sufficient to bound the length (norm) of the first $k$ coordinates of a uniform random unit vector.
   3. Prove that for a uniform random unit vector, the length of its first $k$ coordinates is concentrated to the expectation.
 
-#### From pairwise distances to norms of unit vectors
+### From pairwise distances to norms of unit vectors
 
 Let $w\in \mathbf{R}^d$ be a vector in the original space. The random $k\times d$ matrix $A$ projects $w$ onto a uniformly random $k$-dimensional subspace of $\mathbf{R}^d$. We only need to show that
 
@@ -110,7 +110,7 @@ $$
 
 As we argued above, this lemma implies the Johnson-Lindenstrauss theorem.
 
-#### Random projection of fixed unit vector $\equiv$ fixed projection of random unit vector
+### Random projection of fixed unit vector $\equiv$ fixed projection of random unit vector
 
 Let $w\in\mathbf{R}^d$ be a fixed unit vector in $\mathbf{R}^d$. Let $A$ be a random matrix which projects the points in $\mathbf{R}^d$ onto a uniformly random $k$-dimensional subspace of $\mathbf{R}^d$.
 
@@ -145,7 +145,7 @@ Therefore, $\mathbf{E}[\vert\vert Z\vert\vert ^2]=\sum_{i=1}^k\mathbf{E}[Y_i^2]=
 
 Lemma 2 actually states that $\vert\vert Z\vert\vert ^2$ is well-concentrated to its expectation.
 
-#### Concentration of the norm of the first $k$ entries of uniform random unit vector
+### Concentration of the norm of the first $k$ entries of uniform random unit vector
 
 We now prove Lemma 2. Specifically, we will prove the $(1-\epsilon)$ direction:
 
@@ -223,9 +223,9 @@ which is also $\le\frac{1}{n^2}$ for $k\ge4(\epsilon^2/2-\epsilon^3/3)^{-1}\ln n
 
 Lemma 2 is proved. As we discussed in the previous sections, Lemma 2 implies Lemma 1, which implies the Johnson-Lindenstrauss theorem.
 
-### Experiments
+## Experiments
 
-#### Minimal Size of the Random Subspace
+### Minimal Size of the Random Subspace
 
 Knowing only the number of samples, we can conservatively estimate the minimal size of the random subspace according to the Johnson-Lindenstrauss lemma to guarantee a bounded distortion introduced by the random projection:
 
@@ -235,7 +235,7 @@ Knowing only the number of samples, we can conservatively estimate the minimal s
 
 The left plot shows that the minimal dimension $k$ grows only logarithmically with the number of samples $n$ (and does not depend on the original dimension $d$ at all), while the right plot shows that $k$ blows up rapidly as the allowed distortion $\epsilon$ approaches $0$. This is why random projection stays practical even for very large datasets, as long as a moderate distortion is acceptable.
 
-#### Gaussian Random Projection
+### Gaussian Random Projection
 
 In the following subsections, we project a matrix $\mathbf{A}$ of dimension $1000 \times 100000$ (i.e. $n = 1000$ points in $d = 100000$ dimensions) onto a subspace $\widehat{\mathbf{A}}_{1000 \times k}$, where $k \in \left\{5920, 332, 165, 10\right\}$. By the Johnson-Lindenstrauss bound $k\ge4(\epsilon^2/2-\epsilon^3/3)^{-1}\ln n$ with $n = 1000$, these target dimensions correspond to a maximum distortion rate (as defined by the lemma) of roughly $\epsilon \approx 0.1, 0.5, 0.9$, and (for $k = 10$) a value larger than $1$ for which the lemma offers no guarantee.
 
@@ -259,7 +259,7 @@ Another measurement for projection results is the pairwise distance distribution
 |c) k=165|d) k=10|
 
 
-#### Sparse Random Projection
+### Sparse Random Projection
 
 Sparse Random Projection (with $s = 3$) produces almost the same distance-rate histograms as the Gaussian case, while using a much sparser projection matrix that is cheaper to store and faster to multiply.
 
@@ -279,11 +279,11 @@ The distance distribution for Sparse Random Projection is shown below, and it ag
 |![Sparse-Distance-Distribution-165](/2016/02/Sparse-Distance-Distribution-165.webp)|![Sparse-Distance-Distribution-10](/2016/02/Sparse-Distance-Distribution-10.webp)|
 |c) k=165|d) k=10|
 
-### Conclusion
+## Conclusion
 
 Random projection is a popular technique for dimensionality reduction because of its high computational efficiency. There are two ways to generate random matrices for projection: a Gaussian matrix or a sparse matrix. For $s = 3$ in Sparse Random Projection, the results for Gaussian Random Projection and Sparse Random Projection are almost the same. Another thing to consider in random projection is the target dimensionality $k$: a larger $k$ (equivalently, a smaller distortion bound $\epsilon$) results in better projection accuracy but takes longer.
 
-### Reference
+## Reference
 
   * [Random projection (Wikipedia)](https://en.wikipedia.org/wiki/Random_projection)
   * [随机算法 (Fall 2011) / Johnson-Lindenstrauss Theorem (Nanjing University TCS Wiki)](https://tcs.nju.edu.cn/wiki/index.php/%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95_(Fall_2011)/Johnson-Lindenstrauss_Theorem)

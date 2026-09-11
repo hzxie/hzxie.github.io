@@ -4,7 +4,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Haozhe Xie | Curriculum Vitae</title>
-	<link rel="stylesheet" type="text/css" href="css/style.min.css">
+	{{- /* Same fingerprinted bundle the rest of the site uses: this page needs
+	     Font Awesome, the Lato face and Bootstrap's list-inline from it. */ -}}
+	{{ partialCached "head/css.html" . }}
 	<style>
 		:root{--accent:#e74c3c;--ink:#202124;--muted:#687076}
 		*{box-sizing:border-box}

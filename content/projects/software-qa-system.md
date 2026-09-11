@@ -15,7 +15,7 @@ tags:
 
 {{< badge-link url="https://gitlab.com/hzxie/Software-QA-System" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
-##### Introduction
+## Introduction
 
 The Software QA System is a network-based online examination suite developed for the Software Basis Knowledge Contest (软件基础知识竞赛), part of the 3rd "Software Festival" (软件文化节) hosted by the [School of Software at Hefei University of Technology](http://rjxy.hfut.edu.cn).
 Initially developed in 2011 and later refactored in 2013, the system is built using VB.NET with a Microsoft Access (.mdb) backend, and uses UDP sockets for real-time client–server communication.
@@ -23,7 +23,7 @@ Initially developed in 2011 and later refactored in 2013, the system is built us
 The system was officially deployed at the contest held on March 25, 2012, replacing traditional paper-based exams for over 70 participants from multiple departments.
 The use of this custom-built software was [highlighted in the university news](https://news.hfut.edu.cn/info/1017/23644.htm) as a demonstration of the school's professional expertise.
 
-##### Architecture
+## Architecture
 
 The project is structured as a client–server system consisting of three subsystems that communicate via UDP sockets:
 
@@ -45,7 +45,7 @@ Question order is randomized via a shuffle algorithm so each contestant sees a d
 The UI renders single-choice questions as radio buttons and multiple-choice questions as checkboxes; navigation between questions preserves the user's in-progress answers in memory.
 After the participant submits (or when the server broadcasts a timeout), the client scores the answers locally by comparing each response against the stored correct answer, then transmits the final score and elapsed time to both the primary and standby servers with up to three retry attempts.
 
-##### Technical Highlights
+## Technical Highlights
 
 - **Network protocol:** UDP sockets with a shared `SocketMessage` serialization class (`ClassMessage.vb`) used across all three subsystems to ensure a consistent wire format.
 - **Dual-server redundancy:** The QA client targets a primary server (port 8081) and falls back to a standby server (port 8082), with automatic retry logic on each transmission.
@@ -53,6 +53,6 @@ After the participant submits (or when the server broadcasts a timeout), the cli
 - **Question randomization:** A shuffle algorithm generates a unique question order per session, preventing contestants from sharing answers based on question position.
 - **Excel export:** The management server programmatically generates formatted Excel workbooks from submission records, with auto-fitted columns and structured headers.
 
-###### Screenshots
+### Screenshots
 
 {{< gallery width="col-12" urls="/projects/Software-QA-System/Software-QA-System-01.webp,/projects/Software-QA-System/Software-QA-System-02.webp,/projects/Software-QA-System/Software-QA-System-03.webp,/projects/Software-QA-System/Software-QA-System-04.webp" >}}
