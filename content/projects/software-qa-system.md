@@ -53,6 +53,6 @@ After the participant submits (or when the server broadcasts a timeout), the cli
 - **Question randomization:** A shuffle algorithm generates a unique question order per session, preventing contestants from sharing answers based on question position.
 - **Excel export:** The management server programmatically generates formatted Excel workbooks from submission records, with auto-fitted columns and structured headers.
 
-### Screenshots
+## Screenshots
 
 {{< gallery width="col-12" urls="/projects/Software-QA-System/Software-QA-System-01.webp,/projects/Software-QA-System/Software-QA-System-02.webp,/projects/Software-QA-System/Software-QA-System-03.webp,/projects/Software-QA-System/Software-QA-System-04.webp" >}}

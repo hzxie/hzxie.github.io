@@ -5,10 +5,8 @@ slug: city-dreamer-4d
 author: Haozhe Xie
 type: project
 date: 2024-12-31T22:00:00+00:00
-sidebar: false
 featureImg: "/projects/CityDreamer4D/CityDreamer4D-Thumbnail.webp"
 desc: "Unbounded 4D city generation achieving superior realism."
-readingTime: 30
 categories:
 - Research
 tags:
@@ -16,33 +14,47 @@ tags:
 - City Generation
 - NeRF
 - AIGC
+paper:
+  authors:
+    - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
+    - {name: "Zhaoxi Chen", url: "https://frozenburning.github.io/"}
+    - {name: "Fangzhou Hong", url: "https://hongfz16.github.io/"}
+    - {name: "Ziwei Liu", url: "https://liuziwei7.github.io/"}
+  affiliation: "S-Lab, Nanyang Technological University"
+  venue: "IEEE Transactions on Pattern Analysis and Machine Intelligence 48(1): 312-328"
+  venueShort: "TPAMI 2026"
+  doi: "10.1109/TPAMI.2025.3603078"
+  arxiv: "2501.08983"
+  ghRepo: "hzxie/CityDreamer4D"
+  counter: "hzxie/CityDreamer4D"
+  logo: "/projects/CityDreamer4D/CityDreamer4D-Logo.webp"
+  manuscript: "/projects/CityDreamer4D/CityDreamer4D-Manuscript.webp"
+  bibtex: |
+    @article{xie2026citydreamer4d,
+      title     = {Compositional Generative Model of Unbounded 4{D} Cities},
+      author    = {Xie, Haozhe and
+                   Chen, Zhaoxi and
+                   Hong, Fangzhou and
+                   Liu, Ziwei},
+      journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+      volume    = {48},
+      number    = {1},
+      pages     = {312-328},
+      doi       = {10.1109/TPAMI.2025.3603078},
+      year      = {2026}
+    }
+links:
+  - {label: "Paper", href: "https://arxiv.org/pdf/2501.08983", icon: "far fa-file-pdf"}
+  - {label: "Code", href: "https://github.com/hzxie/CityDreamer4D", icon: "fab fa-github"}
+datasets:
+  - {label: "OSM", href: "https://gateway.infinitescript.com/s/OSM"}
+  - {label: "GoogleEarth", href: "https://gateway.infinitescript.com/s/GoogleEarth"}
+  - {label: "CityTopia", href: "https://gateway.infinitescript.com/s/CityTopia"}
+related:
+  - "city-dreamer.md"
+  - "gaussian-city.md"
 ---
-
-{{% row %}}
-{{% column class="col-lg-10 col-md-9 col-8" %}}
-[Haozhe Xie](https://infinitescript.com), [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
-
-S-Lab, Nanyang Technological University
-
-{{< badge-counter name="hzxie/CityDreamer4D" >}}
-{{< badge-arxiv id="2501.08983" >}}
-{{< badge-github repo="hzxie/CityDreamer4D" >}}
-{{% /column %}}
-{{% column class="col-lg-2 col-md-3 col-4" %}}
-![Logo nofancybox](/projects/CityDreamer4D/CityDreamer4D-Logo.webp)
-{{% /column %}}
-{{% /row %}}
-
-<br>
-
 **TL;DR:** CityDreamer4D is a framework for unbounded 4D city generation that decouples static and dynamic scenes, achieving superior realism, multi-view consistency, and diverse styles.
-
-{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
-
-## Spotlight Video
-
-{{< spotlight-video youtube="PF6W0Nd27Tk"
-                    bilibili="cid=27867614506&aid=113826917785221" >}}
 
 ## Abstract
 
@@ -58,46 +70,13 @@ Furthermore, we offer a comprehensive suite of datasets for city generation, inc
 The OSM dataset provides a variety of real-world city layouts, while the Google Earth and CityTopia datasets deliver large-scale, high-quality city imagery complete with 3D instance annotations.
 Leveraging its compositional design, CityDreamer4D supports a range of downstream applications, such as instance editing, city stylization, and urban simulation, while delivering state-of-the-art performance in generating realistic 4D cities.
 
----
+## Generated City Showcase
 
-{{% row %}}
-{{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/CityDreamer4D/CityDreamer4D-Manuscript.webp)
-{{% /column %}}
-{{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](https://arxiv.org/pdf/2501.08983)
-- [Source Code](https://github.com/hzxie/CityDreamer4D)
-- [OSM Dataset](https://gateway.infinitescript.com/s/OSM) | 
-[GoogleEarth Dataset](https://gateway.infinitescript.com/s/GoogleEarth) |
-[CityTopia Dataset](https://gateway.infinitescript.com/s/CityTopia)
+{{< gallery width="col-md-6" control="wistia" urls="6y6gf2cqvl,2e1ldjvmzg,hxl95em23y,hqeor8ytp0" >}}
 
-{{< citation >}}
-@article{xie2026citydreamer4d,
-  title     = {Compositional Generative Model of Unbounded 4{D} Cities},
-  author    = {Xie, Haozhe and 
-               Chen, Zhaoxi and 
-               Hong, Fangzhou and 
-               Liu, Ziwei},
-  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
-  volume    = {48},
-  number    = {1},
-  pages     = {312-328},
-  doi       = {10.1109/TPAMI.2025.3603078},
-  year      = {2026}
-}
-{{< /citation >}}
+## Spotlight Video
 
-{{% /column %}}
-{{% /row %}}
-
-
-## Related Works
-
-- [CityDreamer: Compositional Generative Model of Unbounded 3D Cities](city-dreamer.md)
-- [GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation](gaussian-city.md)
-
-## Acknowledgments
-
-This study is supported by the Ministry of Education, Singapore, under its MOE AcRF Tier 2 (MOET2EP20221- 0012, MOE-T2EP20223-0002), and under the RIE2020 Industry Alignment Fund – Industry Collaboration Projects (IAF-ICP) Funding Initiative, as well as cash and in-kind contribution from the industry partner(s).
+{{< spotlight-video youtube="PF6W0Nd27Tk"
+                    bilibili="cid=27867614506&aid=113826917785221" >}}
 
 {{< clustrmaps hide="true" >}}

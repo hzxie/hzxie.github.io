@@ -39,10 +39,6 @@ sidebarWidgets:
     - toc
     - recent-posts
     - visitors
-  project:
-    - toc
-    - recent-projects
-    - visitors
   about:
     - toc
 

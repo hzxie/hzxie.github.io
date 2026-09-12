@@ -5,29 +5,50 @@ slug: dynamic-vla
 author: Haozhe Xie
 type: project
 date: 2025-12-09T00:00:00+00:00
-sidebar: false
 featureImg: "/projects/DynamicVLA/DynamicVLA-Thumbnail.webp"
 desc: "The first VLA model for dynamic object manipulation."
-readingTime: 30
 categories:
 - Research
 tags:
 - VLA
 - Robotics
 - Physical Intelligence
+paper:
+  authors:
+    - {name: "Haozhe Xie", url: "https://haozhexie.com/about/", equal: true}
+    - {name: "Beichen Wen", url: "https://wenbc21.github.io/", equal: true}
+    - {name: "Jiarui Zheng"}
+    - {name: "Zhaoxi Chen", url: "https://frozenburning.github.io/"}
+    - {name: "Fangzhou Hong", url: "https://hongfz16.github.io/"}
+    - {name: "Haiwen Diao", url: "https://paranioar.github.io/"}
+    - {name: "Ziwei Liu", url: "https://liuziwei7.github.io/"}
+  affiliation: "S-Lab, Nanyang Technological University"
+  venueShort: "Preprint"
+  arxiv: "2601.22153"
+  ghRepo: "hzxie/DynamicVLA"
+  counter: "hzxie/DynamicVLA"
+  logo: "/projects/DynamicVLA/DynamicVLA-Logo.webp"
+  manuscript: "/projects/DynamicVLA/DynamicVLA-Manuscript.webp"
+  award: {label: "CVPRW'26 Best Paper", href: "https://x.com/liuziwei7/status/2062412801403199700"}
+  bibtex: |
+    @article{xie2026dynamicvla,
+      title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},
+      author    = {Xie, Haozhe and
+                   Wen, Beichen and
+                   Zheng, Jiarui and
+                   Chen, Zhaoxi and
+                   Hong, Fangzhou and
+                   Diao, Haiwen and
+                   Liu, Ziwei},
+      journal   = {arXiv 2601.22153},
+      year      = {2026}
+    }
+links:
+  - {label: "Paper", href: "https://arxiv.org/pdf/2601.22153", icon: "far fa-file-pdf"}
+  - {label: "Code", href: "https://github.com/hzxie/DynamicVLA", icon: "fab fa-github"}
+datasets:
+  - {label: "DOM Benchmark", href: "https://huggingface.co/datasets/hzxie/DOM"}
 ---
-
-[Haozhe Xie*](https://infinitescript.com), [Beichen Wen*](https://wenbc21.github.io/), Jiarui Zheng, [Zhaoxi Chen](https://frozenburning.github.io/), [Fangzhou Hong](https://hongfz16.github.io/), [Haiwen Diao](https://paranioar.github.io/), [Ziwei Liu](https://liuziwei7.github.io/)
-
-S-Lab, Nanyang Technological University
-
-{{< badge-link url="https://x.com/liuziwei7/status/2062412801403199700" icon="fas fa-award" label="CVPRW'26" value="Best Paper" gradient="135deg, #f5a623, #f76b1c" >}}
-{{< badge-counter name="hzxie/DynamicVLA" >}}
-{{< badge-arxiv id="2601.22153" >}}
-{{< badge-github repo="hzxie/DynamicVLA" >}}
-{{< badge-huggingface url="https://huggingface.co/datasets/hzxie/DOM" label="DOM Dataset" >}}
-
-<br>
 
 **TL;DR:** DynamicVLA enables open-ended dynamic object manipulation by pairing a compact 0.4B VLM with low-latency Continuous Inference and Latent-aware Action Streaming, evaluated at scale through the new DOM benchmark in both simulation and the real world.
 
@@ -179,38 +200,3 @@ DynamicVLA ✅
 
 {{< spotlight-video youtube="NmJnHcI04_Q"
                     bilibili="aid=115994349541472&cid=35749039744" >}}
-
----
-
-{{% row %}}
-{{% column class="col-xl-3 col-lg-4 col-md-5" %}}
-![Manuscript](/projects/DynamicVLA/DynamicVLA-Manuscript.webp)
-{{% /column %}}
-{{% column class="col-xl-9 col-lg-8 col-md-7" %}}
-- [Paper](https://arxiv.org/pdf/2601.22153)
-- [Source Code](https://github.com/hzxie/DynamicVLA)
-- [DOM Dataset](https://huggingface.co/datasets/hzxie/DOM)
-
-{{< citation >}}
-@article{xie2026dynamicvla,
-  title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},
-  author    = {Xie, Haozhe and 
-               Wen, Beichen and 
-               Zheng, Jiarui and 
-               Chen, Zhaoxi and 
-               Hong, Fangzhou and 
-               Diao, Haiwen and 
-               Liu, Ziwei},
-  journal   = {arXiv 2601.22153},
-  year      = {2026}
-}
-{{< /citation >}}
-
-{{% /column %}}
-{{% /row %}}
-
-## Acknowledgments
-
-We thank Prof. David Hsu (NUS) and Prof. Shengping Zhang (HIT) for their support and for providing access to the Franka Emika Panda robot utilized in this work.
-This work was supported by the Singapore Ministry of Education under its Academic Research Fund Tier 2 (MOE-T2EP20221-0012, MOE-T2EP20223-0002), and by cash and in-kind contributions from NTU S-Lab and industry partner(s).
-
