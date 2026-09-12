@@ -11,7 +11,7 @@ tags:
 - PHP
 - Phalcon
 links:
-  - {label: "Source", href: "https://gitlab.com/hzxie/TestZilla", icon: "fab fa-gitlab"}
+  - {label: "Code", href: "https://gitlab.com/hzxie/TestZilla", icon: "fab fa-gitlab"}
 ---
 
 ## Introduction

@@ -11,7 +11,7 @@ tags:
 - PHP
 - CodeIgniter
 links:
-  - {label: "Source", href: "https://gitlab.com/hzxie/stumgr", icon: "fab fa-gitlab"}
+  - {label: "Code", href: "https://gitlab.com/hzxie/stumgr", icon: "fab fa-gitlab"}
 ---
 
 ## Introduction

@@ -11,7 +11,7 @@ tags:
 - Visual Basic
 - Online Exam System
 links:
-  - {label: "Source", href: "https://gitlab.com/hzxie/Software-QA-System", icon: "fab fa-gitlab"}
+  - {label: "Code", href: "https://gitlab.com/hzxie/Software-QA-System", icon: "fab fa-gitlab"}
 ---
 
 ## Introduction

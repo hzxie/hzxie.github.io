@@ -12,7 +12,7 @@ tags:
 - Annotation Tool
 award: {label: "科蓝杯 Silver Award", href: "https://rjxy.hfut.edu.cn/info/1024/2893.htm"}
 links:
-  - {label: "Source", href: "https://gitee.com/haozhexie/mitagger", icon: "fas fa-code-branch"}
+  - {label: "Code", href: "https://gitee.com/haozhexie/mitagger", icon: "fab fa-gitee"}
 ---
 
 ## Introduction

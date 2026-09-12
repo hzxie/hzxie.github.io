@@ -43,7 +43,7 @@ links:
   - {label: "Paper", href: "https://arxiv.org/pdf/2309.00610", icon: "far fa-file-pdf"}
   - {label: "Poster", href: "https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29266.png", icon: "far fa-image"}
   - {label: "Code", href: "https://github.com/hzxie/city-dreamer", icon: "fab fa-github"}
-  - {label: "Live Demo", href: "https://huggingface.co/spaces/hzxie/city-dreamer", icon: "fas fa-rocket"}
+  - {label: "Demo", href: "https://huggingface.co/spaces/hzxie/city-dreamer", icon: "fas fa-rocket"}
 datasets:
   - {label: "OSM", href: "https://gateway.infinitescript.com/s/OSM"}
   - {label: "Google Earth", href: "https://gateway.infinitescript.com/s/GoogleEarth"}

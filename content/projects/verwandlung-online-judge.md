@@ -14,8 +14,8 @@ tags:
 - Online Judge
 repo: "hzxie/voj"
 links:
-  - {label: "Source", href: "https://github.com/hzxie/voj", icon: "fab fa-github"}
-  - {label: "Live Site", href: "https://verwandlung.org", icon: "fas fa-globe"}
+  - {label: "Code", href: "https://github.com/hzxie/voj", icon: "fab fa-github"}
+  - {label: "Website", href: "https://verwandlung.org", icon: "fas fa-globe"}
 ---
 
 ## Introduction

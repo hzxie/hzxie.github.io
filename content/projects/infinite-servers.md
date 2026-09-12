@@ -11,8 +11,8 @@ tags:
 - PHP
 - React
 links:
-  - {label: "Source", href: "https://gitlab.com/hzxie/infinite-servers", icon: "fab fa-gitlab"}
-  - {label: "Live Site", href: "https://servers.infinitescript.com", icon: "fas fa-globe"}
+  - {label: "Code", href: "https://gitlab.com/hzxie/infinite-servers", icon: "fab fa-gitlab"}
+  - {label: "Website", href: "https://servers.infinitescript.com", icon: "fas fa-globe"}
 ---
 
 ## Introduction

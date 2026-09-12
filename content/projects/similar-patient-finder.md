@@ -12,7 +12,7 @@ tags:
 - Tornado
 - Machine Learning
 links:
-  - {label: "Source", href: "https://gitlab.com/hzxie/similar-patient-finder", icon: "fab fa-gitlab"}
+  - {label: "Code", href: "https://gitlab.com/hzxie/similar-patient-finder", icon: "fab fa-gitlab"}
 ---
 
 ## Introduction

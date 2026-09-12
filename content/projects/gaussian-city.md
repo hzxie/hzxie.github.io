@@ -44,7 +44,7 @@ links:
   - {label: "Paper", href: "https://arxiv.org/pdf/2406.06526", icon: "far fa-file-pdf"}
   - {label: "Poster", href: "https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202025/33407.png", icon: "far fa-image"}
   - {label: "Code", href: "https://github.com/hzxie/GaussianCity", icon: "fab fa-github"}
-  - {label: "Live Demo", href: "https://huggingface.co/spaces/hzxie/gaussian-city/", icon: "fas fa-rocket"}
+  - {label: "Demo", href: "https://huggingface.co/spaces/hzxie/gaussian-city/", icon: "fas fa-rocket"}
 related:
   - "city-dreamer.md"
   - "city-dreamer-4d.md"
