@@ -74,21 +74,9 @@ S-Lab, Nanyang Technological University
 
 ## Spotlight Video
 
-{{< youtube anDwIXlfjUA >}}
+{{< spotlight-video youtube="anDwIXlfjUA"
+                    bilibili="isOutside=true&aid=1455572198&bvid=BV1oi421v7JJ&cid=1577702003" >}}
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?isOutside=true&aid=1455572198&bvid=BV1oi421v7JJ&cid=1577702003&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
-
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>
 
 ## Related Works
 

@@ -177,7 +177,8 @@ DynamicVLA ✅
 
 ## Spotlight Video
 
-{{< youtube NmJnHcI04_Q >}}
+{{< spotlight-video youtube="NmJnHcI04_Q"
+                    bilibili="aid=115994349541472&cid=35749039744" >}}
 
 ---
 
@@ -191,7 +192,7 @@ DynamicVLA ✅
 - [DOM Dataset](https://huggingface.co/datasets/hzxie/DOM)
 
 {{< citation >}}
-@journal{xie2026dynamicvla,
+@article{xie2026dynamicvla,
   title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},
   author    = {Xie, Haozhe and 
                Wen, Beichen and 
@@ -213,16 +214,3 @@ DynamicVLA ✅
 We thank Prof. David Hsu (NUS) and Prof. Shengping Zhang (HIT) for their support and for providing access to the Franka Emika Panda robot utilized in this work.
 This work was supported by the Singapore Ministry of Education under its Academic Research Fund Tier 2 (MOE-T2EP20221-0012, MOE-T2EP20223-0002), and by cash and in-kind contributions from NTU S-Lab and industry partner(s).
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?aid=115994349541472&cid=35749039744&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
-
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>

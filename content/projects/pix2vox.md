@@ -51,23 +51,11 @@ Recovering the 3D representation of an object from single-view or multi-view RGB
 
 ## Spotlight Video
 
-{{< youtube 2cOwdcqgZ3c >}}
+{{< spotlight-video youtube="2cOwdcqgZ3c"
+                    bilibili="cid=131658107&aid=76974436" >}}
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?cid=131658107&aid=76974436&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
 
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>
-
-## Gallary
+## Gallery
 
 Click the images below to show the corresponding reconstruction result.
 

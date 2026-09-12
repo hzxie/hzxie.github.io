@@ -41,7 +41,8 @@ S-Lab, Nanyang Technological University
 
 ## Spotlight Video
 
-{{< youtube PF6W0Nd27Tk >}}
+{{< spotlight-video youtube="PF6W0Nd27Tk"
+                    bilibili="cid=27867614506&aid=113826917785221" >}}
 
 ## Abstract
 
@@ -71,7 +72,7 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 [CityTopia Dataset](https://gateway.infinitescript.com/s/CityTopia)
 
 {{< citation >}}
-@journal{xie2026citydreamer4d,
+@article{xie2026citydreamer4d,
   title     = {Compositional Generative Model of Unbounded 4{D} Cities},
   author    = {Xie, Haozhe and 
                Chen, Zhaoxi and 
@@ -89,19 +90,6 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 {{% /column %}}
 {{% /row %}}
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?cid=27867614506&aid=113826917785221&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
-
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>
 
 ## Related Works
 

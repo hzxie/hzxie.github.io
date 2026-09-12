@@ -46,21 +46,9 @@ Haozhe Xie, Hongxun Yao, Xiaoshuai Sun, Shangchen Zhou, Xiaojun Tong
 
 ## Spotlight Video
 
-{{< youtube KiVwH22K780 >}}
+{{< spotlight-video youtube="KiVwH22K780"
+                    bilibili="cid=50544994&aid=29124014" >}}
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?cid=50544994&aid=29124014&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
-
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>
 
 ## License
 

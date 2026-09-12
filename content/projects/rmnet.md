@@ -49,21 +49,9 @@ Recently, several Space-Time Memory based networks have shown that the object cu
 
 ## Spotlight Video
 
-{{< youtube ZlohbQbh_ec >}}
+{{< spotlight-video youtube="ZlohbQbh_ec"
+                    bilibili="cid=328884929&aid=205340435" >}}
 
-<script>
-    let iframe = $('iframe', $('#spotlight-video').next('div')),
-        fallback = setTimeout(function() {
-            $(iframe).attr(
-                'src',
-                'https://player.bilibili.com/player.html?cid=328884929&aid=205340435&page=1&as_wide=1&high_quality=1&danmaku=0'
-            )
-        }, 3000)
-
-    $(iframe).on('load', function() {
-        clearTimeout(fallback)
-    })
-</script>
 
 ## License
 
