@@ -42,8 +42,11 @@ hero:
     - "3D Vision"
 ---
 
+{{< lang-toggle >}}
+
 ## Biography
 
+{{% lang en %}}
 I am currently the R&D Lead of [Dexmate](https://www.dexmate.ai/)'s Singapore Office, following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
 
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
@@ -53,6 +56,19 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
   <i class="fas fa-users"></i>
   <span><strong>We are actively building our Singapore team</strong> and are looking for researchers and engineers with strong backgrounds in robotics and 3D vision. Please feel free to reach out if you are interested.</span>
 </div>
+{{% /lang %}}
+
+{{% lang zh-Hans %}}
+我目前担任 [Dexmate](https://www.dexmate.ai/) 新加坡办公室负责人。此前于 [南洋理工大学 MMLab](https://mmlab-ntu.com)（2023–2026）任 Research Fellow，师从 [刘子纬教授](https://liuziwei7.github.io/)；更早曾在 [腾讯 AI Lab](http://ailab.tencent.com/)（2021–2023）担任高级研究员。
+
+我于 2021 年在 [哈尔滨工业大学](https://www.hit.edu.cn) [视觉智能实验室（VILab）](https://vilab.hit.edu.cn) 获得博士学位，导师为 [姚鸿勋教授](https://homepage.hit.edu.cn/yaohongxun)。
+博士期间曾在 [商汤科技研究院](https://www.sensetime.com) 实习，由 [孙文秀博士](http://wenxiusun.com/) 指导。
+
+<div class="about-opportunity">
+  <i class="fas fa-users"></i>
+  <span><strong>我们正在组建新加坡团队</strong>，诚聘在机器人与三维视觉方向具备扎实基础的研究员与工程师。如有兴趣，欢迎随时与我联系。</span>
+</div>
+{{% /lang %}}
 
 ## Featured Publications
 

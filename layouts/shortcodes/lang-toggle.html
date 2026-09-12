@@ -1,0 +1,150 @@
+{{- /*
+  The switch that decides which {{% lang %}} panes on the page are visible.
+
+  Everything below is generated from params.translations, so a third language
+  needs no change here, in the CSS, or in any page: add it to the config and
+  every existing toggle grows a button for it.
+
+  How the choice is applied, in three layers, so each one covers the gap the
+  next one leaves:
+
+    1. The rules below hide a pane unless the root element's data-lang matches
+       it. The default language is the exception: it hides only once some
+       other language is explicitly active, so a page with no data-lang at all
+       still reads correctly.
+    2. The inline script sets data-lang from localStorage the moment it is
+       parsed, which is before the browser has reached the panes underneath.
+       Choosing 中文 on one page and following a link to another does not
+       flash the English version first.
+    3. With JavaScript off, step 2 never runs, no data-lang is ever set, and
+       step 1 leaves the default language showing.
+
+  Crawlers see every translation in the markup, and each pane carries a real
+  lang attribute, so screen readers switch voice and browsers stop offering to
+  translate a page that already has the translation in it.
+
+  langs=  comma-separated codes, to offer a subset of the configured list
+*/ -}}
+{{- $all := site.Params.translations -}}
+{{- if not $all -}}
+  {{- errorf "lang-toggle: params.translations is empty, so there is nothing to switch between (%s)" .Position -}}
+{{- end -}}
+{{- $default := (index $all 0).code -}}
+{{- /*
+  A page may offer fewer buttons than the site knows about, but the rules and
+  the script below still cover every configured language. Narrowing the offer
+  narrows what a reader can switch to, and leaves panes in the languages this
+  page does not offer correctly hidden rather than stranded on screen.
+*/ -}}
+{{- $offered := $all -}}
+{{- with .Get "langs" -}}
+  {{- $codes := apply (split . ",") "trim" "." " " -}}
+  {{- $offered = where $all "code" "in" $codes -}}
+  {{- if not $offered -}}
+    {{- errorf "lang-toggle: langs=%q matches none of the configured translations (%s)" . $.Position -}}
+  {{- end -}}
+{{- end -}}
+<div class="lang-toggle" role="group" aria-label="Language">
+  {{- range $offered }}
+  <button type="button" class="lang-toggle-option" data-lang="{{ .code }}" lang="{{ .code }}" aria-pressed="false">{{ .label }}</button>
+  {{- end }}
+</div>
+{{- /* One copy of the rules and the script per page, however many toggles. */ -}}
+{{- if not (.Page.Store.Get "langToggleAssets") }}
+{{- .Page.Store.Set "langToggleAssets" true }}
+<style>
+{{- range $all }}
+{{ if eq .code $default -}}
+html[data-lang]:not([data-lang="{{ .code }}"]) .lang-pane[lang="{{ .code }}"]
+{{- else -}}
+html:not([data-lang="{{ .code }}"]) .lang-pane[lang="{{ .code }}"]
+{{- end }} { display: none }
+{{- end }}
+.lang-toggle {
+	background: var(--secondary-bg-color);
+	border-radius: var(--radius-pill);
+	display: inline-flex;
+	float: right;
+	gap: 2px;
+	margin: 2px 0 12px 16px;
+	padding: 3px;
+}
+.lang-toggle-option {
+	background: none;
+	border: 0;
+	border-radius: var(--radius-pill);
+	color: var(--secondary-text-color);
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .02em;
+	line-height: 1;
+	padding: 6px 14px;
+	transition: background-color .2s ease, color .2s ease, transform .12s ease;
+}
+.lang-toggle-option:hover {
+	color: var(--primary-text-color);
+}
+.lang-toggle-option:active {
+	transform: scale(.94);
+}
+.lang-toggle-option.is-active {
+	background: var(--link-active-bg-color);
+	color: var(--link-active-color);
+}
+.lang-toggle-option:focus-visible {
+	outline: 2px solid var(--theme-color);
+	outline-offset: 2px;
+}
+</style>
+<script>
+(function () {
+	var KEY = "site-lang"
+	var DEFAULT = {{ $default }}
+	var KNOWN = {{ apply $all "index" "." "code" }}
+	var root = document.documentElement
+
+	function apply(code) {
+		if (KNOWN.indexOf(code) < 0) {
+			code = DEFAULT
+		}
+		root.setAttribute("data-lang", code)
+		var options = document.querySelectorAll(".lang-toggle-option")
+		for (var i = 0; i < options.length; ++i) {
+			var on = options[i].dataset.lang === code
+			options[i].classList.toggle("is-active", on)
+			options[i].setAttribute("aria-pressed", on)
+		}
+	}
+
+	function current() {
+		try {
+			return localStorage.getItem(KEY) || DEFAULT
+		} catch (e) {
+			/* Private mode and blocked site data both throw here. */
+			return DEFAULT
+		}
+	}
+
+	/* Runs while the panes below are still unparsed, so the language is
+	   settled before any of them can paint. */
+	apply(current())
+
+	/* Again once the rest of the page exists, to mark the buttons of any
+	   toggle that had not been parsed yet. */
+	document.addEventListener("DOMContentLoaded", function () { apply(current()) })
+
+	/* Delegated, so toggles added later on the page work too. */
+	document.addEventListener("click", function (e) {
+		var button = e.target.closest(".lang-toggle-option")
+		if (!button) {
+			return
+		}
+		apply(button.dataset.lang)
+		try {
+			localStorage.setItem(KEY, button.dataset.lang)
+		} catch (e) {}
+	})
+})()
+</script>
+{{- end -}}

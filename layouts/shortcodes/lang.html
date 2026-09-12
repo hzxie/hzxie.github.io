@@ -1,0 +1,39 @@
+{{- /*
+  One language's version of a block. Nothing here knows what the block is
+  about, so it works for a biography, a heading, an abstract, a caption, or a
+  single word in the middle of a sentence.
+
+  Wrap each translation in its own call and leave anything that needs no
+  translation outside: unwrapped content is language-neutral and always shows.
+
+      {{% lang en %}}
+      I am currently the R&D Lead of [Dexmate](https://www.dexmate.ai/).
+      {{% /lang %}}
+
+      {{% lang zh-Hans %}}
+      我目前担任 [Dexmate](https://www.dexmate.ai/) 新加坡办公室研发负责人。
+      {{% /lang %}}
+
+  The visible one is chosen by {{< lang-toggle >}}, which also emits the
+  rules that hide the rest. Without it every pane stays visible, which is the
+  right failure mode: nothing disappears just because a toggle was forgotten.
+
+  0 / lang=  BCP 47 code, matched against the toggle's list in params.yaml
+  as=        "inline" renders a <span> for use inside a sentence
+
+  Hugo refuses to mix positional and named parameters in one call, so the
+  code goes positional on its own and named as soon as "as" joins it:
+
+      {{ lang zh-Hans }}  ...  {{ lang lang="zh-Hans" as="inline" }}
+*/ -}}
+{{- $code := trim (or (.Get 0) (.Get "lang") "") " " -}}
+{{- if not $code -}}
+  {{- errorf "lang: missing language code in %s, e.g. {{%% lang zh-Hans %%}}" .Position -}}
+{{- end -}}
+{{- $inline := eq (.Get "as") "inline" -}}
+{{- $body := .Page.RenderString (dict "display" (cond $inline "inline" "block")) .Inner -}}
+{{- if $inline -}}
+<span class="lang-pane" lang="{{ $code }}">{{ $body }}</span>
+{{- else -}}
+<div class="lang-pane" lang="{{ $code }}">{{ $body }}</div>
+{{- end -}}

@@ -23,6 +23,16 @@ slider:
     secondaryButtonText: 'About Me'
     secondaryButtonHref: '/about/'
 
+# Languages offered by the {{< lang-toggle >}} shortcode. The first entry is
+# the default: it is what visitors see before they pick anything, what readers
+# with JavaScript disabled see, and what search engines index. Adding a
+# language here is all it takes for the toggle and its rules to pick it up.
+translations:
+  - code: 'en'
+    label: 'English'
+  - code: 'zh-Hans'
+    label: '中文'
+
 sidebarWidgets:
   default:
     - search
