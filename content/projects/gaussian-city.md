@@ -14,6 +14,10 @@ tags:
 - City Generation
 - Gaussian Splatting
 - AIGC
+repo: "hzxie/GaussianCity"
+counter: "hzxie/GaussianCity"
+logo: "/projects/GaussianCity/GaussianCity-Logo.webp"
+award: {label: "Top 1 Hugging Face Space", href: "https://huggingface.co/spaces?date=2025-W11"}
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -25,11 +29,7 @@ paper:
   venueShort: "CVPR 2025"
   doi: "10.1109/CVPR52734.2025.00573"
   arxiv: "2406.06526"
-  ghRepo: "hzxie/GaussianCity"
-  counter: "hzxie/GaussianCity"
-  logo: "/projects/GaussianCity/GaussianCity-Logo.webp"
   manuscript: "/projects/GaussianCity/GaussianCity-Manuscript.webp"
-  award: {label: "Top 1 Hugging Face Space", href: "https://huggingface.co/spaces?date=2025-W11"}
   bibtex: |
     @inproceedings{xie2025gaussiancity,
       author       = {Haozhe Xie and

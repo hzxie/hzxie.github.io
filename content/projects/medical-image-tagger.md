@@ -5,16 +5,15 @@ type: project
 date: 2014-05-14T11:21:55+00:00
 featureImg: "/projects/Medical-Image-Tagger/Medical-Image-Tagger-Thumbnail.webp"
 desc: "Semi-automatic biomedical image annotation tool using NLP and medical ontologies."
-readingTime: 5
 categories:
 - Application
 tags:
 - Python
 - Annotation Tool
+award: {label: "科蓝杯 Silver Award", href: "https://rjxy.hfut.edu.cn/info/1024/2893.htm"}
+links:
+  - {label: "Source", href: "https://gitee.com/haozhexie/mitagger", icon: "fas fa-code-branch"}
 ---
-
-{{< badge-link url="https://gitee.com/haozhexie/mitagger" icon="fab fa-gitee" label="Gitee Recommended" value="Open Source" color="#fc6d26" >}}
-{{< badge-link url="https://rjxy.hfut.edu.cn/info/1024/2893.htm" icon="fas fa-trophy" label="科蓝杯" value="Silver Award" color="#C0C0C0" >}}
 
 ## Introduction
 

@@ -11,6 +11,7 @@ categories:
 tags:
 - 3D Reconstruction
 - Voxel
+repo: "hzxie/Weighted-Voxel"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -21,7 +22,6 @@ paper:
   venue: "International Conference on Internet Multimedia Computing and Service"
   venueShort: "ICIMCS 2018"
   doi: "10.1145/3240876.3240888"
-  ghRepo: "hzxie/Weighted-Voxel"
   manuscript: "/projects/Weighted-Voxel/Weighted-Voxel-Manuscript.webp"
   bibtex: |
     @inproceedings{xie2018weighted,

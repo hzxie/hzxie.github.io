@@ -5,16 +5,15 @@ type: project
 date: 2017-06-18T09:23:00+00:00
 featureImg: "/projects/Similar-Patient-Finder/SPF-Thumbnail.webp"
 desc: "The ML-based app to find patients with similar gene expressions."
-readingTime: 5
 categories:
 - Application
 tags:
 - Python
 - Tornado
 - Machine Learning
+links:
+  - {label: "Source", href: "https://gitlab.com/hzxie/similar-patient-finder", icon: "fab fa-gitlab"}
 ---
-
-{{< badge-link url="https://gitlab.com/hzxie/similar-patient-finder" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
 ## Introduction
 

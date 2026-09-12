@@ -5,15 +5,14 @@ type: project
 date: 2011-11-11T11:30:00+00:00
 featureImg: "/projects/Software-QA-System/Software-QA-System-Thumbnail.webp"
 desc: "Online examination system built for the Software Basis Knowledge Contest."
-readingTime: 2
 categories:
 - Application
 tags:
 - Visual Basic
 - Online Exam System
+links:
+  - {label: "Source", href: "https://gitlab.com/hzxie/Software-QA-System", icon: "fab fa-gitlab"}
 ---
-
-{{< badge-link url="https://gitlab.com/hzxie/Software-QA-System" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
 ## Introduction
 

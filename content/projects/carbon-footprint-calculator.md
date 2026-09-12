@@ -5,7 +5,6 @@ type: project
 date: 2010-03-16T21:29:00+00:00
 featureImg: "/projects/Carbon-Footprint-Calculator/Carbon-Calculator-Thumbnail.webp"
 desc: "Calculate the amount of carbon dioxide produced in daily life."
-readingTime: 5
 categories:
 - Application
 tags:

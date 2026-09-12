@@ -5,15 +5,14 @@ type: project
 date: 2015-01-01T11:40:00+00:00
 featureImg: "/projects/TestZilla/TestZilla-Thumbnail.webp"
 desc: "Open-source crowd testing platform used in a Tongji University MOOC."
-readingTime: 2
 categories:
 - Application
 tags:
 - PHP
 - Phalcon
+links:
+  - {label: "Source", href: "https://gitlab.com/hzxie/TestZilla", icon: "fab fa-gitlab"}
 ---
-
-{{< badge-link url="https://gitlab.com/hzxie/TestZilla" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
 ## Introduction
 

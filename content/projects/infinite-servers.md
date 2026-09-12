@@ -5,17 +5,15 @@ type: project
 date: 2024-02-02T11:41:27+00:00
 featureImg: "/projects/Infinite-Servers/infinite-servers-thumbnail.webp"
 desc: "A self-hosted server fleet monitor and a multi-region service status page."
-readingTime: 3
 categories:
 - Application
 tags:
 - PHP
 - React
+links:
+  - {label: "Source", href: "https://gitlab.com/hzxie/infinite-servers", icon: "fab fa-gitlab"}
+  - {label: "Live Site", href: "https://servers.infinitescript.com", icon: "fas fa-globe"}
 ---
-
-{{< badge-link url="https://gitlab.com/hzxie/infinite-servers" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
-
-{{< badge-link url="https://servers.infinitescript.com" icon="fas fa-globe" label="Live" value="servers.infinitescript.com" >}}
 
 ## Introduction
 

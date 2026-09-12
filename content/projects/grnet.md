@@ -11,6 +11,7 @@ categories:
 tags:
 - 3D Reconstruction
 - Point Cloud Completion
+repo: "hzxie/GRNet"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -23,7 +24,6 @@ paper:
   venueShort: "ECCV 2020"
   doi: "10.1007/978-3-030-58545-7_21"
   arxiv: "2006.03761"
-  ghRepo: "hzxie/GRNet"
   manuscript: "/projects/GRNet/GRNet-Manuscript.webp"
   bibtex: |
     @inproceedings{xie2020grnet,

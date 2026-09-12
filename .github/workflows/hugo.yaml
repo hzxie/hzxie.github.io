@@ -6,6 +6,15 @@ on:
       - master
 
   workflow_dispatch:
+    inputs:
+      backfill_cache_headers:
+        description: >-
+          Re-upload every object so the Cache-Control headers below reach the
+          files already in the bucket. Needed once, because a normal deploy
+          skips anything whose CRC64 already matches and so can only tag files
+          that changed. Slower than a deploy: it uploads the whole site.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -86,6 +95,7 @@ jobs:
           COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
           COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
           TENCENT_ROLE_ARN: ${{ secrets.TENCENT_ROLE_ARN }}
+          BACKFILL_CACHE_HEADERS: ${{ inputs.backfill_cache_headers || false }}
         run: |
           set -euo pipefail
 
@@ -147,10 +157,9 @@ jobs:
             ./coscli sync ./public/ "cos://${COS_BUCKET}/" "${cos_auth[@]}" --recursive "$@"
           }
 
-          # Cache-Control only reaches objects that coscli actually uploads:
-          # sync skips anything whose CRC64 already matches the bucket. So the
-          # tagged passes MUST run before the catch-all pass -- otherwise the
-          # files land without metadata and every later pass skips them.
+          # One row per cache class, "<include regexp>|<meta>". The per-deploy
+          # passes and the one-off backfill both read this table, so the two
+          # cannot drift apart.
           #
           # --include is a Go regexp (not a glob) and only the last one counts,
           # so each Content-Type needs its own pass. Keep every pattern
@@ -161,37 +170,37 @@ jobs:
           # Content-Type is passed explicitly because coscli performs no MIME
           # detection and omits the header entirely when it is empty.
           #
-          # KNOWN GAP: because sync skips CRC64-identical objects, files already
-          # in the bucket from an earlier deploy keep whatever headers they were
-          # uploaded with and never pick these up. Only new or changed files are
-          # tagged. Backfilling the existing ones needs a one-off re-upload, e.g.
-          #   coscli cp -r ./public/ cos://$BUCKET/ --meta '<the same value>'
-          # run once per cache class; after that these passes keep it correct.
+          # Order matters. Fingerprinted bundles carry the hash in the name, so
+          # their URL can never change and a year is safe. webp and woff2 keep
+          # a stable name across rebuilds and so deliberately omit "immutable",
+          # leaving a forced refresh able to revalidate them. HTML comes last of
+          # the tagged classes because the pages reference the bundles by name:
+          # if a pass fails midway the bucket must never hold new HTML pointing
+          # at assets that were never uploaded.
+          cache_classes=(
+            '\.min\.[0-9a-f]{32}\.css$|Cache-Control:public, max-age=31536000, immutable#Content-Type:text/css; charset=utf-8'
+            '\.min\.[0-9a-f]{32}\.js$|Cache-Control:public, max-age=31536000, immutable#Content-Type:application/javascript; charset=utf-8'
+            '\.webp$|Cache-Control:public, max-age=2592000#Content-Type:image/webp'
+            '\.woff2$|Cache-Control:public, max-age=31536000#Content-Type:font/woff2'
+            '\.html$|Cache-Control:no-cache#Content-Type:text/html; charset=utf-8'
+          )
 
-          # Fingerprinted bundles: the hash is the content, so a given URL can
-          # never change and is safe to cache for a year.
-          cos_sync --include '\.min\.[0-9a-f]{32}\.css$' \
-            --meta 'Cache-Control:public, max-age=31536000, immutable#Content-Type:text/css; charset=utf-8'
-          cos_sync --include '\.min\.[0-9a-f]{32}\.js$' \
-            --meta 'Cache-Control:public, max-age=31536000, immutable#Content-Type:application/javascript; charset=utf-8'
-
-          # Unfingerprinted media and fonts. Deliberately NO "immutable": these
-          # keep a stable name across rebuilds, so a forced refresh must still
-          # be able to revalidate them. webp and woff2 alone cover ~94% of the
-          # bucket and each has a single unambiguous Content-Type, which is why
-          # they get a pass and the long-tail extensions do not.
-          cos_sync --include '\.webp$' \
-            --meta 'Cache-Control:public, max-age=2592000#Content-Type:image/webp'
-          cos_sync --include '\.woff2$' \
-            --meta 'Cache-Control:public, max-age=31536000#Content-Type:font/woff2'
-
-          # HTML last of the tagged passes, and always revalidated rather than
-          # cached immutably. It goes after the bundles on purpose: the pages
-          # reference the fingerprinted CSS/JS by name, so if a pass fails
-          # midway the bucket must never hold new HTML pointing at assets that
-          # were never uploaded.
-          cos_sync --include '\.html$' \
-            --meta 'Cache-Control:no-cache#Content-Type:text/html; charset=utf-8'
+          # A deploy syncs, which skips CRC64-identical objects and therefore
+          # only tags what changed. The backfill copies instead, which always
+          # uploads, so the headers reach everything already in the bucket.
+          if [ "${BACKFILL_CACHE_HEADERS}" = "true" ]; then
+            echo "::notice::Backfilling cache headers: every object is re-uploaded."
+          fi
+          for row in "${cache_classes[@]}"; do
+            pattern="${row%%|*}"
+            meta="${row#*|}"
+            if [ "${BACKFILL_CACHE_HEADERS}" = "true" ]; then
+              ./coscli cp ./public/ "cos://${COS_BUCKET}/" "${cos_auth[@]}" \
+                --recursive --include "$pattern" --meta "$meta"
+            else
+              cos_sync --include "$pattern" --meta "$meta"
+            fi
+          done
 
           # Everything else, plus pruning of objects no longer built locally.
           # --force is required here: without a TTY the delete confirmation

@@ -14,6 +14,9 @@ tags:
 - City Generation
 - NeRF
 - AIGC
+repo: "hzxie/CityDreamer"
+counter: "hzxie/CityDreamer"
+logo: "/projects/CityDreamer/CityDreamer-Logo.webp"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -25,9 +28,6 @@ paper:
   venueShort: "CVPR 2024"
   doi: "10.1109/CVPR52733.2024.00923"
   arxiv: "2309.00610"
-  ghRepo: "hzxie/CityDreamer"
-  counter: "hzxie/CityDreamer"
-  logo: "/projects/CityDreamer/CityDreamer-Logo.webp"
   manuscript: "/projects/CityDreamer/CityDreamer-Manuscript.webp"
   bibtex: |
     @inproceedings{xie2024citydreamer,

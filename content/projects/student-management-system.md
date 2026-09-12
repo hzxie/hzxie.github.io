@@ -5,15 +5,14 @@ type: project
 date: 2013-04-01T11:21:00+00:00
 featureImg: "/projects/Student-Management-System/Student-Management-System-Thumbnail.webp"
 desc: "The annual student comprehensive evaluation web app for scholarship ranking."
-readingTime: 4
 categories:
 - Application
 tags:
 - PHP
 - CodeIgniter
+links:
+  - {label: "Source", href: "https://gitlab.com/hzxie/stumgr", icon: "fab fa-gitlab"}
 ---
-
-{{< badge-link url="https://gitlab.com/hzxie/stumgr" icon="fab fa-gitlab" label="GitLab" value="Open Source" color="#fc6d26" >}}
 
 ## Introduction
 

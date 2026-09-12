@@ -14,6 +14,7 @@ tags:
 - Stereo
 - Voxel
 - Point Cloud
+repo: "hzxie/Stereo-3D-Reconstruction"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -26,7 +27,6 @@ paper:
   venueShort: "Neurocomputing 2021"
   doi: "10.1016/j.neucom.2021.07.089"
   arxiv: "1910.08223"
-  ghRepo: "hzxie/Stereo-3D-Reconstruction"
   manuscript: "/projects/Stereo-3D-Reconstruction/Stereo-3D-Reconstruction-Manuscript.webp"
   bibtex: |
     @article{xie2021toward,

@@ -10,6 +10,7 @@ categories:
 - Research
 tags:
 - Video Segmentation
+repo: "hzxie/RMNet"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -21,7 +22,6 @@ paper:
   venueShort: "CVPR 2021"
   doi: "10.1109/CVPR46437.2021.00134"
   arxiv: "2103.12934"
-  ghRepo: "hzxie/RMNet"
   manuscript: "/projects/RMNet/RMNet-Manuscript.webp"
   bibtex: |
     @inproceedings{xie2021efficient,

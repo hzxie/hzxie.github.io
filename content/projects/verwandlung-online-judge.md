@@ -5,7 +5,6 @@ type: project
 date: 2015-04-30T18:45:00+00:00
 featureImg: "/projects/Verwandlung/Verwandlung-Thumbnail.webp"
 desc: "Cross-platform online judge for competitive programming contests."
-readingTime: 3
 categories:
 - Application
 tags:
@@ -13,10 +12,11 @@ tags:
 - Spring MVC
 - MyBatis
 - Online Judge
+repo: "hzxie/voj"
+links:
+  - {label: "Source", href: "https://github.com/hzxie/voj", icon: "fab fa-github"}
+  - {label: "Live Site", href: "https://verwandlung.org", icon: "fas fa-globe"}
 ---
-
-{{< badge-github repo="hzxie/voj" >}}
-{{< badge-link url="https://verwandlung.org" icon="fas fa-globe" label="Live" value="verwandlung.org" >}}
 
 ## Introduction
 

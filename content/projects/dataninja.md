@@ -5,7 +5,6 @@ type: project
 date: 2020-02-18T23:23:00+00:00
 featureImg: "/projects/DataNinja/DataNinja-Thumbnail.webp"
 desc: "An end-to-end object detection workbench that covers dataset management, model training, and one-click deployment to embedded hardware."
-readingTime: 3
 categories:
 - Application
 tags:

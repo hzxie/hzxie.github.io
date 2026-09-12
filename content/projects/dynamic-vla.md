@@ -13,6 +13,10 @@ tags:
 - VLA
 - Robotics
 - Physical Intelligence
+repo: "hzxie/DynamicVLA"
+counter: "hzxie/DynamicVLA"
+logo: "/projects/DynamicVLA/DynamicVLA-Logo.webp"
+award: {label: "CVPRW'26 Best Paper", href: "https://x.com/liuziwei7/status/2062412801403199700"}
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/", equal: true}
@@ -25,11 +29,7 @@ paper:
   affiliation: "S-Lab, Nanyang Technological University"
   venueShort: "Preprint"
   arxiv: "2601.22153"
-  ghRepo: "hzxie/DynamicVLA"
-  counter: "hzxie/DynamicVLA"
-  logo: "/projects/DynamicVLA/DynamicVLA-Logo.webp"
   manuscript: "/projects/DynamicVLA/DynamicVLA-Manuscript.webp"
-  award: {label: "CVPRW'26 Best Paper", href: "https://x.com/liuziwei7/status/2062412801403199700"}
   bibtex: |
     @article{xie2026dynamicvla,
       title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},

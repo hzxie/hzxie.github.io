@@ -12,6 +12,7 @@ tags:
 - 3D Reconstruction
 - Voxel
 - Context-aware Fusion
+repo: "hzxie/Pix2Vox"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -23,7 +24,6 @@ paper:
   venueShort: "ICCV 2019"
   doi: "10.1109/ICCV.2019.00278"
   arxiv: "1901.11153"
-  ghRepo: "hzxie/Pix2Vox"
   manuscript: "/projects/Pix2Vox/Pix2Vox-Manuscript.webp"
   bibtex: |
     @inproceedings{xie2019pix2vox,

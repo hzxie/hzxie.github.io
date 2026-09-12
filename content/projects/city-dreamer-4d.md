@@ -14,6 +14,9 @@ tags:
 - City Generation
 - NeRF
 - AIGC
+repo: "hzxie/CityDreamer4D"
+counter: "hzxie/CityDreamer4D"
+logo: "/projects/CityDreamer4D/CityDreamer4D-Logo.webp"
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}
@@ -25,9 +28,6 @@ paper:
   venueShort: "TPAMI 2026"
   doi: "10.1109/TPAMI.2025.3603078"
   arxiv: "2501.08983"
-  ghRepo: "hzxie/CityDreamer4D"
-  counter: "hzxie/CityDreamer4D"
-  logo: "/projects/CityDreamer4D/CityDreamer4D-Logo.webp"
   manuscript: "/projects/CityDreamer4D/CityDreamer4D-Manuscript.webp"
   bibtex: |
     @article{xie2026citydreamer4d,
