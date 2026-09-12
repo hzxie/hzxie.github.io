@@ -1,0 +1,197 @@
+{{- /*
+  The Pix2Vox reconstruction viewer: a strip of thumbnails and a canvas that
+  shows the voxel grid behind whichever one is selected.
+
+  It lives in a shortcode, not in the page, because a raw HTML block in
+  markdown ends at the first blank line: goldmark wrapped the rest of the
+  script in <p> tags and turned its quotes into typographic ones. The original
+  survived only by being minified onto a single line. Output from an
+  angle-bracket shortcode bypasses markdown, so this can stay readable.
+
+  dir=      directory holding <id>.txt grids and <id>.webp / <id>.gif stills
+  objects=  comma-separated ids, in the order they should appear
+  cell=     grid resolution; 32 means a 32x32x32 volume
+*/ -}}
+{{- $dir := .Get "dir" | default "/projects/Pix2Vox/3D-Objects" -}}
+{{- $cell := int (.Get "cell" | default 32) -}}
+{{- $ids := split (.Get "objects") "," -}}
+<div class="voxel-viewer">
+  <ul class="voxel-thumbs">
+    {{- range $i, $id := $ids }}
+    {{- $id := trim $id " " }}
+    <li>
+      <button type="button" class="voxel-thumb" data-object="{{ $id }}"
+              aria-label="Show reconstruction {{ add $i 1 }} of {{ len $ids }}">
+        <img src="{{ partial "asset-url.html" (printf "%s/%s.webp" $dir $id) }}"
+             alt="" loading="lazy" decoding="async">
+      </button>
+    </li>
+    {{- end }}
+  </ul>
+  <div class="voxel-stage">
+    <canvas class="voxel-canvas"></canvas>
+    <span class="voxel-hint" aria-hidden="true"><i class="fas fa-arrows-rotate"></i> Drag to rotate</span>
+  </div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three"
+import { OrbitControls } from "three/addons/controls/OrbitControls.js"
+
+const DIR = {{ $dir }}
+const CELL = {{ $cell }}
+const root = document.currentScript ? null : document.querySelector(".voxel-viewer")
+const viewer = root || document.querySelector(".voxel-viewer")
+const canvas = viewer.querySelector(".voxel-canvas")
+const hint = viewer.querySelector(".voxel-hint")
+const thumbs = [...viewer.querySelectorAll(".voxel-thumb")]
+
+/* Built once. The previous version constructed a fresh WebGLRenderer on every
+   thumbnail click, so browsing eight objects leaked eight WebGL contexts
+   against a browser limit of about sixteen. */
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+let queued = false
+
+const scene = new THREE.Scene()
+const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 1000)
+const controls = new OrbitControls(camera, canvas)
+controls.enableDamping = true
+controls.dampingFactor = 0.08
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5))
+const key = new THREE.DirectionalLight(new THREE.Color("hsl(30, 100%, 78%)"), 3.0)
+key.position.set(-1, 1.4, 1)
+const fill = new THREE.DirectionalLight(new THREE.Color("hsl(215, 100%, 80%)"), 2.0)
+fill.position.set(1.2, 0.2, 1)
+const rim = new THREE.DirectionalLight(0xffffff, 2.2)
+rim.position.set(0.6, 0.8, -1.4)
+scene.add(key, fill, rim)
+
+/* The canvas is transparent and the page surface shows through, so the scene
+   follows the theme with no colour duplicated here. */
+function surface() {
+    const v = getComputedStyle(document.documentElement)
+        .getPropertyValue("--primary-bg-color").trim()
+    return v || "#ffffff"
+}
+function applyTheme() {
+    canvas.style.backgroundColor = surface()
+    requestDraw()
+}
+document.addEventListener("themechange", applyTheme)
+applyTheme()
+
+const geometry = new THREE.BoxGeometry(1, 1, 1)
+const material = new THREE.MeshPhongMaterial({ color: "#f15a23", shininess: 18 })
+let voxelMesh = null
+
+/* Index layout is [x][up][z]: the middle axis is the vertical one. Measured
+   from the grids themselves -- in the table, 896 of its 960 cells sit in the
+   top quarter of that axis (the top panel) against 16 at the bottom (the
+   legs), and the chair and aeroplane agree. The old code read the slowest
+   axis as up, which laid every object on its side. */
+function showVoxels(text) {
+    if (voxelMesh) {
+        scene.remove(voxelMesh)
+        voxelMesh.dispose()
+    }
+    const at = []
+    const lo = [CELL, CELL, CELL], hi = [-1, -1, -1]
+    for (let i = 0; i < text.length; ++i) {
+        if (text[i] === "0") {
+            continue
+        }
+        const x = Math.floor(i / (CELL * CELL))
+        const y = Math.floor(i / CELL) % CELL
+        const z = i % CELL
+        at.push(x, y, z)
+        const p = [x, y, z]
+        for (let k = 0; k < 3; ++k) {
+            if (p[k] < lo[k]) lo[k] = p[k]
+            if (p[k] > hi[k]) hi[k] = p[k]
+        }
+    }
+    if (!at.length) {
+        return
+    }
+
+    voxelMesh = new THREE.InstancedMesh(geometry, material, at.length / 3)
+    const m = new THREE.Matrix4()
+    for (let i = 0; i < at.length; i += 3) {
+        m.setPosition(at[i], at[i + 1], at[i + 2])
+        voxelMesh.setMatrixAt(i / 3, m)
+    }
+    voxelMesh.instanceMatrix.needsUpdate = true
+    scene.add(voxelMesh)
+
+    /* Frame the object rather than the whole 32-cell volume: the grids are
+       mostly empty, so a fixed camera left small objects as specks. */
+    const centre = new THREE.Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2)
+    const size = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) + 1
+    const dist = (size / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.5
+    camera.position.copy(centre).add(new THREE.Vector3(0.78, 0.56, 0.98).setLength(dist))
+    controls.target.copy(centre)
+    controls.update()
+    draw()
+}
+
+function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight
+    if (!w || !h) {
+        return
+    }
+    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) ||
+        canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+        renderer.setSize(w, h, false)
+        camera.aspect = w / h
+        camera.updateProjectionMatrix()
+    }
+    renderer.render(scene, camera)
+}
+
+function requestDraw() {
+    if (!queued) {
+        queued = true
+        requestAnimationFrame(() => { queued = false; controls.update(); draw() })
+    }
+}
+controls.addEventListener("change", requestDraw)
+controls.addEventListener("start", () => viewer.classList.add("voxel-touched"))
+window.addEventListener("resize", requestDraw)
+
+const cache = new Map()
+function select(button) {
+    thumbs.forEach(t => t.classList.toggle("is-active", t === button))
+    const id = button.dataset.object
+    if (cache.has(id)) {
+        showVoxels(cache.get(id))
+        return
+    }
+    viewer.classList.add("is-loading")
+    fetch(DIR + "/" + id + ".txt")
+        .then(r => r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status)))
+        .then(text => { cache.set(id, text); showVoxels(text) })
+        .catch(err => console.error("voxel-viewer: cannot load " + id, err))
+        .finally(() => viewer.classList.remove("is-loading"))
+}
+
+thumbs.forEach(function(button) {
+    const img = button.querySelector("img")
+    button.addEventListener("click", () => select(button))
+    /* Animated preview on hover, still frame otherwise. */
+    button.addEventListener("mouseenter", () => { img.src = img.src.replace(".webp", ".gif") })
+    button.addEventListener("mouseleave", () => { img.src = img.src.replace(".gif", ".webp") })
+})
+
+if (thumbs.length) {
+    select(thumbs[0])
+}
+</script>
