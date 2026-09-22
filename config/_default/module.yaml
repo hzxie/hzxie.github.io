@@ -1,0 +1,9 @@
+mounts:
+  - source: assets
+    target: assets
+  - source: static
+    target: static
+  # Also expose static/ as assets so templates can read real image dimensions
+  # (width/height) without moving a single file or changing a single URL.
+  - source: static
+    target: assets

@@ -129,8 +129,12 @@ googleAnalytics:
   transport_url: 'https://analytics.infinitescript.com'
 
 clustrMaps:
-  provider: 'visitors'
+  provider: 'infvisitors'
   api: 'https://api.infinitescript.com/visitors'
+  # Sent only during `hugo server`: without it a local preview asks the service
+  # for 'localhost' and silently renders nothing. Production leaves it off, so
+  # the site is inferred from the Origin header and no fork can report hits here.
+  site: 'infinitescript.com'
   key: 'KImGDdQQyJB8Psq48Jgl67sA3eaVpjIX_zrXSPJPRuY'
 
 research:
@@ -138,3 +142,8 @@ research:
 
 github:
   proxy: 'https://api.infinitescript.com/github/repos'
+
+visitorCounter:
+  # Endpoint that answers ?name=<counter> with a badge SVG. Without it the
+  # theme drops every visitor-count badge rather than guessing a service.
+  api: 'https://api.infinitescript.com/badgen/count'

@@ -142,7 +142,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 Jul 2026 - Present | [Dexmate](https://dexmate.ai) <br>
 Leading the company's Singapore office with responsibilities spanning R&D, team building, and strategic initiatives.
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.webp){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.svg){{% /column %}}
 {{% /row %}}
 
 {{% row class="about-experience" %}}

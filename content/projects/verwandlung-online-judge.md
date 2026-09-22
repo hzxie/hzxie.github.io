@@ -15,7 +15,7 @@ tags:
 repo: "hzxie/voj"
 links:
   - {label: "Code", href: "https://github.com/hzxie/voj", icon: "fab fa-github"}
-  - {label: "Website", href: "https://verwandlung.org", icon: "fas fa-globe"}
+  - {label: "Website", href: "https://voj.infinitescript.com", icon: "fas fa-globe"}
 ---
 
 ## Introduction

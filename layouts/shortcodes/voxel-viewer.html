@@ -22,7 +22,7 @@
     <li>
       <button type="button" class="voxel-thumb" data-object="{{ $id }}"
               aria-label="Show reconstruction {{ add $i 1 }} of {{ len $ids }}">
-        <img src="{{ partial "asset-url.html" (printf "%s/%s.webp" $dir $id) }}"
+        <img src="{{ partial "asset-url.html" (printf "%s/%s.webp" $dir $id) }}"{{ partial "image-dims.html" (printf "%s/%s.webp" $dir $id) | safeHTMLAttr }}
              alt="" loading="lazy" decoding="async">
       </button>
     </li>
