@@ -13,7 +13,7 @@ hero:
   nameNative: "谢浩哲"
   portrait:
     image: /avatars/hzxie.webp
-    video: /avatars/hzxie.webm
+    animation: /avatars/hzxie-anim.webp
   emails:
     - label: "General Inquiries"
       value: "root [at] haozhexie [dot] com"
