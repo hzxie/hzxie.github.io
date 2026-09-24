@@ -27,11 +27,12 @@ paper:
     - {name: "Haiwen Diao", url: "https://paranioar.github.io/"}
     - {name: "Ziwei Liu", url: "https://liuziwei7.github.io/"}
   affiliation: "S-Lab, Nanyang Technological University"
-  venueShort: "Preprint"
+  venue: "The Fortieth Annual Conference on Neural Information Processing Systems"
+  venueShort: "NeurIPS 2026"
   arxiv: "2601.22153"
   manuscript: "/projects/DynamicVLA/DynamicVLA-Manuscript.webp"
   bibtex: |
-    @article{xie2026dynamicvla,
+    @inproceedings{xie2026dynamicvla,
       title     = {{DynamicVLA:} A Vision-Language-Action Model for Dynamic Object Manipulation},
       author    = {Xie, Haozhe and
                    Wen, Beichen and
@@ -40,7 +41,7 @@ paper:
                    Hong, Fangzhou and
                    Diao, Haiwen and
                    Liu, Ziwei},
-      journal   = {arXiv 2601.22153},
+      booktitle = {NeurIPS},
       year      = {2026}
     }
 links:

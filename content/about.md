@@ -76,7 +76,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-year "2026" >}}
 
-{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" journal="arXiv 2601.22153" gh-repo="hzxie/DynamicVLA" badge="🏆 CVPRW'26 Best Paper" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
+{{< research-card title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation" authors="Haozhe Xie*, Beichen Wen*, Jiarui Zheng, Zhaoxi Chen, Fangzhou Hong, Haiwen Diao, Ziwei Liu" pdf="https://arxiv.org/abs/2601.22153" project="dynamic-vla.md" code="https://github.com/hzxie/DynamicVLA" conf="NeurIPS 2026" gh-repo="hzxie/DynamicVLA" badge="🏆 CVPRW'26 Best Paper" img="/highlights/research-dynamicvla.webp" oimg="/projects/DynamicVLA/PiPER-Apple-Green.webp" tags="Robotics" >}}
 
 {{< research-card title="3D Scene Generation: A Survey" authors="Haozhe Xie*, Beichen Wen*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" gh-repo="hzxie/Awesome-3D-Scene-Generation" journal="IJCV 134: 418" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
 

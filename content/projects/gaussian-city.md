@@ -17,7 +17,7 @@ tags:
 repo: "hzxie/GaussianCity"
 counter: "hzxie/GaussianCity"
 logo: "/projects/GaussianCity/GaussianCity-Logo.webp"
-award: {label: "Top 1 Hugging Face Space", href: "https://huggingface.co/spaces?date=2025-W11"}
+award: {label: "Featured Hugging Face Space", href: "https://huggingface.co/spaces?date=2025-W11"}
 paper:
   authors:
     - {name: "Haozhe Xie", url: "https://haozhexie.com/about/"}

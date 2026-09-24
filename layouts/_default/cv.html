@@ -54,6 +54,13 @@
 		#projects .entry.desc td{color:var(--muted);font-size:13px;padding:0 0 13px;width:auto}
 		#copyright{color:var(--muted);font-size:11px;margin:28px 0 0;text-align:center}
 		#copyright a {color: var(--accent)}
+		/* Publications need 96px at most on the right -- a venue and the star/fork
+		   counts -- where Projects needs 187px for its language list, so the shared
+		   235px is widened back into the title column here only. The column is
+		   right-aligned, so only its left edge moves. */
+		@media screen and (min-width: 768px) {
+			#publications .entry td:last-child {width: 150px}
+		}
 		@media screen and (max-width: 767px) {
 			body {padding: 0}
 			main {box-shadow: none; padding: 36px 22px}
@@ -303,7 +310,7 @@
 					</p>
 				</td>
 				<td>
-					<p class="position">arXiv 2601.22153</p>
+					<p class="position">NeurIPS 2026</p>
 					<p class="date">
 						<a href="https://github.com/hzxie/DynamicVLA">
 							<i class="fa fa-star"></i> <span class="gh-star">0</span>

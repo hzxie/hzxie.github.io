@@ -14,7 +14,7 @@ date: 2013-03-28T12:30:00+00:00
 
 <div class="row">
   <div class="col-lg-4">
-    {{< highlight-card href="dynamic-vla.md" img="/projects/DynamicVLA/DynamicVLA-Thumbnail.webp" name="DynamicVLA" desc="The first vision-language-action model designed for real-time dynamic object manipulation." date="Jan. 2026" tag="arXiv'26" badge="CVPRW'26 Best Paper" >}}
+    {{< highlight-card href="dynamic-vla.md" img="/projects/DynamicVLA/DynamicVLA-Thumbnail.webp" name="DynamicVLA" desc="The first vision-language-action model designed for real-time dynamic object manipulation." date="Dec. 2026" tag="NeurIPS'26" badge="CVPRW'26 Best Paper" >}}
   </div> <!-- .col-lg-4 -->
   <div class="col-lg-4">
     {{< highlight-card href="gaussian-city.md" img="/projects/GaussianCity/GaussianCity-Thumbnail.webp" name="GaussianCity" desc="Fast, photorealistic generation of large-scale unbounded 3D cities using Gaussian Splatting." date="Jun. 2025" tag="CVPR'25" badge="🤗 Featured Space" >}}
