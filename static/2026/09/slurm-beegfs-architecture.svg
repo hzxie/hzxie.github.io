@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Shared GPU cluster architecture with Slurm and BeeGFS</title>
+  <desc id="desc">Users connect by SSH to login01. The login node runs the Slurm controller, Ansible, and BeeGFS management and metadata services. A private network connects it to three GPU nodes, each providing four GPUs, BeeGFS storage, and the shared home directory.</desc>
+  <defs>
+    <clipPath id="canvas-clip"><rect width="1200" height="780" rx="28"/></clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#172033" flood-opacity=".10"/></filter>
+    <filter id="shadow-sm" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#172033" flood-opacity=".08"/></filter>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0l8 4.5L0 9z" fill="#6B7890"/></marker>
+    <style>
+      text { font-family: Inter, "SF Pro Text", "Segoe UI", Arial, sans-serif; }
+      .display { font-family: Inter, "SF Pro Display", "Segoe UI", Arial, sans-serif; font-weight: 700; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" rx="28" fill="#F5F7FB"/>
+  <g clip-path="url(#canvas-clip)">
+    <circle cx="1096" cy="86" r="150" fill="#DFF8FA" opacity=".38"/>
+    <circle cx="93" cy="702" r="150" fill="#FFF0DE" opacity=".34"/>
+  </g>
+
+  <text x="48" y="51" class="display" fill="#121A2A" font-size="25">Shared GPU Cluster</text>
+  <text x="48" y="76" fill="#68758B" font-size="14">Slurm scheduling and distributed BeeGFS storage</text>
+  <g transform="translate(922 42)">
+    <circle cx="7" cy="7" r="5" fill="#F97316"/><text x="19" y="12" fill="#7B4932" font-size="13" font-weight="600">Compute</text>
+    <circle cx="111" cy="7" r="5" fill="#08A4B8"/><text x="123" y="12" fill="#28606A" font-size="13" font-weight="600">Storage</text>
+  </g>
+
+  <g transform="translate(474 94)" filter="url(#shadow-sm)">
+    <rect width="252" height="58" rx="29" fill="#FFFFFF" stroke="#D9E0EA"/>
+    <g transform="translate(22 15)" fill="none" stroke="#56647A" stroke-width="2" stroke-linecap="round">
+      <circle cx="9" cy="7" r="5"/><circle cx="23" cy="8" r="4"/><path d="M0 27c0-6 4-10 9-10s9 4 9 10M17 27c0-5 2-8 6-8s7 3 7 8"/>
+    </g>
+    <text x="69" y="35" fill="#202B3E" font-size="16" font-weight="600">Cluster users</text>
+    <rect x="177" y="15" width="53" height="28" rx="14" fill="#EEF2F7"/><text x="203.5" y="34" text-anchor="middle" class="mono" fill="#59677D" font-size="11" font-weight="700">SSH</text>
+  </g>
+  <rect x="599" y="152" width="2" height="27" fill="#6B7890"/><path d="M600 185l-6-9h12z" fill="#6B7890"/>
+
+  <g transform="translate(210 190)" filter="url(#shadow)">
+    <rect width="780" height="180" rx="22" fill="#172944"/>
+    <rect x="1" y="1" width="778" height="178" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+    <g transform="translate(28 28)">
+      <rect width="68" height="124" rx="15" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+      <rect x="15" y="20" width="38" height="22" rx="5" fill="#263B59" stroke="#AFC1D8" stroke-width="1.5"/><circle cx="45" cy="31" r="3" fill="#38BDF8"/>
+      <rect x="15" y="50" width="38" height="22" rx="5" fill="#263B59" stroke="#AFC1D8" stroke-width="1.5"/><circle cx="45" cy="61" r="3" fill="#A3E635"/>
+      <path d="M24 91h20M34 72v19" stroke="#AFC1D8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <text x="118" y="41" fill="#8DC8FF" font-size="11" font-weight="700" letter-spacing="1.6">LOGIN · CONTROL</text>
+    <text x="118" y="76" class="display" fill="#FFFFFF" font-size="25">login01</text>
+    <rect x="118" y="94" width="112" height="30" rx="9" fill="#FFFFFF" fill-opacity=".08"/><text x="174" y="114" text-anchor="middle" class="mono" fill="#B9C7D8" font-size="12">10.0.0.10</text>
+    <text x="118" y="145" fill="#8FA1B7" font-size="12">Dedicated control plane</text>
+    <rect x="260" y="27" width="1" height="126" fill="#FFFFFF" fill-opacity=".12"/>
+
+    <g transform="translate(286 35)">
+      <rect width="142" height="110" rx="15" fill="#F97316" fill-opacity=".12" stroke="#FB923C" stroke-opacity=".55"/>
+      <circle cx="20" cy="22" r="6" fill="#FB923C"/><text x="36" y="28" fill="#FFDFC2" font-size="15" font-weight="700">Slurm</text>
+      <text x="20" y="60" fill="#FFFFFF" font-size="12" font-weight="600">Controller</text><text x="20" y="83" class="mono" fill="#BFCBDC" font-size="12">slurmctld</text>
+    </g>
+    <g transform="translate(440 35)">
+      <rect width="170" height="110" rx="15" fill="#06B6D4" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".55"/>
+      <circle cx="20" cy="22" r="6" fill="#22D3EE"/><text x="36" y="28" fill="#C7F7FC" font-size="15" font-weight="700">BeeGFS</text>
+      <text x="20" y="60" fill="#FFFFFF" font-size="12" font-weight="600">Control services</text><text x="20" y="83" class="mono" fill="#BFCBDC" font-size="12">mgmtd · metadata</text>
+    </g>
+    <g transform="translate(622 35)">
+      <rect width="130" height="110" rx="15" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".14"/>
+      <circle cx="20" cy="22" r="6" fill="#A7B7CC"/><text x="36" y="28" fill="#E8EEF6" font-size="15" font-weight="700">Ops</text>
+      <text x="20" y="60" fill="#FFFFFF" font-size="12" font-weight="600">Ansible</text><text x="20" y="83" class="mono" fill="#BFCBDC" font-size="12">/home client</text>
+    </g>
+  </g>
+
+  <rect x="599" y="370" width="2" height="31" fill="#718096"/>
+  <g transform="translate(463 390)" filter="url(#shadow-sm)">
+    <rect width="274" height="42" rx="21" fill="#FFFFFF" stroke="#D7DFEA"/><circle cx="20" cy="21" r="5" fill="#718096"/>
+    <text x="36" y="26" fill="#2C384C" font-size="12" font-weight="700" letter-spacing=".7">CLUSTER LAN</text><text x="162" y="26" class="mono" fill="#657289" font-size="12">10.0.0.0/24</text>
+  </g>
+  <rect x="599" y="432" width="2" height="27" fill="#718096"/><rect x="215" y="458" width="770" height="2" fill="#718096"/>
+  <rect x="214" y="458" width="2" height="20" fill="#718096"/><rect x="599" y="458" width="2" height="20" fill="#718096"/><rect x="984" y="458" width="2" height="20" fill="#718096"/>
+  <path d="M215 483l-6-9h12zM600 483l-6-9h12zM985 483l-6-9h12z" fill="#718096"/>
+
+  <g id="gpu01" transform="translate(36 488)" filter="url(#shadow-sm)">
+    <rect width="358" height="238" rx="19" fill="#FFFFFF" stroke="#D7DFEA"/>
+    <circle cx="25" cy="29" r="6" fill="#22C55E"/><text x="43" y="36" class="display" fill="#172033" font-size="20">gpu01</text>
+    <rect x="235" y="15" width="104" height="29" rx="9" fill="#F0F3F7"/><text x="287" y="34" text-anchor="middle" class="mono" fill="#657289" font-size="11">10.0.0.101</text>
+    <rect y="58" width="358" height="1" fill="#E6EBF2"/>
+    <g transform="translate(18 75)">
+      <rect width="322" height="58" rx="12" fill="#FFF7ED"/><rect width="4" height="58" rx="2" fill="#F97316"/>
+      <rect x="18" y="17" width="28" height="22" rx="4" fill="#F97316"/><rect x="21" y="20" width="22" height="16" rx="2" fill="#FFF7ED"/>
+      <text x="60" y="24" fill="#6F3D27" font-size="11" font-weight="700" letter-spacing=".7">SLURM COMPUTE</text><text x="60" y="45" class="mono" fill="#9A4C25" font-size="12">slurmd</text>
+      <rect x="245" y="15" width="59" height="28" rx="9" fill="#FFE5CA"/><text x="274.5" y="34" text-anchor="middle" fill="#9A421A" font-size="12" font-weight="700">4 × GPU</text>
+    </g>
+    <g transform="translate(18 143)">
+      <rect width="322" height="50" rx="12" fill="#ECFEFF"/><rect width="4" height="50" rx="2" fill="#08A4B8"/>
+      <rect x="18" y="14" width="28" height="22" rx="3" fill="#08A4B8"/><rect x="21" y="17" width="22" height="6" rx="1" fill="#ECFEFF"/><rect x="21" y="27" width="22" height="6" rx="1" fill="#ECFEFF"/>
+      <text x="60" y="22" fill="#235D66" font-size="11" font-weight="700" letter-spacing=".7">BEEGFS STORAGE</text><text x="60" y="40" class="mono" fill="#147486" font-size="11">target 101</text>
+    </g>
+    <rect x="18" y="203" width="322" height="23" rx="8" fill="#E5F3FF"/><text x="179" y="219" text-anchor="middle" fill="#176B9D" font-size="11" font-weight="600">/home · BeeGFS client</text>
+  </g>
+
+  <g id="gpu02" transform="translate(421 488)" filter="url(#shadow-sm)">
+    <rect width="358" height="238" rx="19" fill="#FFFFFF" stroke="#D7DFEA"/>
+    <circle cx="25" cy="29" r="6" fill="#22C55E"/><text x="43" y="36" class="display" fill="#172033" font-size="20">gpu02</text>
+    <rect x="235" y="15" width="104" height="29" rx="9" fill="#F0F3F7"/><text x="287" y="34" text-anchor="middle" class="mono" fill="#657289" font-size="11">10.0.0.102</text>
+    <rect y="58" width="358" height="1" fill="#E6EBF2"/>
+    <g transform="translate(18 75)">
+      <rect width="322" height="58" rx="12" fill="#FFF7ED"/><rect width="4" height="58" rx="2" fill="#F97316"/>
+      <rect x="18" y="17" width="28" height="22" rx="4" fill="#F97316"/><rect x="21" y="20" width="22" height="16" rx="2" fill="#FFF7ED"/>
+      <text x="60" y="24" fill="#6F3D27" font-size="11" font-weight="700" letter-spacing=".7">SLURM COMPUTE</text><text x="60" y="45" class="mono" fill="#9A4C25" font-size="12">slurmd</text>
+      <rect x="245" y="15" width="59" height="28" rx="9" fill="#FFE5CA"/><text x="274.5" y="34" text-anchor="middle" fill="#9A421A" font-size="12" font-weight="700">4 × GPU</text>
+    </g>
+    <g transform="translate(18 143)">
+      <rect width="322" height="50" rx="12" fill="#ECFEFF"/><rect width="4" height="50" rx="2" fill="#08A4B8"/>
+      <rect x="18" y="14" width="28" height="22" rx="3" fill="#08A4B8"/><rect x="21" y="17" width="22" height="6" rx="1" fill="#ECFEFF"/><rect x="21" y="27" width="22" height="6" rx="1" fill="#ECFEFF"/>
+      <text x="60" y="22" fill="#235D66" font-size="11" font-weight="700" letter-spacing=".7">BEEGFS STORAGE</text><text x="60" y="40" class="mono" fill="#147486" font-size="11">target 201</text>
+    </g>
+    <rect x="18" y="203" width="322" height="23" rx="8" fill="#E5F3FF"/><text x="179" y="219" text-anchor="middle" fill="#176B9D" font-size="11" font-weight="600">/home · BeeGFS client</text>
+  </g>
+
+  <g id="gpu03" transform="translate(806 488)" filter="url(#shadow-sm)">
+    <rect width="358" height="238" rx="19" fill="#FFFFFF" stroke="#D7DFEA"/>
+    <circle cx="25" cy="29" r="6" fill="#22C55E"/><text x="43" y="36" class="display" fill="#172033" font-size="20">gpu03</text>
+    <rect x="235" y="15" width="104" height="29" rx="9" fill="#F0F3F7"/><text x="287" y="34" text-anchor="middle" class="mono" fill="#657289" font-size="11">10.0.0.103</text>
+    <rect y="58" width="358" height="1" fill="#E6EBF2"/>
+    <g transform="translate(18 75)">
+      <rect width="322" height="58" rx="12" fill="#FFF7ED"/><rect width="4" height="58" rx="2" fill="#F97316"/>
+      <rect x="18" y="17" width="28" height="22" rx="4" fill="#F97316"/><rect x="21" y="20" width="22" height="16" rx="2" fill="#FFF7ED"/>
+      <text x="60" y="24" fill="#6F3D27" font-size="11" font-weight="700" letter-spacing=".7">SLURM COMPUTE</text><text x="60" y="45" class="mono" fill="#9A4C25" font-size="12">slurmd</text>
+      <rect x="245" y="15" width="59" height="28" rx="9" fill="#FFE5CA"/><text x="274.5" y="34" text-anchor="middle" fill="#9A421A" font-size="12" font-weight="700">4 × GPU</text>
+    </g>
+    <g transform="translate(18 143)">
+      <rect width="322" height="50" rx="12" fill="#ECFEFF"/><rect width="4" height="50" rx="2" fill="#08A4B8"/>
+      <rect x="18" y="14" width="28" height="22" rx="3" fill="#08A4B8"/><rect x="21" y="17" width="22" height="6" rx="1" fill="#ECFEFF"/><rect x="21" y="27" width="22" height="6" rx="1" fill="#ECFEFF"/>
+      <text x="60" y="22" fill="#235D66" font-size="11" font-weight="700" letter-spacing=".7">BEEGFS STORAGE</text><text x="60" y="40" class="mono" fill="#147486" font-size="11">target 301</text>
+    </g>
+    <rect x="18" y="203" width="322" height="23" rx="8" fill="#E5F3FF"/><text x="179" y="219" text-anchor="middle" fill="#176B9D" font-size="11" font-weight="600">/home · BeeGFS client</text>
+  </g>
+
+  <rect x="284" y="744" width="632" height="26" rx="13" fill="#E5F8FA"/><circle cx="304" cy="757" r="4" fill="#08A4B8"/>
+  <text x="600" y="762" text-anchor="middle" fill="#276B75" font-size="11.5" font-weight="600">BeeGFS data flows directly between clients and storage targets</text>
+</svg>

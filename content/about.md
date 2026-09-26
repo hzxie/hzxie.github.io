@@ -37,8 +37,8 @@ hero:
       icon: "fab fa-x-twitter"
       class: "btn-x"
   focus:
+    - "Embodied AI"
     - "Robot Learning"
-    - "Physical AI"
     - "3D Vision"
 ---
 
