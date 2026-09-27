@@ -21,7 +21,7 @@ hero:
       value: "academic [at] haozhexie [dot] com"
   social:
     - label: "Google Scholar"
-      href: "https://scholar.google.com/citations?user=b3EiE-IAAAAJ"
+      href: "https://scholar.google.com/citations?user=M8L-8ysAAAAJ"
       icon: "fa fa-graduation-cap"
       class: "btn-scholar"
     - label: "Curriculum Vitae"
