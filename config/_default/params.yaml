@@ -66,17 +66,7 @@ footer:
   navigation:
     title: 'Explore'
     ariaLabel: 'Footer navigation'
-    links:
-      - name: 'Research'
-        href: '/about/#featured-publications'
-      - name: 'Projects'
-        href: '/projects/'
-      - name: 'Blog'
-        href: '/blog/'
-      - name: 'About'
-        href: '/about/'
-      - name: 'Contact'
-        href: '/contact/'
+    menuID: 'footer'
   connect:
     title: 'Connect'
     trailingIcon: 'fas fa-external-link'
