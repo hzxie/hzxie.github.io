@@ -21,7 +21,7 @@ hero:
       value: "academic [at] haozhexie [dot] com"
   social:
     - label: "Google Scholar"
-      href: "https://scholar.google.com/citations?user=b3EiE-IAAAAJ"
+      href: "https://scholar.google.com/citations?user=M8L-8ysAAAAJ"
       icon: "fa fa-graduation-cap"
       class: "btn-scholar"
     - label: "Curriculum Vitae"
@@ -47,7 +47,7 @@ hero:
 ## Biography
 
 {{% lang en %}}
-I am currently the R&D Lead of [Dexmate](https://www.dexmate.ai/)'s Singapore Office, following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+I am currently the R&D Lead of [Dexmate](https://www.dexmate.com/)'s Singapore Office, following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
 
 I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
 During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
@@ -59,7 +59,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{% /lang %}}
 
 {{% lang zh-Hans %}}
-我目前担任 [Dexmate](https://www.dexmate.ai/) 新加坡办公室负责人。此前于 [南洋理工大学 MMLab](https://mmlab-ntu.com)（2023–2026）任 Research Fellow，师从 [刘子纬教授](https://liuziwei7.github.io/)；更早曾在 [腾讯 AI Lab](http://ailab.tencent.com/)（2021–2023）担任高级研究员。
+我目前担任 [Dexmate](https://www.dexmate.com/) 新加坡办公室负责人。此前于 [南洋理工大学 MMLab](https://mmlab-ntu.com)（2023–2026）任 Research Fellow，师从 [刘子纬教授](https://liuziwei7.github.io/)；更早曾在 [腾讯 AI Lab](http://ailab.tencent.com/)（2021–2023）担任高级研究员。
 
 我于 2021 年在 [哈尔滨工业大学](https://www.hit.edu.cn) [视觉智能实验室（VILab）](https://vilab.hit.edu.cn) 获得博士学位，导师为 [姚鸿勋教授](https://homepage.hit.edu.cn/yaohongxun)。
 博士期间曾在 [商汤科技研究院](https://www.sensetime.com) 实习，由 [孙文秀博士](http://wenxiusun.com/) 指导。
@@ -139,10 +139,10 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{% row class="about-experience" %}}
 {{% column class="col-sm-10 col-9" %}}
 **R&D Lead of Singapore Office**<br>
-Jul 2026 - Present | [Dexmate](https://dexmate.ai) <br>
+Jul 2026 - Present | [Dexmate](https://dexmate.com) <br>
 Leading the company's Singapore office with responsibilities spanning R&D, team building, and strategic initiatives.
 {{% /column %}}
-{{% column class="col-sm-2 col-3 text-end col-logo" %}}![Dexmate nofancybox](/logos/dexmate.svg){{% /column %}}
+{{% column class="col-sm-2 col-3 text-end col-logo logo-mono" %}}![Dexmate nofancybox](/logos/dexmate.svg){{% /column %}}
 {{% /row %}}
 
 {{% row class="about-experience" %}}
