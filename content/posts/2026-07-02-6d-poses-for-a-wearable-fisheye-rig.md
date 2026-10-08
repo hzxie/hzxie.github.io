@@ -15,7 +15,7 @@ tags:
 
 In the [last post](2026-06-10-the-missing-link-calibrating-a-sparse-rgb-rig-with-optitrack.md) I calibrated eight ZED cameras bolted to a room's walls so OptiTrack's 3D positions could be projected onto each image. Those cameras never moved: one 6-DOF pose per camera is the whole answer.
 
-This post is the opposite case: a rig **worn on a person, moving every frame**. The goal is the same, but "the pose" is now a trajectory recovered at 20 Hz for the entire take, which changes which tools work. The rig is **[Homie](https://github.com/Ropedia/HOMIE-toolkit)**, [Ropedia](https://ropedia.com/blog/20251216_introducing_ropedia)'s four-camera egocentric setup for recording manipulation data: a person wears it, does a task with their hands, and we want every tracked object and finger marker to land on the right pixel.
+This post is the opposite case: a rig **worn on a person, moving every frame**. The goal is the same, but "the pose" is now a trajectory recovered at 20 Hz for the entire take, which changes which tools work. The rig is **[Homie](https://ropedia.com/homie)**, [Ropedia](https://ropedia.com/)'s four-camera egocentric setup for recording manipulation data: a person wears it, does a task with their hands, and we want every tracked object and finger marker to land on the right pixel.
 
 ## Background
 

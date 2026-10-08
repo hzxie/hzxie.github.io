@@ -26,13 +26,13 @@
 		.entry+.entry td{padding-top:3px}
 		.entry td:last-child{padding-left:28px;width:235px}
 		.entry .title{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:3px}
-		.entry .position{color:var(--muted);font-size:13px;font-style:normal;font-weight:700;text-align:right}
-		.entry .date{color:var(--muted);font-size:13px;font-style:normal;text-align:right}
-		.entry i.fa{margin-left:8px}
-		.entry .date a{color:var(--muted);text-decoration:none}
+		.entry .position,.entry .date{color:var(--muted);font-size:13px;text-align:right}
+		.entry .position{font-weight:700}
+		.entry .date a{align-items:center;color:var(--muted);display:inline-flex;gap:4px;text-decoration:none}
+		.entry .date .fa-code-branch{margin-left:6px}
 		.simple-entry td{padding:0 0 7px;vertical-align:top}
 		.simple-entry td:first-child{color:var(--muted);font-size:13px;padding-right:24px;text-align:left;width:150px}
-		.simple-entry td:nth-child(3){color:var(--muted);font-size:13px;font-style:normal;text-align:right;width:300px}
+		.simple-entry td:nth-child(3){color:var(--muted);font-size:13px;text-align:right;width:300px}
 		#heading{margin-bottom:28px}
 		#heading td{vertical-align:middle}
 		#heading td:first-child{padding-right:36px;width:190px}
@@ -69,18 +69,15 @@
 			.entry, .entry td {display: block; width: 100%}
 			#heading td:first-child {padding: 0; width: 100%}
 			#heading img {height: 118px; margin: 0 0 22px; width: 118px}
-			#heading td:nth-child(2) {width: 100%}
 			#heading ul {gap: 5px}
 			#highlights tbody {grid-template-columns: 1fr}
 			#highlights tr:first-child {grid-column: auto}
 			.entry td {padding: 7px 0 0}
 			.entry td:last-child {padding: 3px 0 10px; width: 100%}
-			.entry .position, .entry .date {text-align: left}
-			#publications .entry td:last-child {align-items: center; display: flex; gap: 12px; justify-content: space-between}
-			#publications .entry .position, #publications .entry .date {margin: 0; text-align: left; white-space: nowrap}
-			#publications .entry .date {text-align: right}
-			#publications .entry .date a {align-items: center; display: inline-flex; gap: 6px; white-space: nowrap}
-			#publications .entry .date i.fa {margin-left: 0}
+			.entry:not(.desc) td:last-child {align-items: center; display: flex; gap: 12px; justify-content: space-between}
+			.entry .position, .entry .date {margin: 0; white-space: nowrap}
+			/* A language list can outgrow a narrow phone, so it wraps instead. */
+			#projects .entry .position {min-width: 0; text-align: left; white-space: normal}
 			.simple-entry {display: grid; grid-template-columns: 80px 1fr}
 			.simple-entry td {display: block; width: auto}
 			.simple-entry td:first-child {padding-right: 14px; width: auto}
@@ -255,7 +252,7 @@
 					</p>
 					<p>
 						<strong>Ph.D. in Computer Science</strong>
-						Supervised by <a href="https://scholar.google.com/citations?user=aOMFNFsAAAAJ">Prof. Hongxun Yao</a> at <a href="https://vilab.hit.edu.cn">VILab</a>
+						Supervised by <a href="https://homepage.hit.edu.cn/yaohongxun">Prof. Hongxun Yao</a> at <a href="https://vilab.hit.edu.cn">VILab</a>
 					</p>
 				</td>
 				<td>
@@ -270,7 +267,7 @@
 					</p>
 					<p>
 						<strong>M.E. in Computer Science</strong>
-						Supervised by <a href="https://scholar.google.com/citations?user=M8L-8ysAAAAJ">Prof. Jie Li</a> at <a href="http://bioinformatics.hit.edu.cn">Bioinformatics Institute (MOE Key Laboratory)</a>
+						Supervised by <a href="https://homepage.hit.edu.cn/jieli">Prof. Jie Li</a> at <a href="http://bioinformatics.hit.edu.cn">Bioinformatics Institute (MOE Key Laboratory)</a>
 					</p>
 				</td>
 				<td>
@@ -285,7 +282,7 @@
 					</p>
 					<p>
 						<strong>B.E. in Software Engineering</strong>
-						Supervised by <a href="https://scholar.google.com/citations?user=tr5oJtQAAAAJ">Prof. Ning An</a> at <a href="http://gerontech.hfut.edu.cn">Gerontechnology Lab</a>
+						Supervised by <a href="https://faculty.hfut.edu.cn/ningan">Prof. Ning An</a> at <a href="http://gerontech.hfut.edu.cn">Gerontechnology Lab</a>
 					</p>
 				</td>
 				<td>
@@ -612,11 +609,11 @@
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>Reviewer</strong></td>
-				<td>CVPR, ICCV, ECCV, ICML, ICLR, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV</td>
+				<td>CVPR, ICCV, ECCV, ICML, ICLR, SIGGRAPH Asia, AAAI, ICRA, Eurographics</td>
 			</tr>
 			<tr class="simple-entry">
 				<td></td>
-				<td>TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR</td>
+				<td>TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR, RA-L</td>
 			</tr>
 		</table>
 		<table id="honors">
@@ -627,12 +624,17 @@
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>2026</strong></td>
+				<td>Top Area Chair</td>
+				<td><a href="https://neurips.cc/Conferences/2026/ProgramCommittee#top-ac">NeurIPS 2026</a></td>
+			</tr>
+			<tr class="simple-entry">
+				<td></td>
 				<td>Best Paper Award</td>
-				<td><a href="https://gigaai-research.github.io/GigaBrain-Challenge-2026/">CVPR'26 GigaBrain Workshop</a></td>
+				<td><a href="https://gigaai-research.github.io/GigaBrain-Challenge-2026/">GigaBrain Challenge Workshop, CVPR 2026</a></td>
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>2022</strong></td>
-				<td>Excellent Individual</td>
+				<td>Outstanding Employee</td>
 				<td>Tencent AI Lab</td>
 			</tr>
 			<tr class="simple-entry">
@@ -648,7 +650,7 @@
 			<tr class="simple-entry">
 				<td><strong>2020</strong></td>
 				<td>National Scholarship</td>
-				<td>MoE of China</td>
+				<td>Ministry of Education, China</td>
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>2019</strong></td>
@@ -663,7 +665,7 @@
 			<tr class="simple-entry">
 				<td><strong>2016</strong></td>
 				<td>National Scholarship</td>
-				<td>MoE of China</td>
+				<td>Ministry of Education, China</td>
 			</tr>
 			<tr class="simple-entry">
 				<td><strong>2015</strong></td>

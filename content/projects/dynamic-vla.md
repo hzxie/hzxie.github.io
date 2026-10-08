@@ -4,7 +4,7 @@ subtitle: 'A Vision-Language-Action Model for Dynamic Object Manipulation'
 slug: dynamic-vla
 author: Haozhe Xie
 type: project
-date: 2025-12-09T00:00:00+00:00
+date: 2026-01-09T00:00:00+00:00
 featureImg: "/projects/DynamicVLA/DynamicVLA-Thumbnail.webp"
 desc: "The first VLA model for dynamic object manipulation."
 categories:
@@ -46,6 +46,7 @@ paper:
     }
 links:
   - {label: "Paper", href: "https://arxiv.org/pdf/2601.22153", icon: "far fa-file-pdf"}
+  - {label: "Poster", href: "https://neurips.cc/media/PosterPDFs/NeurIPS%202026/156061.png", icon: "far fa-image"}
   - {label: "Code", href: "https://github.com/hzxie/DynamicVLA", icon: "fab fa-github"}
 datasets:
   - {label: "DOM Benchmark", href: "https://huggingface.co/datasets/hzxie/DOM"}

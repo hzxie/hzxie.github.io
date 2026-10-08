@@ -160,7 +160,7 @@ Research on 3D generation and VLA models, represented by [CityDreamer](/projects
 **Senior Research Scientist**<br>
 Aug 2021 - Mar 2023 | [Tencent AI Lab](https://ailab.tencent.com)<br>
 Worked with [Dr. Hong Shang](https://people.ucas.ac.cn/~hongshang).
-Outstanding Contributor (2022H1) & Excellent Individual (2022H2)
+Outstanding Contributor (2022H1) & Outstanding Employee (2022H2)
 {{% /column %}}
 {{% column class="col-sm-2 col-3 text-end col-logo" %}}![Tencent AI Lab nofancybox](/logos/tencent-ai-lab.webp){{% /column %}}
 {{% /row %}}
@@ -216,8 +216,8 @@ Outstanding Intern (2019H2)
 - [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
 {{< /entry >}}
 {{< entry label="Area Chair" >}}NeurIPS, ICLR{{< /entry >}}
-{{< entry label="Conference Reviewer" >}}CVPR, ICCV, ECCV, ICML, SIGGRAPH Asia, AAAI, Eurographics, 3DV, WACV{{< /entry >}}
-{{< entry label="Journal Reviewer" >}}TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR{{< /entry >}}
+{{< entry label="Conference Reviewer" >}}CVPR, ICCV, ECCV, ICML, SIGGRAPH Asia, AAAI, ICRA, Eurographics{{< /entry >}}
+{{< entry label="Journal Reviewer" >}}TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR, RA-L{{< /entry >}}
 {{< /entries >}}
 
 ## Teaching
