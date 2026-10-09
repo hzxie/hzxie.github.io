@@ -130,7 +130,7 @@ googleAnalytics:
 
 clustrMaps:
   provider: 'infvisitors'
-  api: 'https://api.infinitescript.com/visitors'
+  api: 'https://visitors.infinitescript.com'
   # Sent only during `hugo server`: without it a local preview asks the service
   # for 'localhost' and silently renders nothing. Production leaves it off, so
   # the site is inferred from the Origin header and no fork can report hits here.

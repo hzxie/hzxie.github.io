@@ -226,5 +226,3 @@ Outstanding Intern (2019H2)
 {{< entry label="Spring 2025" >}}**NTU AI6126**: Advanced Computer Vision (Teaching Assistant){{< /entry >}}
 {{< entry label="Fall 2018" >}}**HIT CS32261**: Audio-Visual Signal Processing (Teaching Assistant){{< /entry >}}
 {{< /entries >}}
-
-{{< clustrmaps hide="true" >}}

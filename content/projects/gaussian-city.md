@@ -63,5 +63,3 @@ related:
 
 {{< spotlight-video youtube="anDwIXlfjUA"
                     bilibili="isOutside=true&aid=1455572198&bvid=BV1oi421v7JJ&cid=1577702003" >}}
-
-{{< clustrmaps hide="true" >}}

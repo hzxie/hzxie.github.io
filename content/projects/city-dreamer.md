@@ -76,5 +76,3 @@ In recent years, extensive research has focused on 3D natural scene generation, 
 
 {{< spotlight-video youtube="te4zinLTYz0"
                     bilibili="cid=1463529315&aid=1351600508" >}}
-
-{{< clustrmaps hide="true" >}}

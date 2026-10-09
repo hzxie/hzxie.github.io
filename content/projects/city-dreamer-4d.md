@@ -78,5 +78,3 @@ Leveraging its compositional design, CityDreamer4D supports a range of downstrea
 
 {{< spotlight-video youtube="PF6W0Nd27Tk"
                     bilibili="cid=27867614506&aid=113826917785221" >}}
-
-{{< clustrmaps hide="true" >}}
