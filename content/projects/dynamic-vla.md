@@ -47,6 +47,7 @@ paper:
 links:
   - {label: "Paper", href: "https://arxiv.org/pdf/2601.22153", icon: "far fa-file-pdf"}
   - {label: "Poster", href: "https://neurips.cc/media/PosterPDFs/NeurIPS%202026/156061.png", icon: "far fa-image"}
+  - {label: "Slides", href: "//gateway.infinitescript.com?f=DynamicVLA-Slides.pdf", icon: "far fa-file-powerpoint"}
   - {label: "Code", href: "https://github.com/hzxie/DynamicVLA", icon: "fab fa-github"}
 datasets:
   - {label: "DOM Benchmark", href: "https://huggingface.co/datasets/hzxie/DOM"}

@@ -42,6 +42,7 @@ paper:
 links:
   - {label: "Paper", href: "https://arxiv.org/pdf/2309.00610", icon: "far fa-file-pdf"}
   - {label: "Poster", href: "https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29266.png", icon: "far fa-image"}
+  - {label: "Slides", href: "//gateway.infinitescript.com?f=CityDreamer-Slides.pdf", icon: "far fa-file-powerpoint"}
   - {label: "Code", href: "https://github.com/hzxie/city-dreamer", icon: "fab fa-github"}
   - {label: "Demo", href: "https://huggingface.co/spaces/hzxie/city-dreamer", icon: "fas fa-rocket"}
 datasets:

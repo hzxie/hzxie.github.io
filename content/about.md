@@ -179,16 +179,32 @@ Outstanding Intern (2019H2)
 ## Invited Talks
 
 {{< entries >}}
+{{< entry label="Apr 2026"
+    title="3D World Modeling: From Object Reconstruction to Scene Interaction"
+    org="Prof. Wangmeng Zuo's Group, Harbin Institute of Technology" venue="Harbin, China"
+    slides="//gateway.infinitescript.com?f=3D-World-Modeling.pdf" />}}
+{{< entry label="Mar 2026"
+    title="DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation"
+    org="Prof. Jun Liu's Group, Tsinghua University" venue="Beijing, China"
+    slides="//gateway.infinitescript.com?f=DynamicVLA-Slides.pdf" />}}
 {{< entry label="Mar 2026"
     title="MMLab@NTU Special Session on Embodied Intelligence"
     org="WiseModel" venue="Online"
-    slides="//gateway.infinitescript.com?f=DynamicVLA.pdf"
+    slides="//gateway.infinitescript.com?f=DynamicVLA-Slides.pdf"
     news="https://news.qq.com/rain/a/20260315A0661N00" />}}
+{{< entry label="Jun 2025"
+    title="From Multimodal Generative Models to Dynamic World Modeling"
+    org="VALSE 2025" venue="Zhuhai, China" note="On behalf of Prof. Ziwei Liu"
+    slides="//gateway.infinitescript.com?f=Dynamic-World-Modeling.pdf" />}}
 {{< entry label="Mar 2025"
     title="Toward World Models: From 3D to 4D City Generation"
     org="3D Computer Vision (3D 视觉工坊)" venue="Online"
     slides="//gateway.infinitescript.com?f=Toward-World-Models.pdf"
     video="https://www.bilibili.com/video/BV1mAQgYGEx7" />}}
+{{< entry label="Sep 2023"
+    title="CityDreamer: Compositional Generative Model of Unbounded 3D Cities"
+    org="Shanda AI Research Institute" venue="Singapore"
+    slides="//gateway.infinitescript.com?f=CityDreamer-Slides.pdf" />}}
 {{< entry label="May 2022"
     title="3D Object and Scene Reconstruction Meets Neural Networks"
     org="Faculty of Computing, Harbin Institute of Technology" venue="Harbin, China"
@@ -215,7 +231,7 @@ Outstanding Intern (2019H2)
 {{< entry label="Co-organizer" >}}
 - [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
 {{< /entry >}}
-{{< entry label="Area Chair" >}}NeurIPS, ICLR{{< /entry >}}
+{{< entry label="Area Chair" >}}NeurIPS (Top AC'26), ICLR{{< /entry >}}
 {{< entry label="Conference Reviewer" >}}CVPR, ICCV, ECCV, ICML, SIGGRAPH Asia, AAAI, ICRA, Eurographics{{< /entry >}}
 {{< entry label="Journal Reviewer" >}}TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR, RA-L{{< /entry >}}
 {{< /entries >}}
