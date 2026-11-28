@@ -232,7 +232,7 @@ Outstanding Intern (2019H2)
 - [CVPR'25 Tutorial: From Video Generation to World Model](https://world-model-tutorial.github.io)
 {{< /entry >}}
 {{< entry label="Area Chair" >}}NeurIPS (Top AC'26), ICLR, ICML{{< /entry >}}
-{{< entry label="Conference Reviewer" >}}CVPR, ICCV, ECCV, SIGGRAPH Asia, AAAI, ICRA, Eurographics{{< /entry >}}
+{{< entry label="Conference Reviewer" >}}CVPR, ICCV, ECCV, SIGGRAPH Asia, AAAI, RSS, ICRA, Eurographics{{< /entry >}}
 {{< entry label="Journal Reviewer" >}}TPAMI, IJCV, TVCG, TOG, TIP, TMM, PR, CSUR, RA-L{{< /entry >}}
 {{< /entries >}}
 
