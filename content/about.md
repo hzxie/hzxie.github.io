@@ -47,10 +47,11 @@ hero:
 ## Biography
 
 {{% lang en %}}
-I am currently the R&D Lead of [Dexmate](https://www.dexmate.com/)'s Singapore Office, following roles as a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com) (2023–2026) under [Prof. Ziwei Liu](https://liuziwei7.github.io/) and previously a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+I am currently the R&D Lead of [Dexmate](https://www.dexmate.com/)’s Singapore Office, leading research and development in embodied foundation models and real-world robotic systems. My research interests include 3D vision and embodied AI. My research has been published in leading journals and conferences, including TPAMI, IJCV, CVPR, ICCV, ECCV, NeurIPS, and ICLR, with open-source projects collectively receiving 4,000+ GitHub stars. I serve as an Area Chair for ICML, ICLR, and NeurIPS, was recognized as a [Top Area Chair at NeurIPS 2026](https://neurips.cc/Conferences/2026/ProgramCommittee#top-ac), and was listed among the [World's Top 2% Scientists](https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9) by Stanford University and Elsevier.
 
-I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn) at [Harbin Institute of Technology](https://www.hit.edu.cn) in 2021, supervised by [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun).
-During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com), mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
+Prior to joining Dexmate, I was a Research Fellow at [MMLab@NTU](https://mmlab-ntu.com/) (2023–2026), working with [Prof. Ziwei Liu](https://liuziwei7.github.io/), and a Senior Research Scientist at [Tencent AI Lab](http://ailab.tencent.com/) (2021–2023).
+
+I received my Ph.D. from the [VILab](https://vilab.hit.edu.cn/) at [Harbin Institute of Technology](https://www.hit.edu.cn/) in 2021, under the supervision of [Prof. Hongxun Yao](https://homepage.hit.edu.cn/yaohongxun). During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.com/), where I was mentored by [Dr. Wenxiu Sun](http://wenxiusun.com/).
 
 <div class="about-opportunity">
   <i class="fas fa-users"></i>
@@ -59,10 +60,11 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{% /lang %}}
 
 {{% lang zh-Hans %}}
-我目前担任 [Dexmate](https://www.dexmate.com/) 新加坡办公室负责人。此前于 [南洋理工大学 MMLab](https://mmlab-ntu.com)（2023–2026）任 Research Fellow，师从 [刘子纬教授](https://liuziwei7.github.io/)；更早曾在 [腾讯 AI Lab](http://ailab.tencent.com/)（2021–2023）担任高级研究员。
+我现任 [Dexmate](https://www.dexmate.com/) 新加坡办公室研发负责人，负责具身基础模型与真实机器人系统的研发工作。我的研究方向包括三维视觉与具身智能，研究成果发表于 TPAMI、IJCV、CVPR、ICCV、ECCV、NeurIPS、ICLR 等国际顶级学术期刊与会议，相关开源项目在 GitHub 上累计获得 4,000+ Stars。我担任 ICML、ICLR 和 NeurIPS 的领域主席，获评 [NeurIPS 2026 Top Area Chair](https://neurips.cc/Conferences/2026/ProgramCommittee#top-ac)，并入选斯坦福大学与 Elsevier 发布的[全球前 2% 科学家榜单](https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9)。
 
-我于 2021 年在 [哈尔滨工业大学](https://www.hit.edu.cn) [视觉智能实验室（VILab）](https://vilab.hit.edu.cn) 获得博士学位，导师为 [姚鸿勋教授](https://homepage.hit.edu.cn/yaohongxun)。
-博士期间曾在 [商汤科技研究院](https://www.sensetime.com) 实习，由 [孙文秀博士](http://wenxiusun.com/) 指导。
+在加入 Dexmate 之前，我曾于[南洋理工大学 MMLab](https://mmlab-ntu.com/)（2023–2026）担任 Research Fellow，与[刘子纬教授](https://liuziwei7.github.io/)合作开展研究；更早曾在[腾讯 AI Lab](http://ailab.tencent.com/)（2021–2023）担任高级研究员。
+
+我于 2021 年获得[哈尔滨工业大学](https://www.hit.edu.cn/) [VILab](https://vilab.hit.edu.cn/) 博士学位，师从[姚鸿勋教授](https://homepage.hit.edu.cn/yaohongxun)。博士期间，我曾于[商汤科技研究院](https://www.sensetime.com/)实习，由[孙文秀博士](http://wenxiusun.com/)指导。
 
 <div class="about-opportunity">
   <i class="fas fa-users"></i>
@@ -72,7 +74,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 ## Featured Publications
 
-{{<research-filter class="research" attr="tags" values="3D Object, 3D Human, 3D Scene, Robotics, Understanding" >}}
+{{<research-filter class="research" attr="tags" values="Robotics, 3D Object, 3D Human, 3D Scene, Understanding" >}}
 
 {{< research-year "2026" >}}
 
@@ -80,9 +82,11 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="3D Scene Generation: A Survey" authors="Haozhe Xie*, Beichen Wen*, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/abs/2505.05474" project="https://github.com/hzxie/Awesome-3D-Scene-Generation" gh-repo="hzxie/Awesome-3D-Scene-Generation" journal="IJCV 134: 418" img="/highlights/survey-scene-generation.webp" tags="3D Scene" >}}
 
+{{< research-card title="MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos" authors="Weiyu Zhao, Haozhe Xie, Shuo Yang, Sizhe Zhao, Huan Wang, Shuigen Wang, Qinglin Liu, Chenyang Wang, Shengping Zhang, Xiangyang Ji" pdf="https://arxiv.org/abs/2612.16918" project="https://weiyu0726.github.io/midivla/" code="https://github.com/Weiyu0726/MiDiVLA" journal="arXiv 2612.16918" img="/highlights/research-midivla.webp" tags="Robotics" >}}
+
 {{< research-card title="Memory as Plans: World-Action Modeling with Memory-Grounded Planning" authors="Sizhe Zhao, Haozhe Xie, Weiyu Zhao, Chenchu Zhang, Huan Wang, Chenyang Wang, Qinglin Liu, Shengping Zhang" pdf="https://arxiv.org/abs/2609.11561" project="https://sizhezhao.github.io/projects/MaP-WAM/" code="https://github.com/aipixel/MaP-WAM" journal="arXiv 2609.11561" img="/highlights/research-map-wam.webp" oimg="/highlights/research-map-wam-ani.webp" tags="Robotics" >}}
 
-{{< research-card title="ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine" authors="Yukang Cao*, Haozhe Xie*, Beichen Wen*, Runmao Yao, Yinghao Liu, Yue Huang, Zhichao Liao, Yunxiang Wang, Haiheng Liu, Xingshun Tian, Dawei Su, Long Zhuo, Dacheng Tao, Xiaogang Wang, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2607.28625" project="https://ace-data-engine.github.io/ACE-Data-0/" journal="Technical Report" img="/highlights/research-ace-data0.webp" oimg="/highlights/research-ace-data0-ani.webp" badge="🔥 Hugging Face Trending Dataset" tags="3D Human" >}}
+{{< research-card title="ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine" authors="Yukang Cao*, Haozhe Xie*, Beichen Wen*, Runmao Yao, Yinghao Liu, Yue Huang, Zhichao Liao, Yunxiang Wang, Haiheng Liu, Xingshun Tian, Dawei Su, Long Zhuo, Dacheng Tao, Xiaogang Wang, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2607.28625" project="https://ace-data-engine.github.io/ACE-Data-0/" journal="Technical Report" img="/highlights/research-ace-data0.webp" oimg="/highlights/research-ace-data0-ani.webp" badge="🔥 Hugging Face Trending Dataset" tags="3D Human, Robotics" >}}
 
 {{< research-card title="Bridging Semantic and Kinematic Conditions with Diffusion-based Discrete Motion Tokenizer" authors="Chenyang Gu*, Mingyuan Zhang*, Haozhe Xie*, Zhongang Cai, Lei Yang, Ziwei Liu" pdf="https://arxiv.org/abs/2603.19227" project="https://rheallyc.github.io/projects/motok" code="https://github.com/rheallyc/MoTok" journal="arXiv 2603.19227" img="/highlights/research-motok.webp" oimg="/highlights/research-motok-ani.webp" tags="3D Human" >}}
 
@@ -90,11 +94,7 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 
 {{< research-card title="HSImul3R: Physics-in-the-Loop Reconstruction of Simulation-Ready Human–Scene Interactions" authors="Yukang Cao, Haozhe Xie, Fangzhou Hong, Long Zhuo, Zhaoxi Chen, Liang Pan, Ziwei Liu" pdf="https://arxiv.org/abs/2603.15612" project="https://yukangcao.github.io/HSImul3R" code="https://github.com/yukangcao/HSImul3R" conf="ECCV 2026" img="/highlights/research-hsimul3r.webp" oimg="/highlights/research-hsimul3r-ani.webp" tags="3D Human, Robotics" >}}
 
-{{< research-card title="InfiniteDance: Scalable 3D Dance Generation Towards in-the-wild Generalization" authors="Ronghui Li, Zhongyuan Hu, Siyao Li, Youliang Zhang, Haozhe Xie, Mingyuan Zhang, Jie Guo, Xiu Li, Ziwei Liu" pdf="https://arxiv.org/abs/2603.13375" project="https://infinitedance.github.io" code="https://github.com/MotrixLab/InfiniteDance" conf="ECCV 2026" img="/highlights/research-infdance.webp" oimg="/highlights/research-infdance-ani.webp" tags="3D Human" >}}
-
 {{< research-card title="Compositional Generative Model of Unbounded 4D Cities" authors="Haozhe Xie, Zhaoxi Chen, Fangzhou Hong, Ziwei Liu" pdf="https://arxiv.org/pdf/2501.08983" project="city-dreamer-4d.md" code="https://github.com/hzxie/CityDreamer4D" gh-repo="hzxie/CityDreamer4D" journal="TPAMI 48(1): 312-328" img="/highlights/research-citydreamer4d.webp" oimg="/highlights/research-citydreamer4d-ani.webp" tags="3D Scene" >}}
-
-{{< research-card title="CrowdMoGen: Zero-Shot Text-Driven Collective Motion Generation" authors="Yukang Cao*, Xinying Guo*, Mingyuan Zhang, Haozhe Xie, Chenyang Gu, Ziwei Liu" pdf="https://arxiv.org/pdf/2407.06188" project="https://yukangcao.github.io/CrowdMoGen" code="http://github.com/yukangcao/CrowdMoGen" journal="IJCV 134(1): 29" img="/highlights/research-crowdmogen.webp" oimg="/highlights/research-crowdmogen-ani.webp" tags="3D Human" >}}
 
 {{< research-year "2025" >}}
 
@@ -103,8 +103,6 @@ During my Ph.D., I also interned at [SenseTime Research](https://www.sensetime.c
 {{< research-card title="3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion" authors="Zhaoxi Chen, Jiaxiang Tang, Yuhao Dong, Ziang Cao, Fangzhou Hong, Yushi Lan, Tengfei Wang, Haozhe Xie, Tong Wu, Shunsuke Saito, Liang Pan, Dahua Lin, Ziwei Liu" pdf="https://arxiv.org/pdf/2409.12957" project="https://3dtopia.github.io/3DTopia-XL" code="https://github.com/3DTopia/3DTopia-XL" gh-repo="3DTopia/3DTopia-XL" demo="https://huggingface.co/spaces/FrozenBurning/3DTopia-XL" conf="CVPR 2025" img="/highlights/research-3d-topia-xl.webp" oimg="/highlights/research-3d-topia-xl-ani.webp" tags="3D Object" >}}
 
 {{< research-card title="DynamicCity: Large-Scale 4D Occupancy Generation from Dynamic Scenes" authors="Hengwei Bian, Lingdong Kong, Haozhe Xie, Liang Pan, Yu Qiao, Ziwei Liu" pdf="https://arxiv.org/pdf/2410.18084" project="https://3dtopia.github.io/DynamicCity/" code="https://github.com/3DTopia/DynamicCity" gh-repo="3DTopia/DynamicCity" conf="ICLR 2025" img="/highlights/research-dyncity.webp" oimg="/highlights/research-dyncity-ani.webp" tags="3D Scene" >}}
-
-{{< research-card title="Multi-view Consistent 3D Panoptic Scene Understanding" authors="Xianzhu Liu, Xin Sun, Haozhe Xie, Zonglin Li, Ru Li, Shengping Zhang" pdf="https://ojs.aaai.org/index.php/AAAI/article/view/32598" code="https://github.com/aipixel/MVC-PSU" conf="AAAI 2025" img="/highlights/research-mvc-psu.webp" tags="3D Scene, Understanding" >}}
 
 {{< research-card title="2D Semantic-Guided Semantic Scene Completion" authors="Xianzhu Liu, Haozhe Xie, Shengping Zhang, Hongxun Yao, Rongrong Ji, Liqiang Nie, Dacheng Tao" pdf="https://rdcu.be/d56eo" code="https://github.com/aipixel/SG-SSC" journal="IJCV 133(3): 1306-1325" img="/highlights/research-sg-ssc.webp" tags="3D Scene, Understanding" >}}
 
